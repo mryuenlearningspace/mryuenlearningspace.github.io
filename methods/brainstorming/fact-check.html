@@ -1,0 +1,653 @@
+<!DOCTYPE html>
+<html lang="en" translate="no">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="google" content="notranslate">
+<meta name="theme-color" content="#2f6fed">
+<title>Fact check: brainstorming - Mr Yuen's English Learning Space</title>
+<meta name="description" content="Two short rounds on the brainstorming notes: spot the mistake in a plan, then quick true or false.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Fact check: brainstorming">
+<meta property="og:description" content="Two short rounds on the brainstorming notes: spot the mistake in a plan, then quick true or false.">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../../assets/style.css">
+<style>
+.wrap{max-width:680px;padding-bottom:132px}
+.fc-playing .crumbs,.fc-playing header{display:none}
+.fc-screen[hidden],.fc-fb[hidden],.fc-nextrow[hidden],.fc-missed[hidden]{display:none!important}
+.fc-home-h{font-family:var(--serif);font-size:19px;font-weight:700;line-height:1.3;margin:8px 0 10px}
+.fc-cards{display:grid;gap:12px}
+.fc-card{display:flex;align-items:center;gap:12px;width:100%;text-align:left;font:inherit;color:var(--ink);background:#fff;border:0;border-left:5px solid var(--accent);border-radius:16px;padding:14px 14px 14px 16px;box-shadow:var(--lift);cursor:pointer;transition:transform .14s,box-shadow .14s}
+.fc-card:hover{transform:translateY(-2px);box-shadow:0 2px 4px rgba(27,34,48,.08),0 16px 30px rgba(27,34,48,.1)}
+.fc-card:active{transform:translateY(0)}
+.fc-badge{flex:none;width:46px;height:46px;border-radius:14px;background:var(--accent-soft);color:var(--accent-ink);display:flex;align-items:center;justify-content:center;font-family:var(--serif);font-size:22px;font-weight:700;line-height:1}
+.fc-ct{flex:1;min-width:0;display:block}
+.fc-name{display:block;font-family:var(--serif);font-size:20px;font-weight:700;line-height:1.28}
+.fc-meta{display:inline-block;margin-top:6px;padding:2px 9px;border-radius:999px;background:var(--ink);color:#fff;font-family:var(--sans);font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;line-height:1.5}
+.fc-go{flex:none;color:var(--accent);font-size:26px;font-weight:800;line-height:1}
+.fc-top{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin:2px 0 10px}
+.fc-kicker{font-size:11.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--accent-ink);line-height:1.4}
+.fc-prog{font-size:13.5px;font-weight:700;color:var(--muted);line-height:1.4;margin-top:2px}
+.fc-quit{flex:none;border:2px solid var(--line);background:#fff;color:var(--ink);border-radius:999px;padding:7px 13px;min-height:40px;font:inherit;font-size:13px;font-weight:800;line-height:1.2;cursor:pointer}
+.fc-quit:hover{border-color:var(--accent);color:var(--accent-ink)}
+.fc-meter{height:8px;border-radius:999px;background:#e6dfcf;overflow:hidden;margin:0 0 14px}
+.fc-meter i{display:block;height:100%;width:0;background:var(--accent);border-radius:999px;transition:width .2s}
+.fc-box{background:#fff;border:0;border-radius:14px;padding:14px 16px;box-shadow:var(--lift);margin:0 0 14px;overflow-wrap:anywhere}
+.fc-plan{border-left:5px solid var(--gold)}
+.fc-statement{border-left:5px solid var(--accent)}
+.fc-label{display:block;font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);line-height:1.4;margin-bottom:5px}
+.fc-box p{margin:0;font-size:15.5px;line-height:1.6}
+.fc-plan p{font-family:var(--serif);font-size:16.5px;line-height:1.55}
+.fc-statement p{font-family:var(--serif);font-size:18px;font-weight:700;line-height:1.45}
+.fc-statement p:focus{outline:none}
+.fc-q{font-family:var(--serif);font-size:21px;font-weight:700;line-height:1.3;margin:0 0 10px}
+.fc-q:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:4px}
+.fc-opts{display:grid;gap:10px}
+.fc-opt{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;min-height:48px;text-align:left;font:inherit;font-size:15.5px;font-weight:600;line-height:1.45;color:var(--ink);background:#fff;border:2px solid var(--line);border-radius:14px;padding:11px 14px;cursor:pointer;overflow-wrap:anywhere;transition:border-color .12s,background .12s,transform .12s}
+.fc-opt:hover:not(:disabled){border-color:var(--accent);transform:translateY(-1px)}
+.fc-opt:disabled{cursor:default}
+.fc-opt.ok{border-color:#1f9d55;background:#e8f7f0;color:#0d6b46;font-weight:700}
+.fc-opt.bad{border-color:#d64545;background:#fdeceb;color:#a3271f}
+.fc-opt.dim{opacity:.58}
+.fc-opt.ok::after{content:"\2713";flex:none;font-size:17px;font-weight:800;line-height:1}
+.fc-opt.bad::after{content:"\2715";flex:none;font-size:16px;font-weight:800;line-height:1}
+.fc-tf{display:flex;gap:10px}
+.fc-tf button{flex:1 1 0;min-height:58px;border:2px solid var(--line);border-radius:14px;background:#fff;color:var(--ink);font:inherit;font-size:18px;font-weight:800;cursor:pointer;box-shadow:var(--lift);transition:border-color .12s,background .12s,transform .12s}
+.fc-tf button:hover:not(:disabled){border-color:var(--accent);transform:translateY(-1px)}
+.fc-tf button:disabled{cursor:default}
+.fc-tf button.ok{border-color:#1f9d55;background:#e8f7f0;color:#0d6b46}
+.fc-tf button.bad{border-color:#d64545;background:#fdeceb;color:#a3271f}
+.fc-tf button.dim{opacity:.55}
+.fc-tf button.ok::after{content:" \2713"}
+.fc-tf button.bad::after{content:" \2715"}
+.fc-fb{margin-top:14px;background:#fff;border-left:5px solid var(--gold);border-radius:14px;padding:14px 16px;box-shadow:var(--lift);overflow-wrap:anywhere}
+.fc-fb.ok{border-left-color:#1f9d55}
+.fc-fb.bad{border-left-color:#d64545}
+.fc-verdict{margin:0 0 6px;font-size:14px;font-weight:800;line-height:1.45;letter-spacing:.01em}
+.fc-verdict.ok{color:#0d6b46}
+.fc-verdict.bad{color:#a3271f}
+.fc-reply{margin:0;font-size:15.5px;line-height:1.6}
+.fc-fb .fc-source{margin:8px 0 0;font-size:13px;line-height:1.5;color:var(--muted);font-weight:600}
+.fc-nextrow{display:flex;justify-content:flex-start;margin-top:14px}
+.fc-next{border:0;border-radius:999px;background:var(--accent);color:#fff;font:inherit;font-size:15.5px;font-weight:800;line-height:1.2;min-height:48px;padding:12px 28px;cursor:pointer;box-shadow:0 4px 0 #46309e;transition:transform .1s,box-shadow .1s}
+.fc-next:active{transform:translateY(2px);box-shadow:0 2px 0 #46309e}
+.fc-complete{font-family:var(--serif);font-size:25px;font-weight:700;line-height:1.2;margin:0 0 10px}
+.fc-complete:focus{outline:none}
+.fc-result{display:flex;align-items:center;gap:16px;flex-wrap:wrap;background:#fff;border-left:5px solid var(--accent);border-radius:16px;padding:14px 18px;box-shadow:var(--lift);margin:0 0 18px}
+.fc-score{display:flex;flex-direction:column;line-height:1}
+.fc-score-num{font-family:var(--serif);font-size:36px;font-weight:700;color:var(--accent-ink);white-space:nowrap}
+.fc-score-lbl{font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-top:5px}
+.fc-score-msg{flex:1;min-width:150px;margin:0;font-size:15px;line-height:1.5}
+.fc-sub{font-family:var(--serif);font-size:19px;font-weight:700;line-height:1.3;margin:0 0 10px}
+.fc-missed{list-style:decimal;margin:0;padding-left:22px;display:grid;gap:10px}
+.fc-missed li{padding-left:2px}
+.fc-missed li>div{background:#fff;border-left:5px solid #e6a08a;border-radius:12px;padding:12px 14px;box-shadow:var(--lift);overflow-wrap:anywhere}
+.fc-missed p{margin:0 0 6px;font-size:14.5px;line-height:1.55}
+.fc-missed p:last-child{margin-bottom:0}
+.fc-m-plan{color:var(--muted)}
+.fc-m-q{font-weight:700}
+.fc-m-stmt{font-family:var(--serif);font-size:16px;font-weight:700;line-height:1.45}
+.fc-m-a{color:var(--muted)}
+.fc-m-a b{color:#0d6b46}
+.fc-m-fix{color:var(--muted)}
+.fc-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.fc-actions .fc-next{flex:1 1 140px}
+.fc-ghost{flex:1 1 120px;min-height:48px;border:2px solid var(--accent);border-radius:999px;background:#fff;color:var(--accent-ink);font:inherit;font-size:15.5px;font-weight:800;line-height:1.2;padding:11px 18px;cursor:pointer}
+.fc-ghost:hover{background:var(--accent-soft)}
+.fc-card:focus-visible,.fc-opt:focus-visible,.fc-tf button:focus-visible,.fc-next:focus-visible,.fc-quit:focus-visible,.fc-ghost:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+</style>
+</head>
+<body data-accent="methods">
+<div class="wrap">
+  <nav class="crumbs" aria-label="Breadcrumb">
+    <a href="../../index.html">Home</a>
+    <span class="sep" aria-hidden="true">&#8250;</span>
+    <span>Learning methods</span>
+    <span class="sep" aria-hidden="true">&#8250;</span>
+    <a href="index.html">Brainstorming</a>
+    <span class="sep" aria-hidden="true">&#8250;</span>
+    <span aria-current="page">Fact check</span>
+  </nav>
+
+  <header class="small">
+    <svg class="doodle" viewBox="0 0 90 96" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A checklist with a magnifying glass">
+      <g fill="none" stroke="#1b2230" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="12" y="12" width="48" height="66" rx="7" fill="#fffdf8"/>
+        <path d="M23 28 l4 4 l8 -9" stroke="#5a3fc0"/>
+        <path d="M40 29 L50 29" stroke="#9aa5b8"/>
+        <path d="M23 46 l4 4 l8 -9" stroke="#5a3fc0"/>
+        <path d="M40 47 L48 47" stroke="#9aa5b8"/>
+        <path d="M23 63 L34 63" stroke="#f2b632"/>
+        <circle cx="61" cy="62" r="14" fill="#eee9ff"/>
+        <path d="M71 72 L81 84" stroke-width="5"/>
+      </g>
+    </svg>
+    <div>
+      <h1>Fact check: brainstorming</h1>
+      <p>Two short rounds on the brainstorming notes. About five minutes.</p>
+    </div>
+  </header>
+
+  <main id="app">
+    <section class="fc-screen" id="s-home" aria-labelledby="fcHomeTitle">
+      <h2 class="fc-home-h" id="fcHomeTitle">Choose a round</h2>
+      <div class="fc-cards">
+        <button type="button" class="fc-card" id="goR1">
+          <span class="fc-badge" aria-hidden="true">1</span>
+          <span class="fc-ct">
+            <span class="fc-name">Round 1: spot the mistake</span>
+            <span class="fc-meta">8 questions</span>
+          </span>
+          <span class="fc-go" aria-hidden="true">&#8250;</span>
+        </button>
+        <button type="button" class="fc-card" id="goR2">
+          <span class="fc-badge" aria-hidden="true">2</span>
+          <span class="fc-ct">
+            <span class="fc-name">Round 2: true or false</span>
+            <span class="fc-meta">16 questions</span>
+          </span>
+          <span class="fc-go" aria-hidden="true">&#8250;</span>
+        </button>
+      </div>
+    </section>
+
+    <section class="fc-screen" id="s-r1" aria-label="Round 1: spot the mistake" hidden>
+      <div class="fc-top">
+        <div>
+          <div class="fc-kicker">Round 1: spot the mistake</div>
+          <div class="fc-prog" id="r1Prog">Question 1 of 8</div>
+        </div>
+        <button type="button" class="fc-quit" id="r1Quit">All rounds</button>
+      </div>
+      <div class="fc-meter" aria-hidden="true"><i id="r1Meter"></i></div>
+      <section class="fc-box fc-plan" aria-label="The plan">
+        <div class="fc-label">The plan</div>
+        <p id="r1Plan"></p>
+      </section>
+      <h2 class="fc-q" id="r1Q" tabindex="-1"></h2>
+      <div class="fc-opts" id="r1Opts" role="group" aria-labelledby="r1Q"></div>
+      <section class="fc-fb" id="r1Fb" role="status" aria-live="polite" hidden>
+        <p class="fc-verdict" id="r1Verdict"></p>
+        <p class="fc-reply" id="r1Reply"></p>
+        <p class="fc-source">Source: <span id="r1Source"></span></p>
+      </section>
+      <div class="fc-nextrow" id="r1NextRow" hidden>
+        <button type="button" class="fc-next" id="r1Next">Next</button>
+      </div>
+    </section>
+
+    <section class="fc-screen" id="s-r2" aria-label="Round 2: true or false" hidden>
+      <div class="fc-top">
+        <div>
+          <div class="fc-kicker">Round 2: true or false</div>
+          <div class="fc-prog" id="r2Prog">Statement 1 of 16</div>
+        </div>
+        <button type="button" class="fc-quit" id="r2Quit">All rounds</button>
+      </div>
+      <div class="fc-meter" aria-hidden="true"><i id="r2Meter"></i></div>
+      <section class="fc-box fc-statement" aria-label="Statement">
+        <div class="fc-label">Statement</div>
+        <p id="r2Statement" tabindex="-1"></p>
+      </section>
+      <div class="fc-tf" role="group" aria-label="True or false?">
+        <button type="button" id="r2True">True</button>
+        <button type="button" id="r2False">False</button>
+      </div>
+      <section class="fc-fb" id="r2Fb" role="status" aria-live="polite" hidden>
+        <p class="fc-verdict" id="r2Verdict"></p>
+        <p class="fc-reply" id="r2Fix"></p>
+      </section>
+      <div class="fc-nextrow" id="r2NextRow" hidden>
+        <button type="button" class="fc-next" id="r2Next">Next</button>
+      </div>
+    </section>
+
+    <section class="fc-screen" id="s-r1-end" aria-labelledby="r1EndTitle" hidden>
+      <h2 class="fc-complete" id="r1EndTitle" tabindex="-1">Round 1 complete</h2>
+      <div class="fc-result">
+        <div class="fc-score" id="r1ScoreBox">
+          <span class="fc-score-num" id="r1Score">0 / 8</span>
+          <span class="fc-score-lbl">Score</span>
+        </div>
+        <p class="fc-score-msg" id="r1Msg"></p>
+      </div>
+      <h3 class="fc-sub" id="r1MissTitle">Missed items</h3>
+      <ol class="fc-missed" id="r1Missed"></ol>
+      <div class="fc-actions">
+        <button type="button" class="fc-next" id="r1Again">Try again</button>
+        <button type="button" class="fc-ghost" id="r1Rounds">All rounds</button>
+      </div>
+    </section>
+
+    <section class="fc-screen" id="s-r2-end" aria-labelledby="r2EndTitle" hidden>
+      <h2 class="fc-complete" id="r2EndTitle" tabindex="-1">Round 2 complete</h2>
+      <div class="fc-result">
+        <div class="fc-score" id="r2ScoreBox">
+          <span class="fc-score-num" id="r2Score">0 / 16</span>
+          <span class="fc-score-lbl">Score</span>
+        </div>
+        <p class="fc-score-msg" id="r2Msg"></p>
+      </div>
+      <h3 class="fc-sub" id="r2MissTitle">Missed items</h3>
+      <ol class="fc-missed" id="r2Missed"></ol>
+      <div class="fc-actions">
+        <button type="button" class="fc-next" id="r2Again">Try again</button>
+        <button type="button" class="fc-ghost" id="r2Rounds">All rounds</button>
+      </div>
+    </section>
+  </main>
+
+  <p class="chapter-back"><a href="index.html">&#8592; Back to Brainstorming</a></p>
+
+  <footer>
+    <a href="../../index.html">&#8592; Back to Mr Yuen's English Learning Space</a>
+  </footer>
+</div>
+<script src="../../assets/mascot.js"></script>
+<script>
+(function () {
+  "use strict";
+
+  var R1 = [
+    {
+      plan: "Question: Your school magazine has asked students to write about the benefits of doing sports. Keywords: sports, benefits, students. Text type: Letter to the Editor. Points: health, friendship, discipline.",
+      q: "What is wrong with this plan?",
+      o: [
+        "Three points are too many; use five.",
+        "The text type is wrong: a school magazine piece is an article or a feature article.",
+        "The keywords are wrong."
+      ],
+      a: 1,
+      reply: "The text type decides the format and the tone. A letter to the editor is written to a newspaper; a school magazine piece is an article or a feature article.",
+      src: "The ten-minute plan, step 2"
+    },
+    {
+      plan: "Keywords: study abroad, teenagers, benefits. Text type: Article. Points: 1 independence, 2 language, 3 career, 4 money, 5 culture.",
+      q: "What is wrong with this plan?",
+      o: [
+        "Nothing; five points show more ideas.",
+        "The text type is wrong.",
+        "Five points are too many: three developed points beat five thin ones."
+      ],
+      a: 2,
+      reply: "Rule 2 of the plan: three points, not five.",
+      src: "The ten-minute plan, rules"
+    },
+    {
+      plan: "Question: Should students study abroad? Points: 1 independence, 2 language, 3 Hong Kong students do not do enough sport.",
+      q: "What is wrong with this plan?",
+      o: [
+        "The third point is off topic: it may be true, but the question did not ask for it.",
+        "The first point is off topic.",
+        "Nothing is wrong."
+      ],
+      a: 0,
+      reply: "Off topic means a true point that the question did not ask for. Cross it out.",
+      src: "The ten-minute plan, step 4"
+    },
+    {
+      plan: "Outline: introduction, point 1, point 2, point 3, conclusion.",
+      q: "What is missing?",
+      o: [
+        "A title.",
+        "A counter-argument and your answer to it.",
+        "A second introduction."
+      ],
+      a: 1,
+      reply: "A typical long article goes: introduction, point 1, point 2, point 3, a counter-argument and your answer to it, conclusion.",
+      src: "The ten-minute plan, step 5"
+    },
+    {
+      plan: "Point 1: I think students should study abroad because they will become more independent. Point 2: They can also learn a new language. Point 3: It is a good experience for their future career.",
+      q: "What is wrong with this plan?",
+      o: [
+        "The points are too short.",
+        "Nothing is wrong.",
+        "The plan is written in full sentences. Use words and short phrases only."
+      ],
+      a: 2,
+      reply: "Rule 1: no sentence in the plan. Words and short phrases only.",
+      src: "The ten-minute plan, rules"
+    },
+    {
+      plan: "Point 1: independence. Point 2: language. Point 3: career.",
+      q: "What is missing from each point?",
+      o: [
+        "One example: a case, a number, or a small story.",
+        "A longer sentence.",
+        "A Chinese translation."
+      ],
+      a: 0,
+      reply: "Rule 3: every point needs one example.",
+      src: "The ten-minute plan, rules"
+    },
+    {
+      plan: "Text type: Letter to the Editor. Opening line: 'Hey guys, doing sports is super cool!!!'",
+      q: "What is wrong?",
+      o: [
+        "The tone is too stiff.",
+        "The tone is too casual for a letter to the editor.",
+        "Nothing is wrong."
+      ],
+      a: 1,
+      reply: "Wrong tone: too casual for a letter to the editor, too stiff for a feature article.",
+      src: "The ten-minute plan, step 4"
+    },
+    {
+      plan: "Paragraph 3: the main point is that sport is healthy, and also that the school should buy more equipment.",
+      q: "What is wrong?",
+      o: [
+        "The paragraph is too short.",
+        "Nothing is wrong.",
+        "The paragraph carries two main points. One paragraph, one main point."
+      ],
+      a: 2,
+      reply: "Rule 4: one paragraph carries one main point. Do not wander.",
+      src: "The ten-minute plan, rules"
+    }
+  ];
+
+  var R2 = [
+    { s: "Most marks are lost in the last five minutes of writing.", t: false, fix: "In the first five minutes, not the last." },
+    { s: "Relevancy, logic and ideas are marked first.", t: true, fix: "C: Content is relevancy, logic and ideas." },
+    { s: "In step 1 you circle the words that tell you what to write about and who you are writing for.", t: true, fix: "What to write about, and who you are writing for." },
+    { s: "Step 3, stance and three points, takes three minutes.", t: true, fix: "Three minutes for the stance and three points." },
+    { s: "Five points are better than three.", t: false, fix: "Three developed points beat five thin ones." },
+    { s: "Every point needs one example: a case, a number, or a small story.", t: true, fix: "One example for every point." },
+    { s: "A paragraph can carry two main points if they are related.", t: false, fix: "One paragraph, one main point." },
+    { s: "The topic sentence should be simple, directional and general.", t: true, fix: "Simple, directional, general." },
+    { s: "Cohesion is the same as the flow of ideas.", t: false, fix: "Cohesion is not the same as the flow of ideas." },
+    { s: "A feature article is written to argue a point of view.", t: false, fix: "A feature article shares something; an article argues with a stance and concrete reasons." },
+    { s: "About 150 words a paragraph if you write two points and one counter-argument. This is the recommended approach.", t: true, fix: "Two points and one counter-argument, about 150 words a paragraph." },
+    { s: "Part A takes 45 minutes and Part B takes 75 minutes.", t: true, fix: "Part A 45 minutes, Part B 75 minutes." },
+    { s: "The whole piece should be 580 to 680 words.", t: true, fix: "580 to 680 words in total; too short or too long both cost marks." },
+    { s: "'How come? then So what?' is a three-step chain.", t: false, fix: "Two steps only." },
+    { s: "An argumentative topic has a lower vocabulary demand and the points come easily.", t: true, fix: "Prefer an argumentative topic: lower vocabulary demand, points come easily." },
+    { s: "You should stop planning at ten minutes even if the plan is not perfect.", t: true, fix: "A rough plan you can follow beats a perfect plan you never start." }
+  ];
+
+  function $(id) { return document.getElementById(id); }
+
+  var screens = { home: $("s-home"), r1: $("s-r1"), r2: $("s-r2"), r1end: $("s-r1-end"), r2end: $("s-r2-end") };
+
+  var r1Prog = $("r1Prog"), r1Meter = $("r1Meter"), r1Plan = $("r1Plan"), r1Q = $("r1Q"), r1Opts = $("r1Opts");
+  var r1Fb = $("r1Fb"), r1Verdict = $("r1Verdict"), r1Reply = $("r1Reply"), r1Source = $("r1Source");
+  var r1NextRow = $("r1NextRow"), r1Next = $("r1Next");
+  var r2Prog = $("r2Prog"), r2Meter = $("r2Meter"), r2Statement = $("r2Statement"), r2True = $("r2True"), r2False = $("r2False");
+  var r2Fb = $("r2Fb"), r2Verdict = $("r2Verdict"), r2Fix = $("r2Fix"), r2NextRow = $("r2NextRow"), r2Next = $("r2Next");
+  var r1Score = $("r1Score"), r1ScoreBox = $("r1ScoreBox"), r1Msg = $("r1Msg"), r1MissTitle = $("r1MissTitle"), r1Missed = $("r1Missed");
+  var r2Score = $("r2Score"), r2ScoreBox = $("r2ScoreBox"), r2Msg = $("r2Msg"), r2MissTitle = $("r2MissTitle"), r2Missed = $("r2Missed");
+
+  var state = { round: 0, idx: 0, score: 0, streak: 0, answered: false, missed: [] };
+
+  function show(name) {
+    for (var key in screens) {
+      if (Object.prototype.hasOwnProperty.call(screens, key)) screens[key].hidden = (key !== name);
+    }
+    document.body.classList.toggle("fc-playing", name !== "home");
+  }
+
+  function focusEl(el, preventScroll) {
+    if (!el) return;
+    try { el.focus({ preventScroll: !!preventScroll }); } catch (e) { el.focus(); }
+  }
+
+  function scrollNearest(el) {
+    if (el && el.scrollIntoView) el.scrollIntoView({ block: "center" });
+  }
+
+  function goHome() {
+    state.round = 0;
+    state.answered = false;
+    show("home");
+    window.scrollTo(0, 0);
+    focusEl($("fcHomeTitle"), true);
+  }
+
+  function startRound(n) {
+    state.round = n;
+    state.idx = 0;
+    state.score = 0;
+    state.streak = 0;
+    state.answered = false;
+    state.missed = [];
+    if (n === 1) {
+      show("r1");
+      renderR1();
+    } else {
+      show("r2");
+      renderR2();
+    }
+  }
+
+  /* ---------- Round 1: spot the mistake ---------- */
+
+  function renderR1() {
+    state.answered = false;
+    var item = R1[state.idx];
+    r1Prog.textContent = "Question " + (state.idx + 1) + " of " + R1.length;
+    r1Meter.style.width = (((state.idx + 1) / R1.length) * 100) + "%";
+    r1Plan.textContent = item.plan;
+    r1Q.textContent = item.q;
+    r1Opts.innerHTML = "";
+    for (var i = 0; i < item.o.length; i++) {
+      (function (idx) {
+        var b = document.createElement("button");
+        b.type = "button";
+        b.className = "fc-opt";
+        b.textContent = item.o[idx];
+        b.addEventListener("click", function () { pickR1(idx); });
+        r1Opts.appendChild(b);
+      })(i);
+    }
+    r1Fb.hidden = true;
+    r1Fb.className = "fc-fb";
+    r1Verdict.className = "fc-verdict";
+    r1Verdict.textContent = "";
+    r1Reply.textContent = "";
+    r1Source.textContent = "";
+    r1NextRow.hidden = true;
+    window.scrollTo(0, 0);
+    focusEl(r1Q, true);
+  }
+
+  function pickR1(choice) {
+    if (state.answered) return;
+    state.answered = true;
+    var item = R1[state.idx];
+    var ok = choice === item.a;
+    if (ok) {
+      state.score++;
+      state.streak++;
+    } else {
+      state.streak = 0;
+      state.missed.push(state.idx);
+    }
+    var btns = r1Opts.querySelectorAll(".fc-opt");
+    for (var k = 0; k < btns.length; k++) {
+      btns[k].disabled = true;
+      if (k === item.a) btns[k].classList.add("ok");
+      else if (k === choice) btns[k].classList.add("bad");
+      else btns[k].classList.add("dim");
+    }
+    r1Fb.className = "fc-fb " + (ok ? "ok" : "bad");
+    r1Verdict.className = "fc-verdict " + (ok ? "ok" : "bad");
+    r1Verdict.textContent = ok ? "Correct." : "Not quite.";
+    r1Reply.textContent = item.reply;
+    r1Source.textContent = item.src;
+    r1Fb.hidden = false;
+    r1NextRow.hidden = false;
+    if (window.Mascot && window.Mascot.answer) window.Mascot.answer(ok, state.streak);
+    focusEl(r1Next, true);
+    scrollNearest(r1NextRow);
+  }
+
+  function nextR1() {
+    if (!state.answered) return;
+    state.idx++;
+    if (state.idx >= R1.length) finishRound();
+    else renderR1();
+  }
+
+  /* ---------- Round 2: true or false ---------- */
+
+  function renderR2() {
+    state.answered = false;
+    var item = R2[state.idx];
+    r2Prog.textContent = "Statement " + (state.idx + 1) + " of " + R2.length;
+    r2Meter.style.width = (((state.idx + 1) / R2.length) * 100) + "%";
+    r2Statement.textContent = item.s;
+    r2True.disabled = false;
+    r2False.disabled = false;
+    r2True.className = "";
+    r2False.className = "";
+    r2Fb.hidden = true;
+    r2Fb.className = "fc-fb";
+    r2Verdict.className = "fc-verdict";
+    r2Verdict.textContent = "";
+    r2Fix.textContent = "";
+    r2NextRow.hidden = true;
+    window.scrollTo(0, 0);
+    focusEl(r2Statement, true);
+  }
+
+  function pickR2(choice) {
+    if (state.answered) return;
+    state.answered = true;
+    var item = R2[state.idx];
+    var ok = choice === item.t;
+    if (ok) {
+      state.score++;
+      state.streak++;
+    } else {
+      state.streak = 0;
+      state.missed.push(state.idx);
+    }
+    var rightBtn = item.t ? r2True : r2False;
+    var pickBtn = choice ? r2True : r2False;
+    var otherBtn = choice ? r2False : r2True;
+    r2True.disabled = true;
+    r2False.disabled = true;
+    pickBtn.className = ok ? "ok" : "bad";
+    if (ok) otherBtn.className = "dim";
+    else rightBtn.className = "ok";
+    r2Fb.className = "fc-fb " + (ok ? "ok" : "bad");
+    r2Verdict.className = "fc-verdict " + (ok ? "ok" : "bad");
+    r2Verdict.textContent = (ok ? "Correct. " : "Not quite. ") + "The answer is " + (item.t ? "True." : "False.");
+    r2Fix.textContent = item.fix;
+    r2Fb.hidden = false;
+    r2NextRow.hidden = false;
+    if (window.Mascot && window.Mascot.answer) window.Mascot.answer(ok, state.streak);
+    focusEl(r2Next, true);
+    scrollNearest(r2NextRow);
+  }
+
+  function nextR2() {
+    if (!state.answered) return;
+    state.idx++;
+    if (state.idx >= R2.length) finishRound();
+    else renderR2();
+  }
+
+  /* ---------- End of a round ---------- */
+
+  function addLine(box, cls, text) {
+    var p = document.createElement("p");
+    p.className = cls;
+    p.textContent = text;
+    box.appendChild(p);
+  }
+
+  function addAnswerLine(box, text) {
+    var p = document.createElement("p");
+    p.className = "fc-m-a";
+    var b = document.createElement("b");
+    b.textContent = "Correct answer: ";
+    var s = document.createElement("span");
+    s.className = "fc-m-ans";
+    s.textContent = text;
+    p.appendChild(b);
+    p.appendChild(s);
+    box.appendChild(p);
+  }
+
+  function fillMissed(listEl, titleEl, missed, makeParas) {
+    listEl.innerHTML = "";
+    if (!missed.length) {
+      titleEl.textContent = "Nothing missed.";
+      listEl.hidden = true;
+      return;
+    }
+    titleEl.textContent = "Missed items (" + missed.length + ")";
+    listEl.hidden = false;
+    for (var i = 0; i < missed.length; i++) {
+      var li = document.createElement("li");
+      var box = document.createElement("div");
+      makeParas(box, missed[i]);
+      li.appendChild(box);
+      listEl.appendChild(li);
+    }
+  }
+
+  function renderR1End() {
+    r1Score.textContent = state.score + " / " + R1.length;
+    r1ScoreBox.setAttribute("aria-label", "Score: " + state.score + " out of " + R1.length);
+    r1Msg.textContent = state.missed.length ? "Check the ones you missed, then try again." : "Full marks. Nothing missed.";
+    fillMissed(r1Missed, r1MissTitle, state.missed, function (box, idx) {
+      var item = R1[idx];
+      addLine(box, "fc-m-plan", item.plan);
+      addLine(box, "fc-m-q", item.q);
+      addAnswerLine(box, item.o[item.a]);
+    });
+  }
+
+  function renderR2End() {
+    r2Score.textContent = state.score + " / " + R2.length;
+    r2ScoreBox.setAttribute("aria-label", "Score: " + state.score + " out of " + R2.length);
+    r2Msg.textContent = state.missed.length ? "Check the ones you missed, then try again." : "Full marks. Nothing missed.";
+    fillMissed(r2Missed, r2MissTitle, state.missed, function (box, idx) {
+      var item = R2[idx];
+      addLine(box, "fc-m-stmt", item.s);
+      addAnswerLine(box, item.t ? "True" : "False");
+      addLine(box, "fc-m-fix", item.fix);
+    });
+  }
+
+  function finishRound() {
+    var total = state.round === 1 ? R1.length : R2.length;
+    var acc = Math.round((state.score / total) * 100);
+    if (state.round === 1) {
+      renderR1End();
+      show("r1end");
+      window.scrollTo(0, 0);
+      focusEl($("r1EndTitle"), true);
+    } else {
+      renderR2End();
+      show("r2end");
+      window.scrollTo(0, 0);
+      focusEl($("r2EndTitle"), true);
+    }
+    if (window.Mascot && window.Mascot.end) window.Mascot.end(acc);
+  }
+
+  /* ---------- Wiring ---------- */
+
+  $("goR1").addEventListener("click", function () { startRound(1); });
+  $("goR2").addEventListener("click", function () { startRound(2); });
+  $("r1Quit").addEventListener("click", goHome);
+  $("r2Quit").addEventListener("click", goHome);
+  $("r1Again").addEventListener("click", function () { startRound(1); });
+  $("r2Again").addEventListener("click", function () { startRound(2); });
+  $("r1Rounds").addEventListener("click", goHome);
+  $("r2Rounds").addEventListener("click", goHome);
+  r1Next.addEventListener("click", nextR1);
+  r2Next.addEventListener("click", nextR2);
+  r2True.addEventListener("click", function () { pickR2(true); });
+  r2False.addEventListener("click", function () { pickR2(false); });
+
+  show("home");
+})();
+</script>
+</body>
+</html>
