@@ -156,6 +156,14 @@
   var lastShownAt = 0, pendingId = null, watchTimer = null, introTimer = null, noticeTimer = null, noticeSeq = 0;
   var gTimer = null, gDoneSlot = null;
 
+  /* Guide notices. The wording lives in assets/guide-data.js (DING_NOTICE, DING_TRANSLATED)
+     so it can be edited in one place. Pages without those lines simply show nothing extra. */
+  var guideLang = "en";
+  var NOTICE_KEY = "ding:guide:session-notice";
+  var NOTICE_TEXT = (inGuide && typeof window.DING_NOTICE === "string") ? window.DING_NOTICE : "";
+  var TRANSLATED_TEXT = (inGuide && typeof window.DING_TRANSLATED === "string") ? window.DING_TRANSLATED : "";
+  var noticePending = false, noticeGiven = false, translatedShown = false, translateObs = null;
+
   function pick(list) { return list[Math.floor(Math.random() * list.length)]; }
 
   function setMood(mood) {
@@ -235,6 +243,84 @@
   function tocIsOpen() {
     var b = document.getElementById("tocBtn");
     return !!(b && b.getAttribute("aria-expanded") === "true");
+  }
+
+  /* Session-wide notice flag. Unlike sGet/sSet, this key is not tied to one page, so the
+     notice appears on the first guide page of the visit only. */
+  function sessionNoticeSeen() {
+    try { return !!window.sessionStorage.getItem(NOTICE_KEY); } catch (e) { return false; }
+  }
+  function markSessionNotice() {
+    try { window.sessionStorage.setItem(NOTICE_KEY, "1"); } catch (e) { /* private mode: once per page load */ }
+  }
+
+  function noticeMs(text) {
+    return Math.max(5200, Math.min(12000, (text || "").length * 70));
+  }
+
+  /* A short notice card: same card, close button and polite live region as the guide. */
+  function showNotice(text, ms) {
+    if (!text || !guideStarted || !guideEl) return false;
+    guideSay(text, "happy", ms || noticeMs(text));
+    return true;
+  }
+
+  function showSessionNotice() {
+    if (noticeGiven || !NOTICE_TEXT || !guideStarted || !guideEl) return false;
+    noticeGiven = true;
+    markSessionNotice();
+    return showNotice(NOTICE_TEXT);
+  }
+
+  /* Translation can still happen through an extension or a separate tool. Look for the
+     cheap, well-known signs Google Translate leaves behind. */
+  function hasVerticalAlignFont() {
+    if (!document.body) return false;
+    var fonts = document.body.getElementsByTagName("font");
+    for (var i = 0; i < fonts.length; i++) {
+      var st = fonts[i].getAttribute("style") || "";
+      if (/vertical-align\s*:/i.test(st)) return true;
+    }
+    return false;
+  }
+
+  function pageLooksTranslated() {
+    var html = document.documentElement;
+    if (!html) return false;
+    var cls = html.getAttribute("class") || "";
+    if (/(^|\s)translated/.test(cls)) return true;
+    if (html.getAttribute("lang") !== guideLang) return true;
+    return hasVerticalAlignFont();
+  }
+
+  function stopTranslateWatch() {
+    if (translateObs) {
+      try { translateObs.disconnect(); } catch (e) { /* already gone */ }
+      translateObs = null;
+    }
+  }
+
+  function showTranslatedNotice() {
+    if (translatedShown || !TRANSLATED_TEXT) { stopTranslateWatch(); return; }
+    /* Once per page load: mark it and stop watching before the card changes the page. */
+    translatedShown = true;
+    stopTranslateWatch();
+    showNotice(TRANSLATED_TEXT);
+  }
+
+  function checkTranslation() {
+    if (translatedShown) { stopTranslateWatch(); return; }
+    if (pageLooksTranslated()) showTranslatedNotice();
+  }
+
+  function startTranslateWatch() {
+    if (translatedShown || !TRANSLATED_TEXT) return;
+    if (pageLooksTranslated()) { showTranslatedNotice(); return; }
+    if (!window.MutationObserver || !document.documentElement || !document.body) return;
+    translateObs = new MutationObserver(checkTranslation);
+    /* Class or lang change on <html>; injected <font style="vertical-align: ..."> or wrappers in the body. */
+    translateObs.observe(document.documentElement, { childList: true, subtree: true, attributes: true, attributeFilter: ["class", "lang", "style"] });
+    translateObs.observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ["class", "style"] });
   }
 
   function clearGuideTimer() {
@@ -435,9 +521,14 @@
   }
 
   function maybeShowPending() {
-    if (!pendingId || cardOn || !guideStarted || !guideEl) return;
+    if (cardOn || !guideStarted || !guideEl) return;
     if (Date.now() - lastShownAt < 5000) return;
     if (tocIsOpen()) return;
+    if (noticePending) {
+      noticePending = false;
+      if (showSessionNotice()) return;
+    }
+    if (!pendingId) return;
     var cfg = guideEntry.sections && guideEntry.sections[pendingId];
     if (!cfg) { pendingId = null; return; }
     var seen = getMap("seen"), checks = getMap("checks");
@@ -518,7 +609,9 @@
         sSet("intro", "1");
         showIntro();
       }
+      if (NOTICE_TEXT && !sessionNoticeSeen()) noticePending = true;
       setupObserver();
+      startTranslateWatch();
       watchTimer = setInterval(maybeShowPending, 400);
     }, 700);
   }

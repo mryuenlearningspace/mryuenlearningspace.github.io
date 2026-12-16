@@ -238,3 +238,8 @@ window.DING_GUIDE = {
     }
   }
 };
+
+/* Ding's two guide notices. Edit the wording here; assets/mascot.js reads these lines. */
+window.DING_NOTICE = "This page stays in English on purpose. Read it in English first, and look up single words when you need to.";
+window.DING_TRANSLATED = "Looks like a translator is on. Switch it off and try the English: you learn more from the sentence than from the translation. Stuck on a word? Look it up, then read the sentence again.";
+
