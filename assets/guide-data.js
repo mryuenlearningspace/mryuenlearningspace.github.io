@@ -24,7 +24,7 @@ window.DING_GUIDE = {
   },
 
   "f1/2026-27-term1/index": {
-    intro: "Two games, ten minutes each. Do the one you are weaker at first."
+    intro: "Two games: Word Quest takes 20 minutes, Grammar Quest 10. Do the one you are weaker at first."
   },
 
   "f3/index": {
@@ -32,7 +32,7 @@ window.DING_GUIDE = {
   },
 
   "f3/2026-27-term1/index": {
-    intro: "Two games, ten minutes each. Do the one you are weaker at first."
+    intro: "Two games: Word Quest takes 20 minutes, Grammar Quest 10. Do the one you are weaker at first."
   },
 
   "f4/index": {

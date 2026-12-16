@@ -120,8 +120,8 @@ body.title-open #hud,body.title-open #dpad,body.title-open #cam,body.title-open 
 
 <!-- =====================================================================
      TEACHER EDITING AREA
-     1. CONFIG.GAME_SECONDS : how long the game lasts (600 = 10 minutes)
-     2. CONFIG.PER_LOCK     : questions at each place (6 x 5 places = 30 questions)
+     1. CONFIG.GAME_SECONDS : how long the game lasts (1200 = 20 minutes)
+     2. CONFIG.PER_LOCK     : questions at each place (12 x 5 places = 60 questions)
      3. CONFIG.START_LEVEL  : 1 = start easy (recommended for weaker students)
      4. CONFIG.SUBMIT_URL   : paste the Power Automate "When an HTTP request is
                               received" URL here. Leave empty if you use a Form.
@@ -140,8 +140,8 @@ body.title-open #hud,body.title-open #dpad,body.title-open #cam,body.title-open 
      ===================================================================== -->
 <script>
 const CONFIG = {
-  GAME_SECONDS: 600,
-  PER_LOCK: 6,
+  GAME_SECONDS: 1200,
+  PER_LOCK: 12,
   START_LEVEL: 1,
   SUBMIT_URL: "",
   FORM_URL: ""
@@ -184,15 +184,7 @@ pers: [
   {id:"p5", w:"playful", zh:"愛玩鬧的", d:"is funny and not serious", s:"The puppy is ___. It wants to run and play all day."},
   {id:"p6", w:"shy", zh:"害羞的", d:"feels nervous around new people", s:"Sally is quite ___, so she is hiding behind the others."},
   {id:"p7", w:"sociable", zh:"好交際的", d:"likes to meet and spend time with people", s:"Dan made lots of friends in the first week. He is very ___."},
-  {id:"p8", w:"sporty", zh:"擅長運動的", d:"enjoys playing sports and is good at them", s:"Toby is ___. He is good at ball games."},
-  {id:"p9", w:"brave", zh:"勇敢的", d:"not afraid to face danger or difficult situations", s:"The ___ firefighter ran into the burning building to save the child."},
-  {id:"p10", w:"cheerful", zh:"開朗的", d:"happy and positive in a way that makes others feel happy", s:"Our ___ class teacher always smiles and cheers us up in the morning."},
-  {id:"p11", w:"generous", zh:"慷慨的", d:"happy to give money, time or help to other people", s:"My uncle is very ___. He often buys gifts for the children in our neighbourhood."},
-  {id:"p12", w:"hard-working", zh:"勤奮的", d:"puts a lot of effort into work or study", s:"Mei is very ___. She practises the piano for two hours every day.", nx:["p14"]},
-  {id:"p13", w:"honest", zh:"誠實的", d:"always tells the truth and does not cheat", s:"Kai is an ___ boy. He told the teacher that he had broken the window."},
-  {id:"p14", w:"lazy", zh:"懶惰的", d:"does not want to work or make an effort", s:"The ___ cat sleeps on the sofa all day and never chases the mouse.", nx:["p12"]},
-  {id:"p15", w:"patient", zh:"有耐性的", d:"can wait for a long time without getting angry", s:"Our art teacher is very ___. She explains the same step again and again without getting annoyed."},
-  {id:"p16", w:"polite", zh:"有禮貌的", d:"behaves in a kind and respectful way towards other people", s:"The ___ boy always says 'Thank you' and holds the door open for others."}
+  {id:"p8", w:"sporty", zh:"擅長運動的", d:"enjoys playing sports and is good at them", s:"Toby is ___. He is good at ball games."}
 ],
 school: [
   {id:"s1", w:"be a member of ...", zh:"是……的成員", d:"to belong to a club or a team (you are already in it)", s:"Sally would like to ___ the football team.", a:"be a member of", t:false, nx:["s5"]},
@@ -200,13 +192,7 @@ school: [
   {id:"s3", w:"have meetings", zh:"開會", d:"to meet together regularly to talk about something", s:"The English Club members ___ once a week."},
   {id:"s4", w:"have ... practice", zh:"進行……練習", d:"to practise an activity such as choir or football regularly", s:"We ___ every Monday after school.", a:"have choir practice", t:false},
   {id:"s5", w:"join ...", zh:"加入……", d:"to become a member of a club or a team (you are not in it yet)", s:"Dan and Emma want more people to ___ their club.", a:"join", t:false, nx:["s1"]},
-  {id:"s6", w:"take part in ...", zh:"參加……", d:"to join in an activity or an event", s:"I hope to ___ the school play this year.", a:"take part in", t:false},
-  {id:"s9", w:"do revision", zh:"溫習", d:"study your notes again to prepare for a test", s:"I ___ every evening so that I can remember what I learnt in class."},
-  {id:"s10", w:"give a presentation", zh:"做報告", d:"speak in front of the class about a topic", s:"Our group will ___ about recycling to the whole class next Friday."},
-  {id:"s11", w:"hand in homework", zh:"交功課", d:"give your finished work to the teacher", s:"You must ___ on time; the teacher marks it before morning assembly."},
-  {id:"s12", w:"take an exam", zh:"參加考試", d:"do a test to show what you have learnt", s:"We will ___ at the end of the term to show what we have learnt."},
-  {id:"s13", w:"take notes", zh:"摘錄筆記", d:"write down the main points while you listen or read", s:"During the lesson, I ___ so that I can review the main points later."},
-  {id:"s14", w:"wear a school uniform", zh:"穿校服", d:"put on the clothes that all students at your school must wear", s:"All students must ___ from Monday to Friday."}
+  {id:"s6", w:"take part in ...", zh:"參加……", d:"to join in an activity or an event", s:"I hope to ___ the school play this year.", a:"take part in", t:false}
 ],
 hobby: [
   {id:"h1", w:"calligraphy", zh:"書法", d:"the art of writing beautiful letters", s:"I took up ___ because I am interested in traditional culture."},
@@ -216,15 +202,7 @@ hobby: [
   {id:"h5", w:"ice-skating", zh:"溜冰", d:"moving on ice with special boots", s:"I go ___ at the rink every Saturday in winter."},
   {id:"h6", w:"martial arts", zh:"武術", d:"sports such as kung fu, judo and karate", s:"I want to keep fit and learn how to protect myself, so I chose ___ as a hobby."},
   {id:"h7", w:"playing the ...", zh:"演奏……（樂器）", d:"playing a musical instrument such as the violin or the drums", s:"My hobby is ___. I formed a rock band with some friends.", a:"playing the drums", t:false},
-  {id:"h8", w:"vlogging", zh:"拍影片分享生活", d:"making and sharing videos about your life online", s:"Emma loves taking photos and videos, so she started ___."},
-  {id:"h9", w:"baking", zh:"烘焙", d:"making cakes, bread and other food in an oven", s:"I love ___ because the whole house smells sweet when my cakes come out of the oven."},
-  {id:"h10", w:"cycling", zh:"踏單車", d:"riding a bicycle for pleasure or exercise", s:"My father and I go ___ in the park every Sunday morning."},
-  {id:"h11", w:"drawing", zh:"素描", d:"making pictures with a pencil or pen", s:"She enjoys ___ animals with a pencil, and her sketches look very real.", nx:["h14"]},
-  {id:"h12", w:"gardening", zh:"園藝", d:"planting and looking after plants and flowers", s:"My grandmother enjoys ___ and spends every afternoon with her roses."},
-  {id:"h13", w:"knitting", zh:"編織", d:"making clothes such as scarves with wool and two long needles", s:"My aunt enjoys ___ and she made this warm scarf with wool in one week."},
-  {id:"h14", w:"painting", zh:"繪畫", d:"making pictures with paints and a brush", s:"Leo took up ___ last year and now he can paint beautiful landscapes with watercolours.", nx:["h11"]},
-  {id:"h15", w:"photography", zh:"攝影", d:"taking pictures with a camera", s:"Ben joined the camera club because he is interested in ___."},
-  {id:"h16", w:"swimming", zh:"游泳", d:"moving through water using your arms and legs for exercise or fun", s:"We go ___ in the school pool every Tuesday afternoon."}
+  {id:"h8", w:"vlogging", zh:"拍影片分享生活", d:"making and sharing videos about your life online", s:"Emma loves taking photos and videos, so she started ___."}
 ],
 why: [
   {id:"r1", w:"develop new skills", zh:"培養新技能", d:"learn how to do new things", s:"I joined the cooking class because I want to ___."},
@@ -234,15 +212,7 @@ why: [
   {id:"r5", w:"have fun with friends", zh:"與朋友玩得開心", d:"enjoy spending time with people you know and like", s:"I play basketball with my classmates because I want to ___."},
   {id:"r6", w:"keep fit", zh:"保持健康", d:"get to exercise regularly", s:"I go swimming three times a week because I want to ___."},
   {id:"r7", w:"learn about the world", zh:"認識世界", d:"find out about people, places and things far from home", s:"I collect postcards because I can ___."},
-  {id:"r8", w:"make new friends", zh:"結識新朋友", d:"meet new people and get to know them", s:"Ricky and Emma took up calligraphy together. It gave them the chance to ___."},
-  {id:"r9", w:"build teamwork skills", zh:"培養團隊合作技巧", d:"learn how to work well with other people in a group", s:"In the school basketball team, I want to ___ and learn how to work well with other players.", nx:["r8"]},
-  {id:"r10", w:"care for animals", zh:"愛護動物", d:"look after pets or other animals and keep them safe", s:"I volunteer at the animal shelter because I want to ___ in my free time."},
-  {id:"r11", w:"help other people", zh:"幫助別人", d:"do something good for others when they need it", s:"I joined the school visit to the elderly home because I want to ___."},
-  {id:"r12", w:"improve concentration", zh:"提升專注力", d:"help you focus your mind on one thing for longer", s:"Doing jigsaw puzzles every day helps me ___ and work without getting distracted."},
-  {id:"r13", w:"learn a new language", zh:"學習新語言", d:"study how to speak and write in another language", s:"I watch French cartoons because I want to ___ in a fun way.", nx:["r7"]},
-  {id:"r14", w:"make others laugh", zh:"逗人發笑", d:"tell jokes or do funny things so that people laugh", s:"My uncle loves to ___ at family dinners by telling silly jokes."},
-  {id:"r15", w:"protect the environment", zh:"保護環境", d:"do things to keep nature clean and safe", s:"I joined the beach clean-up because I want to ___ and keep our sea free from plastic."},
-  {id:"r16", w:"spend time outdoors", zh:"到戶外活動", d:"be outside in the fresh air instead of staying inside", s:"I joined the hiking club because I want to ___ instead of staying at home all day.", nx:["r6"]}
+  {id:"r8", w:"make new friends", zh:"結識新朋友", d:"meet new people and get to know them", s:"Ricky and Emma took up calligraphy together. It gave them the chance to ___."}
 ],
 equip: [
   {id:"e1", w:"catch the ball", zh:"接球", d:"use your hands to stop a ball that is flying towards you", s:"Keep your eyes on the ball and ___ with both hands."},
@@ -252,15 +222,7 @@ equip: [
   {id:"e5", w:"shoot the ball", zh:"投球", d:"throw the ball at the hoop to score", s:"Keep your eyes on the hoop when you ___."},
   {id:"e6", w:"swing the racket", zh:"揮動球拍", d:"move the racket through the air to hit the shuttlecock", s:"___ as if you are throwing a ball."},
   {id:"e7", w:"wear knee pads", zh:"戴上護膝", d:"put on pads that protect your knees", s:"Before you play volleyball, ___ to protect your knees."},
-  {id:"e8", w:"wear wristbands", zh:"戴上護腕", d:"put on bands around your wrists", s:"Many tennis players ___ to keep their hands dry."},
-  {id:"e9", w:"hold the bat", zh:"握住球棒", d:"keep the bat in your hands in the right way", s:"In baseball, you should ___ with both hands before you swing."},
-  {id:"e10", w:"kick the ball", zh:"踢球", d:"hit the ball with your foot", s:"A footballer can ___ with either foot.", nx:["e2","e4","e5"]},
-  {id:"e11", w:"serve the ball", zh:"發球", d:"hit the ball to start a game such as tennis or volleyball", s:"In tennis, you ___ over the net to start each point.", nx:["e3"]},
-  {id:"e12", w:"head the ball", zh:"頂球", d:"hit the ball with your head", s:"In football, when the ball is too high for your foot, you can ___ into the goal."},
-  {id:"e13", w:"block the ball", zh:"擋球", d:"stop the ball from going past you by putting your body or arms in its way", s:"In volleyball, you can ___ by jumping up with your arms straight above the net."},
-  {id:"e14", w:"wear a helmet", zh:"戴上頭盔", d:"put on a hard hat that protects your head", s:"Before you ride your bike, you should ___ to protect your head."},
-  {id:"e15", w:"wear shin pads", zh:"戴上護脛", d:"put on pads that protect the lower part of your legs", s:"Footballers ___ to protect their lower legs from kicks."},
-  {id:"e16", w:"wear swimming goggles", zh:"戴上泳鏡", d:"put on close-fitting glasses that protect your eyes in the water", s:"When you swim in a pool, you should ___ to protect your eyes from the water."}
+  {id:"e8", w:"wear wristbands", zh:"戴上護腕", d:"put on bands around your wrists", s:"Many tennis players ___ to keep their hands dry."}
 ],
 people: [
   {id:"o1", w:"athlete", zh:"運動員", d:"a person who competes in sports competitions", s:"An ___ trains hard every day for the competition."},
@@ -270,15 +232,7 @@ people: [
   {id:"o5", w:"opponent", zh:"對手", d:"the person or team that plays against you", s:"In the final, my ___ was very strong, but I stayed calm."},
   {id:"o6", w:"referee", zh:"裁判", d:"the person who makes sure the rules are followed in a game", s:"The ___ blew the whistle when a player broke the rules."},
   {id:"o7", w:"spectator", zh:"觀眾", d:"a person who watches a game or an event", s:"Every ___ at the match had a ticket."},
-  {id:"o8", w:"supporter", zh:"支持者", d:"a person who likes a player or a team and wants them to win", s:"Did you hear your ___ cheering for you?"},
-  {id:"o9", w:"cheerleader", zh:"啦啦隊員", d:"a person who leads the crowd in cheering for a team", s:"The ___ waved her pom-poms and led the crowd in a chant for our team."},
-  {id:"o10", w:"defender", zh:"後衛", d:"a player whose job is to stop the other team from scoring", s:"As a ___, she stays near her own goal and stops the other team from attacking."},
-  {id:"o11", w:"finalist", zh:"決賽選手", d:"a person or team that has reached the final round of a competition", s:"Our school basketball team won the semi-final, so we are now a ___."},
-  {id:"o12", w:"goalkeeper", zh:"守門員", d:"the player who tries to stop the ball from going into the goal", s:"The ___ dived to catch the ball before it went into the net."},
-  {id:"o13", w:"judge", zh:"評判", d:"a person who decides the score in a competition such as gymnastics", s:"In gymnastics, the ___ decides how many points each athlete gets for a routine.", nx:["o6"]},
-  {id:"o14", w:"teammate", zh:"隊友", d:"another member of the same team as you", s:"You should pass the ball to a ___ who is in a better position.", nx:["o5"]},
-  {id:"o15", w:"winner", zh:"勝出者", d:"the person who comes first or does best in a game or competition", s:"At the end of the race, the ___ received a gold medal.", nx:["o16"]},
-  {id:"o16", w:"loser", zh:"落敗者", d:"the person who does not win a game or competition", s:"Although he was the ___, he shook hands with the champion and smiled.", nx:["o15"]}
+  {id:"o8", w:"supporter", zh:"支持者", d:"a person who likes a player or a team and wants them to win", s:"Did you hear your ___ cheering for you?"}
 ]
 };
 
@@ -300,7 +254,7 @@ Object.keys(WORDS).forEach(function (k) {
   <div id="hudRow">
     <div class="pill">&#128293; <span id="streak">0</span></div>
     <div class="pill">&#128682; <span id="locksDone">0</span></div>
-    <div class="pill" id="pTime">10:00</div>
+    <div class="pill" id="pTime">20:00</div>
   </div>
   <div id="btns">
     <button class="ib" id="bHelp" title="Word list">?</button>
@@ -367,7 +321,7 @@ Object.keys(WORDS).forEach(function (k) {
 </svg></div>
       <div class="emo">&#128276;</div>
       <div class="ttl">The Golden Bell: Word Quest</div>
-      <div class="sub2">Form 1 word quest · 10 minutes · 92 words</div>
+      <div class="sub2">Form 1 word quest · 20 minutes · 46 words</div>
     </div>
     <p class="big">The Golden Bell has lost its words. <b>Five word doors</b> stand between you and the bell. Walk around the school, open each door, and the bell is yours.</p>
     <label for="nameIn">Your name</label>
@@ -380,7 +334,7 @@ Object.keys(WORDS).forEach(function (k) {
     <ol class="steps" style="margin-top:0">
       <li>Walk with the <b>arrow buttons</b> on the screen (or <b>W A S D</b> and the arrow keys on a computer).</li>
       <li>Walk into a <b>glowing beacon</b> to open that place's door.</li>
-      <li>Answer <b>6 questions</b>. Right answers make the next one harder, wrong answers make it easier.</li>
+      <li>Answer <b>12 questions</b>. Right answers make the next one harder, wrong answers make it easier.</li>
       <li>Open all five doors, then go to the <b>Golden Bell</b> in the middle for the final round.</li>
       <li>When the bell rings you get your own <b>stats chart</b>.</li>
     </ol>
@@ -1053,6 +1007,7 @@ function pickType(it, level) {
   }
   var last = histOf(it).lastType;
   var ok = types.filter(function (t) { return t !== last; });
+  if (!ok.length && types.length === 1) return "d2w"; // gap6 only: come back in a different shape
   var list = ok.length ? ok : types;
   return list[Math.floor(Math.random() * list.length)];
 }

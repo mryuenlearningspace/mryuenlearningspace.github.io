@@ -100,7 +100,7 @@ svg.radar{width:100%;height:auto;max-width:360px;display:block;margin:0 auto}
   <div class="hud">
     <div class="pill" id="hud-streak">&#128293; <span id="streak">0</span></div>
     <div class="pill" id="hud-q">Q <span id="qnum">0</span></div>
-    <div class="pill time" id="hud-time">10:00</div>
+    <div class="pill time" id="hud-time">20:00</div>
   </div>
   <div class="locks" id="locks"></div>
 
@@ -329,8 +329,8 @@ svg.radar{width:100%;height:auto;max-width:360px;display:block;margin:0 auto}
 
 <script>
 /* ================= TEACHER EDITING AREA =================
-   1. GAME_SECONDS : how long the game lasts (600 = 10 minutes)
-   2. PER_DOOR     : questions per door (6 x 5 doors = 30 questions, then a bonus round)
+   1. GAME_SECONDS : how long the game lasts (1200 = 20 minutes)
+   2. PER_DOOR     : questions per door (12 x 5 doors = 60 questions, then a bonus round)
    3. START_LEVEL  : 1 = start easy (recommended for weaker students)
    4. SUBMIT_URL   : paste the Power Automate "When an HTTP request is received" URL here.
                      Leave empty if you use a Microsoft Form instead.
@@ -348,8 +348,8 @@ svg.radar{width:100%;height:auto;max-width:360px;display:block;margin:0 auto}
         nx  ids of words that must not appear as wrong options for this word
    ======================================================== */
 const CONFIG = {
-  GAME_SECONDS: 600,
-  PER_DOOR: 6,
+  GAME_SECONDS: 1200,
+  PER_DOOR: 12,
   START_LEVEL: 1,
   SUBMIT_URL: "",
   FORM_URL: ""
@@ -358,7 +358,7 @@ const CONFIG = {
 const GAME = {
   title: "The Last Bell: Word Quest",
   emo: "&#128218;",
-  sub: "Five doors. Ten minutes. Ninety-six words.",
+  sub: "Five doors. Twenty minutes. Forty-eight words.",
   intro: "The school time capsule is sealed with five word doors. Each door hides one part of your vocabulary book.",
   how: "The questions change with you: get them right and they get harder, get them wrong and they get easier. A word can come back, but it is always asked in a different way. Stuck? Open the word list under the question. When the bell rings you get your own stats chart."
 };
@@ -389,15 +389,7 @@ feel: {unit:"Unit 1", name:"Adjectives to describe feelings", items:[
   {id:"f5", w:"grateful", zh:"感激的", d:"thankful", s:"I am ___ to my teacher for helping me with the project."},
   {id:"f6", w:"optimistic", zh:"樂觀的", d:"believing that good things will happen", s:"She is ___ about the exam. She thinks she will do well.", nx:["f7"]},
   {id:"f7", w:"pessimistic", zh:"悲觀的", d:"believing that bad things will happen", s:"My parents are ___ about my results. They think I will fail.", nx:["f6"]},
-  {id:"f8", w:"worthless", zh:"自覺沒用的", d:"feeling that you have no good qualities", s:"After the argument, he felt ___, as if nobody cared about him."},
-  {id:"f9", w:"anxious", zh:"焦慮的", d:"worried and nervous about something that may happen", s:"I felt ___ before the exam because I was afraid I might fail."},
-  {id:"f10", w:"ashamed", zh:"慚愧的", d:"feeling bad and guilty because you did something wrong", s:"He felt ___ after he lied to his mother, so he told her the truth.", nx:["f12"]},
-  {id:"f11", w:"delighted", zh:"欣喜的", d:"very pleased and happy", s:"We were ___ to hear that our team had won the final.", nx:["f15"]},
-  {id:"f12", w:"embarrassed", zh:"尷尬的", d:"feeling worried and uncomfortable in front of other people", s:"I felt ___ when I tripped in front of the whole class.", nx:["f10"]},
-  {id:"f13", w:"homesick", zh:"想家的", d:"sad because you are away from home and miss your family", s:"After two weeks at the boarding school, she felt ___ and wanted to call her parents."},
-  {id:"f14", w:"jealous", zh:"妒忌的", d:"unhappy because you want what someone else has", s:"He was ___ of his sister because she got a new bike and he did not."},
-  {id:"f15", w:"proud", zh:"自豪的", d:"pleased about something good that you or someone close to you has done", s:"Ming was ___ of his sister when she won the swimming medal."},
-  {id:"f16", w:"relieved", zh:"鬆一口氣的", d:"happy and relaxed because something worrying has ended", s:"I was ___ when I found my lost wallet, so I let out a long breath."}
+  {id:"f8", w:"worthless", zh:"自覺沒用的", d:"feeling that you have no good qualities", s:"After the argument, he felt ___, as if nobody cared about him."}
 ]},
 cope: {unit:"Unit 1", name:"Ways to cope with stress and unhappiness", items:[
   {id:"c1", w:"count your blessings", zh:"想想自己擁有的福氣", d:"think about what you have, not what you do not have", s:"When you feel low, ___ instead of complaining."},
@@ -407,15 +399,7 @@ cope: {unit:"Unit 1", name:"Ways to cope with stress and unhappiness", items:[
   {id:"c5", w:"have a good laugh", zh:"開懷大笑", d:"laugh with friends and forget your problems", s:"Tell a friend what happened and ___; you will feel better."},
   {id:"c6", w:"meditate", zh:"冥想", d:"sit quietly, close your eyes and focus on your breathing", s:"Find a quiet place, close your eyes and ___."},
   {id:"c7", w:"spend time in nature", zh:"親近大自然", d:"go outside, for example walk in a country park", s:"When I feel stressed, I ___ such as walking in a country park."},
-  {id:"c8", w:"stop comparing yourself with others", zh:"不要與別人比較", d:"focus on what you do well, not on what others do", s:"Focus on your own strengths and ___."},
-  {id:"c9", w:"ask for help", zh:"尋求幫助", d:"tell someone you trust that you need support", s:"When the homework feels too hard, ___ from your teacher or parents instead of giving up alone."},
-  {id:"c10", w:"get enough sleep", zh:"睡眠充足", d:"rest for long enough at night", s:"If you feel tired every morning, you should try to ___ at night."},
-  {id:"c11", w:"keep a diary", zh:"寫日記", d:"write down your thoughts and feelings each day", s:"When my thoughts are too busy, I ___ so that I can read them again later."},
-  {id:"c12", w:"listen to calming music", zh:"聽平靜的音樂", d:"play soft music that helps you feel calm", s:"After a long day at school, I ___ to help my mind slow down."},
-  {id:"c13", w:"plan your time well", zh:"好好分配時間", d:"decide what to do and when so that you do not feel rushed", s:"To avoid handing in homework late, ___ and put the most important tasks first."},
-  {id:"c14", w:"set realistic goals", zh:"訂立切實可行的目標", d:"decide on aims that you can really reach", s:"Instead of trying to finish everything in one night, ___ that you can really reach."},
-  {id:"c15", w:"take a break", zh:"休息一下", d:"stop working for a short time to rest", s:"If you have been studying for two hours, ___ and stretch your legs."},
-  {id:"c16", w:"take deep breaths", zh:"深呼吸", d:"breathe in and out slowly to help yourself feel calm", s:"Before the test starts, ___ through your nose and out through your mouth."}
+  {id:"c8", w:"stop comparing yourself with others", zh:"不要與別人比較", d:"focus on what you do well, not on what others do", s:"Focus on your own strengths and ___."}
 ]},
 biz: {unit:"Unit 2", name:"Phrases related to setting up a business", items:[
   {id:"b1", w:"create a schedule", zh:"制定時間表", d:"plan what to do and when to do it", s:"Before the fair, we need to ___ so everyone knows what to do."},
@@ -425,15 +409,7 @@ biz: {unit:"Unit 2", name:"Phrases related to setting up a business", items:[
   {id:"b5", w:"promote an event", zh:"宣傳活動", d:"tell more people about an event so that they come", s:"We put posters everywhere to ___."},
   {id:"b6", w:"recruit employees", zh:"招聘員工", d:"hire new people to work for you", s:"The shop is growing, so the owner needs to ___."},
   {id:"b7", w:"set up a stall", zh:"設置攤位", d:"start a small shop with an open front", s:"Our class will ___ at the Christmas fair to sell handmade gifts."},
-  {id:"b8", w:"source products", zh:"採購貨源", d:"get products from a particular place", s:"We must ___ from a reliable supplier."},
-  {id:"b9", w:"compare prices", zh:"比較價格", d:"check how much different shops charge for the same thing", s:"Before we buy materials, let's ___ at three shops to find the cheapest option."},
-  {id:"b10", w:"cover the costs", zh:"支付成本", d:"have enough money to pay for what you need", s:"We priced the drinks at $10 so that sales would ___ of the stall.", nx:["b12"]},
-  {id:"b11", w:"keep financial records", zh:"保存財務紀錄", d:"write down all the money that comes in and goes out", s:"To know whether the stall is earning money, we must ___ every day."},
-  {id:"b12", w:"make a profit", zh:"賺取利潤", d:"earn more money from sales than you spend on costs", s:"The stall sold out and took in $2,000 more than it spent, so the class will ___ for the first time.", nx:["b10"]},
-  {id:"b13", w:"place an order", zh:"下訂單", d:"ask a company to send you goods", s:"We need more paper cups, so let's ___ with the supplier today.", nx:["b8"]},
-  {id:"b14", w:"share the workload", zh:"分擔工作量", d:"divide the jobs among the members of a team", s:"There is a lot to do before the fair, so let's ___ instead of leaving everything to one person."},
-  {id:"b15", w:"sign a contract", zh:"簽署合約", d:"write your name on a formal agreement to show that you accept it", s:"We agreed to rent the hall for $500 and will ___ with the owner tomorrow."},
-  {id:"b16", w:"train staff", zh:"培訓員工", d:"teach workers how to do their jobs", s:"Before the fair opens, we will ___ so that everyone knows how to use the cash register."}
+  {id:"b8", w:"source products", zh:"採購貨源", d:"get products from a particular place", s:"We must ___ from a reliable supplier."}
 ]},
 mkt: {unit:"Unit 2", name:"Words and phrases related to marketing", items:[
   {id:"m1", w:"campaign", zh:"宣傳活動", d:"a series of activities to promote a business or a product", s:"The company started a new advertising ___ on social media.", nx:["m6"]},
@@ -443,15 +419,7 @@ mkt: {unit:"Unit 2", name:"Words and phrases related to marketing", items:[
   {id:"m5", w:"loyalty points", zh:"積分獎賞", d:"points that regular customers collect and exchange for products", s:"Regular customers can collect ___ and exchange them for free drinks."},
   {id:"m6", w:"promotion", zh:"促銷", d:"an activity that advertises a product or service", s:"The company holds a ___ to advertise its new trainers.", nx:["m1"]},
   {id:"m7", w:"sales strategy", zh:"銷售策略", d:"a detailed plan for selling products", s:"The team is working on a ___ to increase sales by 20%."},
-  {id:"m8", w:"slogan", zh:"口號", d:"a short phrase used to advertise a product", s:"The new ___ should be shortened to make it easier to remember."},
-  {id:"m9", w:"advertisement", zh:"廣告", d:"a notice, picture or short film that tells people about a product", s:"The company put an ___ in the newspaper to tell readers about its new phone.", nx:["m6"]},
-  {id:"m10", w:"brand", zh:"品牌", d:"the name and image of a company and its products", s:"This sports ___ is known all over the world for its football shoes.", nx:["m4"]},
-  {id:"m11", w:"free sample", zh:"免費試用品", d:"a small amount of a product that customers can try without paying", s:"The shop gave every customer a ___ of the new chocolate bar."},
-  {id:"m12", w:"influencer", zh:"網絡紅人", d:"a person on social media who promotes products to their followers", s:"The company sent its new headphones to a popular ___ who makes videos for teenagers."},
-  {id:"m13", w:"launch party", zh:"新品發布會", d:"an event held to introduce a new product to customers", s:"The company will hold a ___ to introduce its new phone to journalists and customers.", nx:["m1"]},
-  {id:"m14", w:"online shop", zh:"網上商店", d:"a place on the internet where customers buy and sell goods", s:"You do not need to visit the store; you can order the bag from the ___."},
-  {id:"m15", w:"prize draw", zh:"抽獎", d:"a competition in which customers win a prize by chance", s:"Everyone who spends over $100 can enter the ___ to win a free trip to Japan."},
-  {id:"m16", w:"voucher", zh:"優惠券", d:"a piece of paper or code that can be exchanged for goods or a discount", s:"This ___ can be exchanged for a free drink at any of our shops.", nx:["m2"]}
+  {id:"m8", w:"slogan", zh:"口號", d:"a short phrase used to advertise a product", s:"The new ___ should be shortened to make it easier to remember."}
 ]},
 invadj: {unit:"Unit 3", name:"Adjectives to describe inventions", items:[
   {id:"i1", w:"built-in", zh:"內置的", d:"part of the thing and cannot be removed", s:"The pod has a ___ sensor that records the user's heart rate."},
@@ -461,15 +429,7 @@ invadj: {unit:"Unit 3", name:"Adjectives to describe inventions", items:[
   {id:"i5", w:"low-cost", zh:"低成本的", d:"cheap", s:"The invention is ___; almost every family can afford it."},
   {id:"i6", w:"original", zh:"原創的", d:"new and unlike anything before", s:"Her idea is ___; nobody has thought of it before."},
   {id:"i7", w:"practical", zh:"實用的", d:"useful in everyday life", s:"A ___ invention solves a real problem, so people will actually buy it."},
-  {id:"i8", w:"timely", zh:"及時的", d:"available at just the right time", s:"The water purifier is a ___ invention because many villages need clean water now."},
-  {id:"i17", w:"automatic", zh:"自動的", d:"works by itself without a person doing it", s:"The ___ doors open as soon as you walk towards them."},
-  {id:"i18", w:"compact", zh:"小巧的", d:"small and easy to carry or fit into a small space", s:"This ___ speaker fits easily into your pocket.", nx:["i21"]},
-  {id:"i19", w:"durable", zh:"耐用的", d:"strong and can be used for a long time", s:"These ___ school bags still look new after three years of daily use.", nx:["i22"]},
-  {id:"i20", w:"eco-friendly", zh:"環保的", d:"does not harm the environment", s:"This ___ water bottle is made from recycled plastic.", nx:["i2"]},
-  {id:"i21", w:"lightweight", zh:"輕便的", d:"weighs very little and is easy to carry", s:"The ___ laptop weighs less than one kilogram, so it is easy to carry to school.", nx:["i18"]},
-  {id:"i22", w:"reliable", zh:"可靠的", d:"always works well when you need it", s:"Our old printer is slow, but it is ___ and has never broken down.", nx:["i19"]},
-  {id:"i23", w:"waterproof", zh:"防水的", d:"does not let water in", s:"Take a ___ jacket because it may rain heavily this afternoon."},
-  {id:"i24", w:"wireless", zh:"無線的", d:"works without cables", s:"The ___ headphones can play music from your phone across the room."}
+  {id:"i8", w:"timely", zh:"及時的", d:"available at just the right time", s:"The water purifier is a ___ invention because many villages need clean water now."}
 ]},
 invproc: {unit:"Unit 3", name:"Describing the invention process", items:[
   {id:"i9",  w:"demand for", zh:"對……的需求", d:"how much people want a product", s:"There is a growing ___ for vegetarian burgers.", a:"demand", alt:["demand for"]},
@@ -479,15 +439,7 @@ invproc: {unit:"Unit 3", name:"Describing the invention process", items:[
   {id:"i13", w:"inspired by", zh:"靈感來自", d:"based on an idea from something else", s:"The snack was ___ the TV show LEGO Masters."},
   {id:"i14", w:"launch", zh:"推出（上市）", d:"the start of selling a new product", s:"The company will hold the ___ of its new phone next month."},
   {id:"i15", w:"prototype", zh:"原型", d:"the first model of an invention", s:"When users tried the first ___, they said it was too noisy."},
-  {id:"i16", w:"solution to", zh:"……的解決方法", d:"a way to solve a problem", s:"The meal-in-a-drink is a ___ the problem of not having time to cook."},
-  {id:"i25", w:"brainstorm", zh:"集思廣益", d:"meet in a group to suggest many new ideas", s:"At the start of the project, the whole team met to ___ as many ideas as possible."},
-  {id:"i26", w:"feedback", zh:"意見回饋", d:"comments and opinions about how good or useful something is", s:"After the first trial, the inventor asked users for ___ so that she could improve the design."},
-  {id:"i27", w:"research", zh:"研究", d:"study and collect information about something", s:"Before they built the machine, the team did some ___ to find out what users needed."},
-  {id:"i28", w:"test", zh:"測試", d:"try something to see whether it works correctly", s:"Engineers must ___ the prototype many times to make sure it is safe."},
-  {id:"i29", w:"improve", zh:"改良", d:"make something better", s:"The first model was too heavy, so the team tried to ___ it with lighter materials."},
-  {id:"i30", w:"produce", zh:"生產", d:"make goods in large amounts, usually in a factory", s:"Once the design is ready, the factory will ___ thousands of the new lamps each week."},
-  {id:"i31", w:"invent", zh:"發明", d:"create something that did not exist before", s:"She wanted to ___ something that had never existed before, so she started drawing her idea.", nx:["i10"]},
-  {id:"i32", w:"apply for a patent", zh:"申請專利", d:"ask the government for the official right to be the only maker of an invention", s:"Before showing the design to companies, the inventor decided to ___ to protect the idea."}
+  {id:"i16", w:"solution to", zh:"……的解決方法", d:"a way to solve a problem", s:"The meal-in-a-drink is a ___ the problem of not having time to cook."}
 ]}
 };
 /* ================= END TEACHER EDITING AREA ================= */
@@ -638,6 +590,7 @@ function pickType(it, level){
   }
   const last = histOf(it).lastType;
   const ok = types.filter(t => t !== last);
+  if(!ok.length && types.length === 1) return "d2w"; // gap6 only: come back in a different shape
   const list = ok.length ? ok : types;
   return list[Math.floor(Math.random() * list.length)];
 }
