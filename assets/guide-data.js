@@ -36,7 +36,7 @@ window.DING_GUIDE = {
   },
 
   "f4/index": {
-    intro: "Listening, reading or writing? The notes are under the unit list."
+    intro: "Four papers. Pick the paper you are revising."
   },
 
   "f4/unit-2/index": {
