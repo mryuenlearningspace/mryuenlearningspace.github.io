@@ -62,22 +62,6 @@ details p{margin:8px 0 0;font-size:15px;line-height:1.55}
 .shape svg{width:100%;height:auto;display:block}
 .shape h3{margin:0 0 6px;font-size:16px}
 .shape p{margin:6px 0 0;font-size:14px;line-height:1.5;color:var(--muted)}
-h2.ask{scroll-margin-top:104px}
-.toc{position:sticky;top:0;z-index:30;margin:0 -16px 14px;padding:8px 16px 10px;background:rgba(246,242,233,.97);border-bottom:2px solid var(--line)}
-.tocbar{display:flex;align-items:center;gap:10px}
-.tocbtn{min-height:44px;flex:none;border-radius:12px;border:2px solid var(--blue);background:#fff;color:var(--blue);font:inherit;font-weight:800;font-size:14px;padding:6px 12px;cursor:pointer}
-.tocbtn .ar{display:inline-block;margin-left:4px;transition:transform .15s}
-.tocbtn[aria-expanded=true] .ar{transform:rotate(180deg)}
-.tocnow{flex:1;min-width:0;font-size:13px;font-weight:800;color:#30457e;line-height:1.25}
-.tocnow .cnt{display:block;font-size:12px;font-weight:700;color:var(--muted)}
-.prog{height:6px;border-radius:999px;background:#e3ddcf;overflow:hidden;margin-top:8px}
-.prog i{display:block;height:100%;width:0;background:var(--blue);border-radius:999px}
-.toclist{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:6px}
-.toclist[hidden]{display:none}
-.toclist a{display:flex;align-items:center;gap:8px;background:#fff;border:2px solid var(--line);border-radius:12px;padding:10px 12px;font-size:14px;font-weight:700;color:var(--ink);text-decoration:none}
-.toclist a .n{display:inline-flex;align-items:center;justify-content:center;flex:none;width:24px;height:24px;border-radius:999px;background:#eef2ff;color:#30457e;font-size:12px;font-weight:800}
-.toclist a[aria-current=true]{border-color:var(--blue);background:#eef2ff;color:#30457e}
-.toclist a[aria-current=true] .n{background:var(--blue);color:#fff}
 @media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
 @media print{.toc,.clockbar,.printrow,.crumbs,footer,#ding{display:none!important}.stepbox,.anat,.shape{break-inside:avoid}}
 </style>
@@ -115,20 +99,10 @@ h2.ask{scroll-margin-top:104px}
   <nav class="toc" id="toc" aria-label="Contents">
     <div class="tocbar">
       <button type="button" class="tocbtn" id="tocBtn" aria-expanded="false" aria-controls="tocList">Contents<span class="ar" aria-hidden="true">&#9662;</span></button>
-      <div class="tocnow" id="tocNow"><span class="cnt" id="tocCnt">Section 1 of 9</span><span id="tocName">Why plan first</span></div>
+      <div class="tocnow"><span class="cnt" id="tocCnt">Contents</span><span id="tocName"></span></div>
     </div>
     <div class="prog" role="progressbar" aria-label="How far down the page you are" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="prog"><i id="progFill"></i></div>
-    <ol class="toclist" id="tocList" hidden>
-      <li><a href="#s-why"><span class="n">1</span>Why plan first</a></li>
-      <li><a href="#s-plan"><span class="n">2</span>The ten-minute plan</a></li>
-      <li><a href="#s-build"><span class="n">3</span>How to build a paragraph</a></li>
-      <li><a href="#s-shape"><span class="n">4</span>The shape of a paragraph</a></li>
-      <li><a href="#s-example"><span class="n">5</span>A worked example</a></li>
-      <li><a href="#s-marking"><span class="n">6</span>What the examiner looks at</a></li>
-      <li><a href="#s-types"><span class="n">7</span>Two text types people mix up</a></li>
-      <li><a href="#s-numbers"><span class="n">8</span>Useful numbers</a></li>
-      <li><a href="#s-model"><span class="n">9</span>A model sentence from the notes</a></li>
-    </ol>
+    <ol class="toclist" id="tocList" hidden></ol>
   </nav>
 
   <h2 class="ask" id="s-why">Why plan first</h2>
@@ -469,74 +443,10 @@ h2.ask{scroll-margin-top:104px}
     for (var i = 0; i < boxes.length; i++) boxes[i].value = "";
   });
 
-  var toc = document.getElementById("toc");
-  var tocBtn = document.getElementById("tocBtn");
-  var tocList = document.getElementById("tocList");
-  var tocName = document.getElementById("tocName");
-  var tocCnt = document.getElementById("tocCnt");
-  var prog = document.getElementById("prog");
-  var progFill = document.getElementById("progFill");
-  var tocLinks = tocList.querySelectorAll("a");
-  var heads = document.querySelectorAll("h2.ask");
-
-  function closeMenu() {
-    tocBtn.setAttribute("aria-expanded", "false");
-    tocList.hidden = true;
-  }
-
-  tocBtn.addEventListener("click", function () {
-    var open = tocBtn.getAttribute("aria-expanded") === "true";
-    tocBtn.setAttribute("aria-expanded", open ? "false" : "true");
-    tocList.hidden = open;
-  });
-
-  tocList.addEventListener("click", function (e) {
-    var a = e.target.closest ? e.target.closest("a") : null;
-    if (!a) return;
-    e.preventDefault();
-    closeMenu();
-    var id = a.getAttribute("href").slice(1);
-    var el = document.getElementById(id);
-    if (!el) return;
-    var top = el.getBoundingClientRect().top + window.pageYOffset - toc.offsetHeight - 10;
-    var smooth = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth";
-    window.scrollTo({ top: top < 0 ? 0 : top, behavior: smooth });
-    if (history.replaceState) history.replaceState(null, "", "#" + id);
-  });
-
-  document.addEventListener("keydown", function (e) {
-    if (e.key === "Escape") closeMenu();
-  });
-
-  function onScroll() {
-    var doc = document.documentElement;
-    var max = doc.scrollHeight - doc.clientHeight;
-    var pct = max > 0 ? Math.min(1, Math.max(0, window.pageYOffset / max)) : 0;
-    progFill.style.width = (pct * 100).toFixed(1) + "%";
-    prog.setAttribute("aria-valuenow", String(Math.round(pct * 100)));
-
-    var current = 0;
-    var line = toc.offsetHeight + 24;
-    for (var i = 0; i < heads.length; i++) {
-      if (heads[i].getBoundingClientRect().top <= line) current = i;
-    }
-    if (heads.length) {
-      tocName.textContent = heads[current].textContent;
-      tocCnt.textContent = "Section " + (current + 1) + " of " + heads.length;
-    }
-    for (var j = 0; j < tocLinks.length; j++) {
-      var on = tocLinks[j].getAttribute("href") === "#" + (heads[current] ? heads[current].id : "");
-      tocLinks[j].setAttribute("aria-current", on ? "true" : "false");
-    }
-  }
-
-  window.addEventListener("scroll", onScroll, { passive: true });
-  window.addEventListener("resize", onScroll);
-
   show();
-  onScroll();
   if (window.Mascot) window.Mascot.say("Ten minutes, six steps. Press Start when you have your question.", "happy", 4200);
 })();
 </script>
+<script src="../assets/toc.js"></script>
 </body>
 </html>

@@ -13,12 +13,6 @@
 <link rel="stylesheet" href="../assets/style.css">
 <style>
 .wrap{max-width:660px}
-.toc{background:#fff;border:2px solid var(--line);border-radius:16px;padding:12px 14px;margin:12px 0 4px}
-.toc h2{margin:0 0 8px;font-size:16px}
-.toc ol{margin:0;padding-left:20px;font-size:14px;line-height:1.8}
-.toc a{color:var(--blue);font-weight:700;text-decoration:none}
-.toc a:hover{text-decoration:underline}
-h2.ask{scroll-margin-top:12px}
 .box{background:#fff;border:2px solid var(--line);border-radius:16px;padding:12px 14px;margin:10px 0;box-shadow:0 3px 0 #e3ddcf}
 .box h3{margin:0 0 6px;font-size:16px}
 .box p{margin:0 0 6px;font-size:15px;line-height:1.55}
@@ -94,21 +88,14 @@ details p{margin:8px 0 0;font-size:15px;line-height:1.55}
 
   <p class="note">These are Mr Yuen's class notes, typed up. Read a section, then try it on a past paper.</p>
 
-  <div class="toc">
-    <h2>On this page</h2>
-    <ol>
-      <li><a href="#s1">What the question points at</a></li>
-      <li><a href="#s2">Describing data: C G M</a></li>
-      <li><a href="#s3">Register: what not to write</a></li>
-      <li><a href="#s4">Replying to others</a></li>
-      <li><a href="#s5">Paraphrasing the data file</a></li>
-      <li><a href="#s6">Tense</a></li>
-      <li><a href="#s7">When you have no idea what to write</a></li>
-      <li><a href="#s8">Contrast and endings</a></li>
-      <li><a href="#s9">Law, rule or code</a></li>
-      <li><a href="#s10">The worked data file</a></li>
-    </ol>
-  </div>
+  <nav class="toc" id="toc" aria-label="Contents">
+    <div class="tocbar">
+      <button type="button" class="tocbtn" id="tocBtn" aria-expanded="false" aria-controls="tocList">Contents<span class="ar" aria-hidden="true">&#9662;</span></button>
+      <div class="tocnow"><span class="cnt" id="tocCnt">Contents</span><span id="tocName"></span></div>
+    </div>
+    <div class="prog" role="progressbar" aria-label="How far down the page you are" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="prog"><i id="progFill"></i></div>
+    <ol class="toclist" id="tocList" hidden></ol>
+  </nav>
 
   <h2 class="ask" id="s1">1. What the question points at</h2>
   <p class="note">The task gives you signs. These are the seven to watch for. <span class="zh">留意 △△：以下七個提示。</span></p>
@@ -380,5 +367,6 @@ details p{margin:8px 0 0;font-size:15px;line-height:1.55}
   </footer>
 </div>
 <script src="../assets/mascot.js"></script>
+<script src="../assets/toc.js"></script>
 </body>
 </html>

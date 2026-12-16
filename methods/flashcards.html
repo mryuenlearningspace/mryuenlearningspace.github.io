@@ -85,6 +85,15 @@ details p{margin:8px 0 0;font-size:15px;line-height:1.55}
     </div>
   </header>
 
+  <nav class="toc" id="toc" aria-label="Contents">
+    <div class="tocbar">
+      <button type="button" class="tocbtn" id="tocBtn" aria-expanded="false" aria-controls="tocList">Contents<span class="ar" aria-hidden="true">&#9662;</span></button>
+      <div class="tocnow"><span class="cnt" id="tocCnt">Contents</span><span id="tocName"></span></div>
+    </div>
+    <div class="prog" role="progressbar" aria-label="How far down the page you are" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="prog"><i id="progFill"></i></div>
+    <ol class="toclist" id="tocList" hidden></ol>
+  </nav>
+
   <h2 class="ask">Why this works</h2>
   <p class="note">When you write, you use the words you already know. Those are the words you misspell again and again. So you revise exactly those words.</p>
   <ul class="tips">
@@ -188,6 +197,7 @@ details p{margin:8px 0 0;font-size:15px;line-height:1.55}
 
 <script src="../assets/three.min.js"></script>
 <script src="../assets/mascot.js"></script>
+<script src="../assets/toc.js"></script>
 <script>
 (function () {
   "use strict";
