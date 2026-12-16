@@ -12,61 +12,53 @@
 <meta name="twitter:card" content="summary">
 <link rel="stylesheet" href="../assets/style.css">
 <style>
-.wrap{max-width:620px}
-.clockbar{display:flex;align-items:center;gap:10px;background:#fff;border:2px solid var(--line);border-radius:16px;padding:10px 12px;margin:10px 0 14px;box-shadow:0 3px 0 #e3ddcf}
-.clockbar .time{font-size:26px;font-weight:800;font-variant-numeric:tabular-nums;min-width:74px}
-.clockbar .lbl{font-size:13px;color:var(--muted);line-height:1.3;flex:1}
-.clockbar button{min-height:44px;border-radius:12px;border:2px solid var(--blue);background:var(--blue);color:#fff;font:inherit;font-weight:800;font-size:14px;padding:6px 14px;cursor:pointer}
-.clockbar button.ghost{background:#fff;color:var(--blue)}
-.stepbox{background:#fff;border:2px solid var(--line);border-radius:18px;padding:14px 16px;box-shadow:0 3px 0 #e3ddcf;margin-bottom:10px}
-.stepbox.on{border-color:var(--blue);box-shadow:0 3px 0 #c9d7fb}
-.stepbox h3{display:flex;align-items:center;margin:0 0 6px;font-size:18px;line-height:1.3}
-.stepbox .num{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:999px;background:var(--blue);color:#fff;font-weight:800;font-size:16px;margin-right:8px;flex:none}
-.stepbox .mins{margin-left:auto;font-size:12px;font-weight:800;color:#30457e;background:#eef2ff;border-radius:999px;padding:3px 9px;white-space:nowrap}
-.stepbox p{margin:0 0 6px;font-size:15px;line-height:1.55}
+.wrap{max-width:680px}
+.clockbar{display:flex;flex-wrap:wrap;align-items:center;gap:10px;background:#fff;border:0;border-radius:14px;padding:12px 14px;margin:12px 0 14px;box-shadow:var(--lift)}
+.clockbar .time{font-family:var(--serif);font-size:30px;font-weight:700;font-variant-numeric:tabular-nums;min-width:82px;line-height:1.1}
+.clockbar .lbl{font-size:13px;color:var(--muted);line-height:1.35;flex:1 1 110px}
+.clockbar button{min-height:44px;border-radius:999px;border:2px solid var(--accent);background:var(--accent);color:#fff;font:inherit;font-weight:800;font-size:14px;padding:6px 16px;cursor:pointer}
+.clockbar button.ghost{background:#fff;color:var(--accent-ink)}
+.stepbox{background:#fff;border:0;border-left:5px solid var(--line);border-radius:14px;padding:16px 18px;box-shadow:var(--lift);margin-bottom:10px}
+.stepbox.on{border-left-color:var(--accent);box-shadow:0 1px 2px rgba(27,34,48,.06),0 12px 26px rgba(27,34,48,.09)}
+.stepbox h3{display:flex;align-items:center;margin:0 0 6px;font-family:var(--serif);font-weight:700;font-size:19px;line-height:1.3}
+.stepbox .num{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:999px;background:var(--accent);color:#fff;font-family:var(--sans);font-weight:800;font-size:15px;margin-right:8px;flex:none}
+.stepbox .mins{margin-left:auto;font-size:11.5px;font-weight:800;color:var(--accent-ink);background:var(--accent-soft);border-radius:999px;padding:3px 10px;white-space:nowrap;letter-spacing:.03em;text-transform:uppercase}
+.stepbox p{margin:0 0 6px;font-size:15px;line-height:1.6}
 .stepbox .zh{display:block;color:var(--muted);font-size:13px;margin-top:2px}
-label.f{display:block;font-size:13px;font-weight:800;color:#30457e;margin:8px 0 3px}
-textarea,input[type=text]{width:100%;font:inherit;font-size:15px;padding:8px 10px;border:2px solid var(--line);border-radius:12px;background:#fffdf8;color:var(--ink);resize:vertical}
-textarea:focus,input[type=text]:focus{outline:none;border-color:var(--blue)}
-.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
-.chips button{border:2px solid var(--line);background:#fff;border-radius:999px;padding:6px 12px;font:inherit;font-size:13px;font-weight:700;cursor:pointer}
-.chips button.sel{border-color:var(--blue);background:#eef2ff;color:#30457e}
+label.f{display:block;font-size:13px;font-weight:800;color:var(--accent-ink);margin:10px 0 4px}
+textarea,input[type=text]{width:100%;font:inherit;font-size:15px;padding:9px 11px;border:2px solid var(--line);border-radius:12px;background:var(--paper);color:var(--ink);resize:vertical}
+textarea:focus,input[type=text]:focus{outline:none;border-color:var(--accent)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.chips button{border:2px solid var(--line);background:#fff;border-radius:999px;padding:7px 14px;font:inherit;font-size:13px;font-weight:700;cursor:pointer;color:var(--ink)}
+.chips button.sel{border-color:var(--accent);background:var(--accent-soft);color:var(--accent-ink)}
 ul.tips{margin:0;padding-left:20px;font-size:15px;line-height:1.6}
 ul.tips li{margin-bottom:6px}
-table.t{width:100%;border-collapse:collapse;background:#fff;border-radius:14px;overflow:hidden;border:2px solid var(--line);font-size:14px;margin-top:8px}
-.tw{overflow-x:auto;-webkit-overflow-scrolling:touch;margin-top:8px}
-.tw table.t{margin-top:0}
-table.t th,table.t td{padding:9px 10px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top;line-height:1.45}
-table.t th{background:#eef2ff;font-size:13px}
-table.t tr:last-child td{border-bottom:0}
-table.t td:first-child{font-weight:800}
-.eg{background:#fffdf8;border:2px dashed #d8cfb8;border-radius:16px;padding:12px 14px;font-size:15px;line-height:1.6}
-.eg b{color:var(--blue)}
-.mini{font-size:13px;color:var(--muted);line-height:1.5;margin:8px 0 0}
-details{background:#fff;border:2px solid var(--line);border-radius:16px;padding:10px 14px;margin-top:12px}
-details summary{font-weight:800;font-size:15px;cursor:pointer}
-details p{margin:8px 0 0;font-size:15px;line-height:1.55}
+.tw{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:10px 0;border-radius:12px;box-shadow:var(--lift)}
+.tw table.t{margin:0;box-shadow:none;border-radius:0}
+.eg{background:#fff6dc;border:0;border-left:5px solid var(--gold);border-radius:14px;padding:14px 16px;font-size:15px;line-height:1.6;margin:10px 0}
+.eg b{color:var(--accent-ink)}
+.eg p{margin:0 0 8px}
+.eg p:last-child{margin-bottom:0}
 .printrow{display:flex;gap:8px;margin-top:12px}
-.printrow button{flex:1;min-height:46px;border-radius:14px;border:2px solid var(--ink);background:#fff;font:inherit;font-weight:800;font-size:14px;cursor:pointer}
-.anat{background:#fff;border:2px solid var(--line);border-radius:16px;padding:12px 14px;margin:10px 0;box-shadow:0 3px 0 #e3ddcf}
-.anat h3{margin:0 0 6px;font-size:16px}
-.anat p{margin:0 0 6px;font-size:15px;line-height:1.55}
+.printrow button{flex:1;min-height:46px;border-radius:999px;border:2px solid var(--ink);background:#fff;color:var(--ink);font:inherit;font-weight:800;font-size:14px;cursor:pointer}
+.anat{background:#fff;border:0;border-left:5px solid var(--accent);border-radius:14px;padding:14px 16px;margin:10px 0;box-shadow:var(--lift)}
+.anat h3{margin:0 0 6px;font-family:var(--serif);font-size:18px;line-height:1.3}
+.anat p{margin:0 0 6px;font-size:15px;line-height:1.6}
 .anat .zh{display:block;color:var(--muted);font-size:13px;margin-top:4px}
-.chain{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:15px;font-weight:800;margin:8px 0 2px}
-.chain span{background:#eef2ff;border:2px solid var(--blue);border-radius:12px;padding:6px 12px;color:#30457e}
-.chain em{font-style:normal;color:var(--blue);font-size:18px}
-.flow{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:14px;margin:8px 0}
-.flow span{background:#eef2ff;border-radius:10px;padding:6px 10px;font-weight:700;color:#30457e}
-.flow em{font-style:normal;color:var(--blue);font-weight:800}
-.shape{background:#fff;border:2px solid var(--line);border-radius:16px;padding:10px 12px;margin:10px 0}
+.chain{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:15px;font-weight:800;margin:10px 0 2px}
+.chain span{background:var(--accent-soft);border:0;border-radius:999px;padding:6px 14px;color:var(--accent-ink)}
+.chain em{font-style:normal;color:var(--accent);font-size:18px}
+.flow span{background:var(--accent-soft);border-radius:999px;padding:6px 12px;font-weight:700;color:var(--accent-ink)}
+.flow em{font-style:normal;color:var(--accent);font-weight:800}
+.shape{background:#fff;border:0;border-left:5px solid var(--gold);border-radius:14px;padding:14px 16px;margin:10px 0;box-shadow:var(--lift)}
 .shape svg{width:100%;height:auto;display:block}
-.shape h3{margin:0 0 6px;font-size:16px}
-.shape p{margin:6px 0 0;font-size:14px;line-height:1.5;color:var(--muted)}
+.shape h3{margin:0 0 6px;font-family:var(--serif);font-size:18px}
+.shape p{margin:8px 0 0;font-size:14.5px;line-height:1.55;color:var(--muted)}
 @media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
 @media print{.toc,.clockbar,.printrow,.crumbs,footer,#ding{display:none!important}.stepbox,.anat,.shape{break-inside:avoid}}
 </style>
 </head>
-<body>
+<body data-accent="methods">
 <div class="wrap">
   <nav class="crumbs" aria-label="Breadcrumb">
     <a href="../index.html">Home</a>
@@ -105,7 +97,7 @@ details p{margin:8px 0 0;font-size:15px;line-height:1.55}
     <ol class="toclist" id="tocList" hidden></ol>
   </nav>
 
-  <h2 class="ask" id="s-why">Why plan first</h2>
+  <h2 class="ask" id="s1">Why plan first</h2>
   <p class="note">Most marks are lost in the first five minutes of writing, not in the last five. A plan tells you what to cover and what to leave out.</p>
   <ul class="tips">
     <li><b>Relevancy, logic and ideas</b> are marked first. A plan is where you get them.</li>
@@ -114,7 +106,7 @@ details p{margin:8px 0 0;font-size:15px;line-height:1.55}
     <li><b>Prefer an argumentative topic.</b> The vocabulary demand is lower and the points come easily. <span class="zh">Search for argumentative writing：字 requirement 唔高，容易諗到 point。</span></li>
   </ul>
 
-  <h2 class="ask" id="s-plan">The ten-minute plan</h2>
+  <h2 class="ask" id="s2">The ten-minute plan</h2>
   <p class="note">Press start and work through the six steps. Type in the boxes if you want; nothing is saved or sent anywhere.</p>
 
   <div class="clockbar">
@@ -196,7 +188,7 @@ details p{margin:8px 0 0;font-size:15px;line-height:1.55}
     <p><b>Rule 6.</b> If you cannot fill the boxes in ten minutes, your topic knowledge is the problem, not your planning.</p>
   </details>
 
-  <h2 class="ask" id="s-build">How to build a paragraph</h2>
+  <h2 class="ask" id="s3">How to build a paragraph</h2>
   <p class="note">A paragraph has three parts, and each part has its own job.</p>
 
   <div class="anat">
@@ -255,7 +247,7 @@ details p{margin:8px 0 0;font-size:15px;line-height:1.55}
     <p class="mini">One case per paragraph: a suggestion or a problem. <span class="zh">一段一個 pt / case；Single Case（suggestion / problems）。</span></p>
   </div>
 
-  <h2 class="ask" id="s-shape">The shape of a paragraph</h2>
+  <h2 class="ask" id="s4">The shape of a paragraph</h2>
   <p class="note">Two pictures from the notes. Both say the same thing: start general, get specific, then wrap up.</p>
 
   <div class="shape">
@@ -294,7 +286,7 @@ details p{margin:8px 0 0;font-size:15px;line-height:1.55}
     <p>Wide at the top and at the bottom, pinched in the middle: that is where your case study sits.</p>
   </div>
 
-  <h2 class="ask" id="s-example">A worked example</h2>
+  <h2 class="ask" id="s5">A worked example</h2>
   <p class="note">From Mr Yuen's class notes, on the topic "should students study abroad?".</p>
   <div class="eg">
     <p><b>Topic sentence:</b> autonomy and independence.</p>
@@ -305,7 +297,7 @@ details p{margin:8px 0 0;font-size:15px;line-height:1.55}
     <p class="mini">Notice what the plan holds: one main point, one background line, and small ideas that all point the same way. No sentences yet.</p>
   </div>
 
-  <h2 class="ask" id="s-marking">What the examiner looks at</h2>
+  <h2 class="ask" id="s6">What the examiner looks at</h2>
   <div class="tw">
   <table class="t">
     <thead><tr><th>Area</th><th>What it means for your plan</th></tr></thead>
@@ -317,7 +309,7 @@ details p{margin:8px 0 0;font-size:15px;line-height:1.55}
   </table>
   </div>
 
-  <h2 class="ask" id="s-types">Two text types people mix up</h2>
+  <h2 class="ask" id="s7">Two text types people mix up</h2>
   <div class="tw">
   <table class="t">
     <thead><tr><th>Feature article</th><th>Article</th></tr></thead>
@@ -330,7 +322,7 @@ details p{margin:8px 0 0;font-size:15px;line-height:1.55}
   </table>
   </div>
 
-  <h2 class="ask" id="s-numbers">Useful numbers</h2>
+  <h2 class="ask" id="s8">Useful numbers</h2>
   <ul class="tips">
     <li><b>580 to 680 words</b> in total. Too short or too long both cost marks. <span class="zh">580–680 字。</span></li>
     <li>About <b>120 words a paragraph</b> if you write three points and one counter-argument. <span class="zh">120 字一段：三立一破。</span></li>
@@ -339,7 +331,7 @@ details p{margin:8px 0 0;font-size:15px;line-height:1.55}
     <li>Timing: Part A 45 minutes, Part B 75 minutes.</li>
   </ul>
 
-  <h2 class="ask" id="s-model">A model sentence from the notes</h2>
+  <h2 class="ask" id="s9">A model sentence from the notes</h2>
   <div class="eg">
     <p>"In terms of health, real sports excels as it involves more activity in high, even vigorous intensity."</p>
     <p class="mini">Written exactly as it appears in the notes.</p>
@@ -350,6 +342,7 @@ details p{margin:8px 0 0;font-size:15px;line-height:1.55}
   </footer>
 </div>
 
+<script src="../assets/guide-data.js" data-page="methods/brainstorming"></script>
 <script src="../assets/mascot.js"></script>
 <script>
 (function () {

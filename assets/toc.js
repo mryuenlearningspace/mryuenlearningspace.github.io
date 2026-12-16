@@ -12,6 +12,8 @@
  *     <div class="prog" role="progressbar" aria-label="How far down the page you are" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="prog"><i id="progFill"></i></div>
  *     <ol class="toclist" id="tocList" hidden></ol>
  *   </nav>
+ * On wide screens the same menu sits in a left column (see style.css); the
+ * offset helpers below keep jumps clear of it in both layouts.
  */
 (function () {
   "use strict";
@@ -30,6 +32,17 @@
   if (!btn || !list || !heads.length) {
     toc.style.display = "none";
     return;
+  }
+
+  function isSide() {
+    return !!(window.matchMedia && window.matchMedia("(min-width:1024px)").matches);
+  }
+
+  /* How far below the top of the viewport a jumped-to heading should sit.
+     On phones the sticky bar needs clearing; in the left-column layout a
+     small gap is enough. Guide's jump buttons use this same helper. */
+  function offset() {
+    return isSide() ? 20 : toc.offsetHeight + 10;
   }
 
   function clean(text) {
@@ -68,17 +81,21 @@
     list.hidden = open;
   });
 
+  function jump(el, updateHash) {
+    if (!el) return;
+    var top = el.getBoundingClientRect().top + window.pageYOffset - offset();
+    var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    window.scrollTo({ top: top < 0 ? 0 : top, behavior: reduce ? "auto" : "smooth" });
+    if (updateHash !== false && history.replaceState) history.replaceState(null, "", "#" + el.id);
+  }
+
   list.addEventListener("click", function (e) {
     var a = e.target.closest ? e.target.closest("a") : null;
     if (!a) return;
     e.preventDefault();
     closeMenu();
     var el = document.getElementById(a.getAttribute("href").slice(1));
-    if (!el) return;
-    var top = el.getBoundingClientRect().top + window.pageYOffset - toc.offsetHeight - 10;
-    var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    window.scrollTo({ top: top < 0 ? 0 : top, behavior: reduce ? "auto" : "smooth" });
-    if (history.replaceState) history.replaceState(null, "", "#" + el.id);
+    jump(el);
   });
 
   document.addEventListener("keydown", function (e) {
@@ -93,7 +110,7 @@
     if (prog) prog.setAttribute("aria-valuenow", String(Math.round(pct * 100)));
 
     var current = 0;
-    var line = toc.offsetHeight + 24;
+    var line = isSide() ? 130 : toc.offsetHeight + 24;
     for (var i = 0; i < heads.length; i++) {
       if (heads[i].getBoundingClientRect().top <= line) current = i;
     }
@@ -107,4 +124,13 @@
   window.addEventListener("scroll", onScroll, { passive: true });
   window.addEventListener("resize", onScroll);
   onScroll();
+
+  /* Shared with Ding's guide so its jump buttons land in the same place. */
+  window.SiteToc = {
+    offset: offset,
+    jump: function (id) {
+      var el = document.getElementById(id);
+      if (el) jump(el);
+    }
+  };
 })();

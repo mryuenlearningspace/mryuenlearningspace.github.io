@@ -13,28 +13,19 @@
 <link rel="stylesheet" href="../assets/style.css">
 <style>
 .wrap{max-width:660px}
-.box{background:#fff;border:2px solid var(--line);border-radius:16px;padding:12px 14px;margin:10px 0;box-shadow:0 3px 0 #e3ddcf}
-.box h3{margin:0 0 6px;font-size:17px;line-height:1.3}
-.box p{margin:0 0 6px;font-size:15px;line-height:1.55}
-.box p:last-child{margin-bottom:0}
-.zh{color:var(--muted);font-size:13px}
-.mini{font-size:13px;color:var(--muted);line-height:1.5;margin:6px 0 0}
-ul.n{margin:6px 0 0;padding-left:20px;font-size:15px;line-height:1.6}
-ul.n li{margin-bottom:4px}
-table.t{width:100%;border-collapse:collapse;background:#fff;border-radius:14px;overflow:hidden;border:2px solid var(--line);font-size:14px;margin:8px 0}
-.tw{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:8px 0}
-.tw table.t{margin:0}
-table.t th,table.t td{padding:8px 10px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top;line-height:1.45}
-table.t th{background:#eef2ff;font-size:13px}
-table.t tr:last-child td{border-bottom:0}
-table.t td:first-child{font-weight:800}
-.draft{background:#fffdf8;border:2px dashed #d8cfb8;border-radius:14px;padding:10px 12px;font-size:14px;line-height:1.55;margin:10px 0}
-.flag{display:inline-block;background:#fff3d6;border:2px solid #e7c15a;color:#5a4300;border-radius:999px;padding:2px 9px;font-size:12px;font-weight:800;vertical-align:middle}
-.row{display:flex;gap:8px;font-size:14px;line-height:1.5;margin:6px 0}
-.row b{flex:none;width:74px;color:#30457e}
+.box h3{font-size:18px}
+.draft{background:#fff6dc;border:0;border-left:5px solid var(--gold);border-radius:14px;padding:12px 14px;font-size:14.5px;line-height:1.55;margin:12px 0}
+.flag{display:inline-block;background:var(--gold);color:#3b2a00;border:0;border-radius:999px;padding:2px 9px;font-size:11.5px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;vertical-align:middle}
+.row{display:flex;gap:8px;font-size:14.5px;line-height:1.55;margin:7px 0}
+.row b{flex:none;width:72px;color:var(--accent-ink);font-weight:800}
+ul.n{margin:10px 0 0;padding-left:20px;font-size:15px;line-height:1.6}
+ul.n li{margin-bottom:5px}
+ul.n li:last-child{margin-bottom:0}
+.tw{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:12px 0;max-width:100%;border-radius:12px;box-shadow:var(--lift)}
+.tw table.t{margin:0;border-radius:0;box-shadow:none;min-width:600px}
 </style>
 </head>
-<body>
+<body data-accent="f4">
 <div class="wrap">
   <nav class="crumbs" aria-label="Breadcrumb">
     <a href="../index.html">Home</a>
@@ -77,7 +68,7 @@ table.t td:first-child{font-weight:800}
     <ol class="toclist" id="tocList" hidden></ol>
   </nav>
 
-  <h2 class="ask">How to use these cards</h2>
+  <h2 class="ask" id="s1">How to use these cards</h2>
   <div class="box">
     <p><b>1. Read the question.</b> Find the words that name the text type: "write an article", "write a letter to the editor", "write a speech".</p>
     <p><b>2. Open the card for that type.</b> Check the format and the tone before you plan anything.</p>
@@ -90,7 +81,7 @@ table.t td:first-child{font-weight:800}
     <p style="margin:6px 0 0">The first three cards come from Mr Yuen's class notes. The rest follow the usual DSE conventions and are drafted, not taken from his notes, so ask him to check them before an exam.</p>
   </div>
 
-  <h2 class="ask">The eleven types at a glance</h2>
+  <h2 class="ask" id="s2">The eleven types at a glance</h2>
   <div class="tw">
   <table class="t">
     <thead><tr><th>Text type</th><th>Why you write it</th><th>Tone</th><th>Must have</th></tr></thead>
@@ -110,7 +101,7 @@ table.t td:first-child{font-weight:800}
   </table>
   </div>
 
-  <h2 class="ask">Letter to the Editor</h2>
+  <h2 class="ask" id="s3">Letter to the Editor</h2>
   <div class="box">
     <h3>Argue about something in the news or in the community</h3>
     <div class="row"><b>Reader</b><span>The editor and the readers of a newspaper. They do not know you.</span></div>
@@ -125,7 +116,7 @@ table.t td:first-child{font-weight:800}
     <p class="mini">Watch out: no contractions, no questions to the reader, and no title. Your name at the end is not your own name unless the question says so.</p>
   </div>
 
-  <h2 class="ask">Article</h2>
+  <h2 class="ask" id="s4">Article</h2>
   <div class="box">
     <h3>Argue a point of view</h3>
     <div class="row"><b>Reader</b><span>Readers of a school magazine or newsletter. They know the school, not your private life.</span></div>
@@ -140,7 +131,7 @@ table.t td:first-child{font-weight:800}
     <p class="mini">Watch out: an article is an argument, so every paragraph needs a point and a reason. Do not turn it into a story.</p>
   </div>
 
-  <h2 class="ask">Feature article</h2>
+  <h2 class="ask" id="s5">Feature article</h2>
   <div class="box">
     <h3>Share something new or unusual</h3>
     <div class="row"><b>Reader</b><span>Readers who want something fresh, creative and different.</span></div>
@@ -155,7 +146,7 @@ table.t td:first-child{font-weight:800}
     <p class="mini">Watch out: a feature article shares, it does not argue. From the class notes: the reader wants something new, creative and unusual.</p>
   </div>
 
-  <h2 class="ask">Blog</h2>
+  <h2 class="ask" id="s6">Blog</h2>
   <div class="box">
     <h3>Share a personal experience</h3>
     <div class="row"><b>Reader</b><span>People who follow your posts. They expect a real voice.</span></div>
@@ -170,7 +161,7 @@ table.t td:first-child{font-weight:800}
     <p class="mini">Watch out: chatty does not mean slang. Keep the sentences full and the spelling right.</p>
   </div>
 
-  <h2 class="ask">Profile</h2>
+  <h2 class="ask" id="s7">Profile</h2>
   <div class="box">
     <h3>Introduce a person to your readers</h3>
     <div class="row"><b>Reader</b><span>Readers who have never met this person.</span></div>
@@ -185,7 +176,7 @@ table.t td:first-child{font-weight:800}
     <p class="mini">Watch out: use the name the question gives you. Do not invent your own name for the person.</p>
   </div>
 
-  <h2 class="ask">Leaflet</h2>
+  <h2 class="ask" id="s8">Leaflet</h2>
   <div class="box">
     <h3>Inform and persuade</h3>
     <div class="row"><b>Reader</b><span>Members of the public who will read it in a minute.</span></div>
@@ -200,7 +191,7 @@ table.t td:first-child{font-weight:800}
     <p class="mini">Watch out: a leaflet is not an essay. Keep each block to two or three lines and let the headings do the work.</p>
   </div>
 
-  <h2 class="ask">Speech</h2>
+  <h2 class="ask" id="s9">Speech</h2>
   <div class="box">
     <h3>Persuade an audience in the room</h3>
     <div class="row"><b>Reader</b><span>The people listening, so write to be heard, not to be read.</span></div>
@@ -215,7 +206,7 @@ table.t td:first-child{font-weight:800}
     <p class="mini">Watch out: no long paragraphs and no bullet points. A speech is written in sentences that can be spoken aloud.</p>
   </div>
 
-  <h2 class="ask">Report</h2>
+  <h2 class="ask" id="s10">Report</h2>
   <div class="box">
     <h3>Present findings or recommendations</h3>
     <div class="row"><b>Reader</b><span>A principal, a committee or a club leader who needs the facts.</span></div>
@@ -230,7 +221,7 @@ table.t td:first-child{font-weight:800}
     <p class="mini">Watch out: a report does not argue from feeling. Every recommendation should follow from a finding.</p>
   </div>
 
-  <h2 class="ask">Proposal</h2>
+  <h2 class="ask" id="s11">Proposal</h2>
   <div class="box">
     <h3>Ask for approval or support</h3>
     <div class="row"><b>Reader</b><span>The person who can say yes: a principal, a committee or a sponsor.</span></div>
@@ -245,7 +236,7 @@ table.t td:first-child{font-weight:800}
     <p class="mini">Watch out: a proposal is not a report. It looks forward and asks for something; a report looks back at what was found.</p>
   </div>
 
-  <h2 class="ask">Two-sided essay</h2>
+  <h2 class="ask" id="s12">Two-sided essay</h2>
   <div class="box">
     <h3>Weigh both sides, then decide</h3>
     <div class="row"><b>Reader</b><span>An examiner who wants to see that you can see both sides.</span></div>
@@ -260,7 +251,7 @@ table.t td:first-child{font-weight:800}
     <p class="mini">Watch out: give both sides real weight. Then say clearly which side you are on; do not end without a view.</p>
   </div>
 
-  <h2 class="ask">Letter of advice</h2>
+  <h2 class="ask" id="s13">Letter of advice</h2>
   <div class="box">
     <h3>Give advice to a named person</h3>
     <div class="row"><b>Reader</b><span>One person, named in the question, who has written to you about a problem.</span></div>
@@ -275,7 +266,7 @@ table.t td:first-child{font-weight:800}
     <p class="mini">Watch out: answer the problem in the question, not a different one, and give a reason for each piece of advice.</p>
   </div>
 
-  <h2 class="ask">Before you hand it in</h2>
+  <h2 class="ask" id="s14">Before you hand it in</h2>
   <div class="box">
     <ul class="n">
       <li><b>Format:</b> is every part of the format there? Check the table at the top.</li>
@@ -290,6 +281,7 @@ table.t td:first-child{font-weight:800}
     <a href="index.html">&#8592; Back to Form 4</a>
   </footer>
 </div>
+<script src="../assets/guide-data.js" data-page="f4/writing-genres"></script>
 <script src="../assets/mascot.js"></script>
 <script src="../assets/toc.js"></script>
 </body>

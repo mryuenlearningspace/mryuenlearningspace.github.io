@@ -5,6 +5,8 @@
      Mascot.timeLow()            when one minute is left
      Mascot.end(accuracy)        on the end screen
    Everything else (greeting, tapping Ding) is automatic.
+   Pages that have an entry in assets/guide-data.js load that file first with
+   data-page="<page key>" and get Ding as a page-aware guide instead.
    To rename the mascot or change its lines, edit NAME and LINES below. */
 (function () {
   var NAME = "Ding";
@@ -38,6 +40,7 @@
     "#ding .ding-bubble{position:relative;background:#fff;color:#1a1d33;border:2px solid #1b2433;border-radius:14px;padding:8px 12px;font-size:14px;line-height:1.35;max-width:210px;text-align:left;box-shadow:0 6px 18px rgba(0,0,0,.28);opacity:0;transform:translateY(6px) scale(.96);transition:opacity .2s,transform .2s}",
     "#ding .ding-bubble.on{opacity:1;transform:none}",
     "#ding .ding-bubble:after{content:'';position:absolute;right:24px;bottom:-9px;width:12px;height:12px;background:#fff;border-right:2px solid #1b2433;border-bottom:2px solid #1b2433;transform:rotate(45deg)}",
+    "#ding.guide-mode .ding-bubble{display:none!important}",
     "#ding .ding-body{pointer-events:auto;width:58px;height:auto;background:none;border:0;padding:0;margin:0;cursor:pointer;animation:ding-bob 3.4s ease-in-out infinite}",
     "#ding .ding-body svg{display:block;width:100%;height:auto;overflow:visible}",
     "#ding .face,#ding .arms-up,#ding .sparkles{display:none}",
@@ -62,7 +65,25 @@
     ".wrap{padding-bottom:132px!important}",
     ".overlay{padding-bottom:132px!important}",
     "@media (max-width:640px){#btn-next,#bNext{width:calc(100% - 76px)}}",
-    "@media (prefers-reduced-motion:reduce){#ding .ding-body,#ding .eye,#ding .star{animation:none!important}}"
+    "@media (prefers-reduced-motion:reduce){#ding .ding-body,#ding .eye,#ding .star{animation:none!important}}",
+    /* Ding's guide card: white, ink border, accent label, pill buttons. */
+    "#ding .guide{pointer-events:auto;display:none;position:relative;width:260px;max-width:calc(100vw - 20px);max-height:calc(100vh - 190px);overflow-y:auto;background:#fff;color:var(--ink,#1b2230);border:2px solid var(--ink,#1b2230);border-radius:16px;padding:12px 14px 14px;box-shadow:0 10px 26px rgba(27,34,48,.18);text-align:left;font-family:inherit;line-height:1.45;-webkit-overflow-scrolling:touch}",
+    "#ding .guide.on{display:block}",
+    "#ding .guide .g-k{font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--accent,#2450d8);margin:0 26px 4px 0;line-height:1.35}",
+    "#ding .guide .g-close{position:absolute;top:6px;right:6px;width:32px;height:32px;border:0;border-radius:999px;background:var(--accent-soft,#e9eeff);color:var(--ink,#1b2230);font:inherit;font-size:18px;font-weight:800;line-height:1;cursor:pointer;padding:0}",
+    "#ding .guide .g-line p{margin:0 0 10px;font-size:14.5px;line-height:1.45}",
+    "#ding .guide .g-line{font-size:14.5px;line-height:1.45;margin:0 0 10px}",
+    "#ding .guide .g-q{font-weight:800;margin:8px 0 6px;font-size:14.5px;line-height:1.45}",
+    "#ding .guide .g-opts,#ding .guide .g-actions{display:flex;flex-wrap:wrap;gap:6px}",
+    "#ding .guide .g-actions{margin:0 0 10px}",
+    "#ding .guide button.g-btn{font:inherit;font-size:13px;font-weight:800;line-height:1.25;border:0;border-radius:999px;padding:8px 12px;min-height:34px;cursor:pointer;background:var(--accent-soft,#e9eeff);color:var(--accent-ink,var(--accent,#2450d8))}",
+    "#ding .guide button.g-btn.main{background:var(--accent,#2450d8);color:#fff}",
+    "#ding .guide button.g-btn:disabled{opacity:.8;cursor:default}",
+    "#ding .guide .g-btn:focus-visible,#ding .guide .g-close:focus-visible{outline:3px solid var(--ink,#1b2230);outline-offset:2px}",
+    "#ding .guide .g-reply{background:var(--accent-soft,#e9eeff);border-radius:12px;padding:8px 10px;font-size:14px;line-height:1.45;margin-top:8px;color:var(--ink,#1b2230)}",
+    "#ding .guide .g-done{background:#fff6dc;border-left:4px solid var(--gold,#f2b632);border-radius:8px;padding:8px 10px;font-size:14px;font-weight:700;line-height:1.45;margin:8px 0 0}",
+    "#ding .guide .g-live{position:absolute!important;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}",
+    "@media (prefers-reduced-motion:reduce){#ding .guide{scroll-behavior:auto}}"
   ].join("");
 
   var SVG = [
@@ -120,7 +141,20 @@
     '</svg>'
   ].join("");
 
-  var root = null, bubble = null, timer = null, wrongRun = 0, asked = 0;
+  /* Guide mode: only when guide-data.js is loaded with a data-page that has an entry. */
+  var guideScript = document.querySelector('script[src$="assets/guide-data.js"][data-page]');
+  var guidePage = guideScript ? guideScript.getAttribute("data-page") : "";
+  var guideEntry = guidePage && window.DING_GUIDE && window.DING_GUIDE[guidePage];
+  var inGuide = !!guideEntry;
+
+  var root = null, bubble = null, timer = null, wrongRun = 0, asked = 0, bellBtn = null;
+
+  /* Guide state */
+  var guideEl = null, gKick = null, gLine = null, gBody = null, gLive = null;
+  var guideHeads = [], guideStarted = false, cardOn = false;
+  var currentKey = "", currentId = "", currentCfg = null;
+  var lastShownAt = 0, pendingId = null, watchTimer = null, introTimer = null, noticeTimer = null, noticeSeq = 0;
+  var gTimer = null, gDoneSlot = null;
 
   function pick(list) { return list[Math.floor(Math.random() * list.length)]; }
 
@@ -131,6 +165,7 @@
   }
 
   function say(text, mood, ms) {
+    if (inGuide) { guideSay(text, mood, ms); return; }
     if (!root) return;
     bubble.textContent = text;
     bubble.classList.add("on");
@@ -179,6 +214,317 @@
     if (show) root.classList.add("lift"); else root.classList.remove("lift");
   }
 
+  /* ---------- Guide helpers ---------- */
+
+  function sGet(k) {
+    try { return window.sessionStorage.getItem("ding:guide:" + guidePage + ":" + k); } catch (e) { return null; }
+  }
+  function sSet(k, v) {
+    try { window.sessionStorage.setItem("ding:guide:" + guidePage + ":" + k, v); } catch (e) { /* private mode: prompts simply repeat */ }
+  }
+  function getMap(k) {
+    try { return JSON.parse(sGet(k) || "{}") || {}; } catch (e) { return {}; }
+  }
+  function setMap(k, m) { sSet(k, JSON.stringify(m)); }
+  function cleanText(text) { return (text || "").replace(/\s+/g, " ").trim(); }
+  function headingTitle(h) { return cleanText(h.textContent).replace(/^\d+[.)]\s+/, ""); }
+  function headingIndex(id) {
+    for (var i = 0; i < guideHeads.length; i++) if (guideHeads[i].id === id) return i;
+    return -1;
+  }
+  function tocIsOpen() {
+    var b = document.getElementById("tocBtn");
+    return !!(b && b.getAttribute("aria-expanded") === "true");
+  }
+
+  function clearGuideTimer() {
+    if (gTimer) { clearInterval(gTimer); gTimer = null; }
+  }
+
+  function hideCard() {
+    if (!cardOn || !guideEl) return;
+    if (introTimer) { clearTimeout(introTimer); introTimer = null; }
+    if (noticeTimer) { clearTimeout(noticeTimer); noticeTimer = null; }
+    clearGuideTimer();
+    guideEl.classList.remove("on");
+    cardOn = false;
+    setMood("idle");
+  }
+
+  function baseCard(kicker, line, mood) {
+    clearGuideTimer();
+    gKick.textContent = kicker || "";
+    gLine.textContent = line || "";
+    gBody.innerHTML = "";
+    gLive.textContent = line || "";
+    gDoneSlot = null;
+    guideEl.classList.add("on");
+    cardOn = true;
+    lastShownAt = Date.now();
+    setMood(mood || "happy");
+  }
+
+  function showIntro() {
+    if (!guideStarted || !guideEl) return;
+    currentKey = "intro"; currentId = ""; currentCfg = null;
+    baseCard("Ding's tip", guideEntry.intro, "happy");
+    if (introTimer) clearTimeout(introTimer);
+    introTimer = setTimeout(function () {
+      if (cardOn && currentKey === "intro") hideCard();
+    }, 7000);
+  }
+
+  function showSectionPrompt(id) {
+    var cfg = guideEntry.sections && guideEntry.sections[id];
+    if (!cfg) return false;
+    var idx = headingIndex(id);
+    var h = idx >= 0 ? guideHeads[idx] : null;
+    currentKey = "section"; currentId = id; currentCfg = cfg;
+    var title = h ? headingTitle(h) : "";
+    baseCard("Section " + (idx + 1) + (title ? " · " + title : ""), cfg.say || "", "happy");
+    renderSectionBody(cfg, id);
+
+    var seen = getMap("seen");
+    if (!seen[id]) { seen[id] = 1; setMap("seen", seen); }
+    return true;
+  }
+
+  function renderSectionBody(cfg, id) {
+    if (cfg.actions && cfg.actions.length) {
+      var acts = document.createElement("div");
+      acts.className = "g-actions";
+      cfg.actions.forEach(function (action) {
+        var b = document.createElement("button");
+        b.type = "button";
+        b.className = "g-btn" + (action.timer ? " main" : "");
+        b.textContent = action.label;
+        b.addEventListener("click", function () {
+          if (action.timer) { startCardTimer(action, b); return; }
+          if (action.jump) {
+            hideCard();
+            if (window.SiteToc && window.SiteToc.jump) window.SiteToc.jump(action.jump);
+            else jumpFallback(action.jump);
+          }
+        });
+        acts.appendChild(b);
+      });
+      gBody.appendChild(acts);
+    }
+    gDoneSlot = document.createElement("p");
+    gDoneSlot.className = "g-done";
+    gDoneSlot.hidden = true;
+    gBody.appendChild(gDoneSlot);
+
+    if (cfg.check) {
+      var wrap = document.createElement("div");
+      wrap.className = "g-check";
+      renderCheck(wrap, cfg.check, id);
+      gBody.appendChild(wrap);
+    }
+  }
+
+  function renderCheck(wrap, check, id) {
+    wrap.innerHTML = "";
+    var q = document.createElement("p");
+    q.className = "g-q";
+    q.textContent = check.q;
+    wrap.appendChild(q);
+
+    var checks = getMap("checks");
+    var answered = checks[id];
+    if (answered !== undefined && answered !== null) {
+      var opt = check.options[answered];
+      var reply = document.createElement("div");
+      reply.className = "g-reply";
+      reply.textContent = opt ? opt.reply : "";
+      wrap.appendChild(reply);
+      return;
+    }
+
+    var opts = document.createElement("div");
+    opts.className = "g-opts";
+    check.options.forEach(function (opt, i) {
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "g-btn";
+      b.textContent = opt.label;
+      b.addEventListener("click", function () {
+        var cks = getMap("checks");
+        cks[id] = i;
+        setMap("checks", cks);
+        var sn = getMap("seen");
+        sn[id] = 1;
+        setMap("seen", sn);
+        renderCheck(wrap, check, id);
+        gLive.textContent = opt.reply;
+        setMood("happy");
+      });
+      opts.appendChild(b);
+    });
+    wrap.appendChild(opts);
+  }
+
+  function startCardTimer(action, btn) {
+    if (gTimer) return;
+    var remain = Math.max(1, Number(action.timer) || 1);
+    btn.disabled = true;
+    function paint() { btn.textContent = remain + "s"; }
+    paint();
+    gTimer = setInterval(function () {
+      remain--;
+      if (remain <= 0) {
+        clearInterval(gTimer); gTimer = null;
+        btn.textContent = "Done";
+        btn.disabled = true;
+        if (gDoneSlot) {
+          gDoneSlot.hidden = false;
+          gDoneSlot.textContent = action.done || "Time.";
+        }
+        gLive.textContent = action.done || "Time.";
+        setMood("alert");
+        return;
+      }
+      paint();
+    }, 1000);
+  }
+
+  function jumpFallback(id) {
+    var el = document.getElementById(id);
+    if (!el) return;
+    var toc = document.getElementById("toc");
+    var side = toc && window.matchMedia && window.matchMedia("(min-width:1024px)").matches;
+    var off = toc ? (side ? 20 : toc.offsetHeight + 10) : 16;
+    var top = el.getBoundingClientRect().top + window.pageYOffset - off;
+    var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    window.scrollTo({ top: top < 0 ? 0 : top, behavior: reduce ? "auto" : "smooth" });
+    if (history.replaceState) history.replaceState(null, "", "#" + id);
+  }
+
+  function currentSectionIndex() {
+    if (!guideHeads.length) return -1;
+    var toc = document.getElementById("toc");
+    var side = toc && window.matchMedia && window.matchMedia("(min-width:1024px)").matches;
+    var line = toc ? (side ? 130 : toc.offsetHeight + 24) : 130;
+    var idx = 0;
+    for (var i = 0; i < guideHeads.length; i++) {
+      if (guideHeads[i].getBoundingClientRect().top <= line) idx = i;
+    }
+    /* At the very bottom the last heading may sit below the reading line because
+       the page cannot scroll further; it is still the section being read. */
+    if (window.innerHeight + window.pageYOffset >= document.documentElement.scrollHeight - 4) {
+      idx = guideHeads.length - 1;
+    }
+    return idx;
+  }
+
+  function showCurrentPrompt() {
+    if (!guideStarted || !guideEl) return;
+    /* Never lay the card over an open contents list: close the list first. */
+    if (tocIsOpen()) {
+      var tb = document.getElementById("tocBtn");
+      if (tb) tb.click();
+    }
+    var idx = currentSectionIndex();
+    if (idx >= 0) {
+      var h = guideHeads[idx];
+      if (h.id && guideEntry.sections && guideEntry.sections[h.id]) {
+        if (showSectionPrompt(h.id)) return;
+      }
+    }
+    showIntro();
+  }
+
+  function maybeShowPending() {
+    if (!pendingId || cardOn || !guideStarted || !guideEl) return;
+    if (Date.now() - lastShownAt < 5000) return;
+    if (tocIsOpen()) return;
+    var cfg = guideEntry.sections && guideEntry.sections[pendingId];
+    if (!cfg) { pendingId = null; return; }
+    var seen = getMap("seen"), checks = getMap("checks");
+    if (seen[pendingId] || (cfg.check && checks[pendingId] !== undefined)) { pendingId = null; return; }
+    var id = pendingId;
+    pendingId = null;
+    showSectionPrompt(id);
+  }
+
+  function setupObserver() {
+    if (!("IntersectionObserver" in window)) return;
+    var sections = guideEntry.sections || {};
+    var obs = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (!en.isIntersecting) return;
+        var id = en.target.id;
+        if (!id || !sections[id]) return;
+        var seen = getMap("seen"), checks = getMap("checks");
+        if (seen[id]) return;
+        if (sections[id].check && checks[id] !== undefined) return;
+        pendingId = id;
+        maybeShowPending();
+      });
+    }, { rootMargin: "0px 0px -58% 0px", threshold: 0 });
+    guideHeads.forEach(function (h) { if (h.id && sections[h.id]) obs.observe(h); });
+  }
+
+  function guideSay(text, mood, ms) {
+    if (!guideStarted || !guideEl) return;
+    noticeSeq++;
+    var seq = noticeSeq;
+    if (introTimer) { clearTimeout(introTimer); introTimer = null; }
+    currentKey = "notice"; currentId = ""; currentCfg = null;
+    baseCard("Ding says", text, mood || "happy");
+    if (noticeTimer) clearTimeout(noticeTimer);
+    noticeTimer = setTimeout(function () {
+      if (cardOn && currentKey === "notice" && seq === noticeSeq) hideCard();
+    }, ms || 3200);
+  }
+
+  function buildGuide() {
+    guideEl = document.createElement("div");
+    guideEl.className = "guide";
+    guideEl.setAttribute("role", "group");
+    guideEl.setAttribute("aria-label", "Ding's guide for this page");
+    guideEl.innerHTML = '<button type="button" class="g-close" aria-label="Close Ding\'s guide">&times;</button>' +
+      '<div class="g-k"></div><div class="g-line"></div><div class="g-body"></div>' +
+      '<div class="g-live" role="status" aria-live="polite"></div>';
+    gKick = guideEl.querySelector(".g-k");
+    gLine = guideEl.querySelector(".g-line");
+    gBody = guideEl.querySelector(".g-body");
+    gLive = guideEl.querySelector(".g-live");
+    root.insertBefore(guideEl, bellBtn);
+
+    guideEl.querySelector(".g-close").addEventListener("click", function () {
+      hideCard();
+      if (bellBtn) bellBtn.focus();
+    });
+    document.addEventListener("keydown", function (e) {
+      if ((e.key === "Escape" || e.key === "Esc") && cardOn) hideCard();
+    });
+
+    var tb = document.getElementById("tocBtn");
+    if (tb && window.MutationObserver) {
+      new MutationObserver(function () {
+        if (tb.getAttribute("aria-expanded") === "true" && cardOn) hideCard();
+      }).observe(tb, { attributes: true, attributeFilter: ["aria-expanded"] });
+    }
+  }
+
+  function initGuide() {
+    buildGuide();
+    guideHeads = [].slice.call(document.querySelectorAll("h2.ask"));
+    guideStarted = false;
+    setTimeout(function () {
+      guideStarted = true;
+      if (!sGet("intro")) {
+        sSet("intro", "1");
+        showIntro();
+      }
+      setupObserver();
+      watchTimer = setInterval(maybeShowPending, 400);
+    }, 700);
+  }
+
+  /* ---------- Build and start ---------- */
+
   function build() {
     var style = document.createElement("style");
     style.textContent = CSS;
@@ -186,28 +532,34 @@
 
     root = document.createElement("div");
     root.id = "ding";
-    root.className = "m-idle";
+    root.className = "m-idle" + (inGuide ? " guide-mode" : "");
     bubble = document.createElement("div");
     bubble.className = "ding-bubble";
     bubble.setAttribute("role", "status");
     bubble.setAttribute("aria-live", "polite");
-    var body = document.createElement("button");
-    body.className = "ding-body";
-    body.type = "button";
-    body.setAttribute("aria-label", NAME + " the mascot. Tap for a tip.");
-    body.innerHTML = SVG;
-    body.addEventListener("click", function () {
+    bellBtn = document.createElement("button");
+    bellBtn.className = "ding-body";
+    bellBtn.type = "button";
+    bellBtn.setAttribute("aria-label", inGuide ? NAME + " the mascot. Tap for a guide for this section." : NAME + " the mascot. Tap for a tip.");
+    bellBtn.innerHTML = SVG;
+    bellBtn.addEventListener("click", function () {
+      if (inGuide) { showCurrentPrompt(); return; }
       if (openRules()) { say(pick(LINES.tapRules), "happy", 2600); return; }
       say(pick(LINES.tapIdle), "idle", 2600);
     });
     root.appendChild(bubble);
-    root.appendChild(body);
+    root.appendChild(bellBtn);
     document.body.appendChild(root);
-    syncLift();
-    setInterval(syncLift, 500);
+    if (inGuide) {
+      initGuide();
+    } else {
+      syncLift();
+      setInterval(syncLift, 500);
+    }
   }
 
   function greet() {
+    if (inGuide) return;
     var line;
     if (document.getElementById("btn-start") || document.getElementById("bStart")) line = pick(LINES.greetStart);
     else if (document.querySelector("a.card")) line = pick(LINES.greetPick);
@@ -241,8 +593,12 @@
   };
 
   if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", function () { build(); setTimeout(greet, 700); });
+    document.addEventListener("DOMContentLoaded", function () {
+      build();
+      if (!inGuide) setTimeout(greet, 700);
+    });
   } else {
-    build(); setTimeout(greet, 700);
+    build();
+    if (!inGuide) setTimeout(greet, 700);
   }
 })();
