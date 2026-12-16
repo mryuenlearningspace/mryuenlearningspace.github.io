@@ -5,10 +5,10 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#2f6fed">
 <title>Brainstorming: plan before you write - Mr Yuen's English Learning Space</title>
-<meta name="description" content="A ten-minute planning method for the writing paper: keywords, text type, stance, three points, what to avoid, and a one-line outline, with a timer and a worked example.">
+<meta name="description" content="A ten-minute planning method for the writing paper: keywords, text type, stance, three points, what to avoid, and a one-line outline, with a timer, a paragraph builder and a worked example.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Brainstorming: plan before you write">
-<meta property="og:description" content="Ten minutes of planning, step by step, with a timer and a worked example.">
+<meta property="og:description" content="Ten minutes of planning, step by step, with a timer, a paragraph builder and a worked example.">
 <meta name="twitter:card" content="summary">
 <link rel="stylesheet" href="../assets/style.css">
 <style>
@@ -48,7 +48,21 @@ details summary{font-weight:800;font-size:15px;cursor:pointer}
 details p{margin:8px 0 0;font-size:15px;line-height:1.55}
 .printrow{display:flex;gap:8px;margin-top:12px}
 .printrow button{flex:1;min-height:46px;border-radius:14px;border:2px solid var(--ink);background:#fff;font:inherit;font-weight:800;font-size:14px;cursor:pointer}
-@media print{.clockbar,.printrow,.crumbs,footer,#ding{display:none!important}.stepbox{break-inside:avoid}}
+.anat{background:#fff;border:2px solid var(--line);border-radius:16px;padding:12px 14px;margin:10px 0;box-shadow:0 3px 0 #e3ddcf}
+.anat h3{margin:0 0 6px;font-size:16px}
+.anat p{margin:0 0 6px;font-size:15px;line-height:1.55}
+.anat .zh{display:block;color:var(--muted);font-size:13px;margin-top:4px}
+.chain{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:15px;font-weight:800;margin:8px 0 2px}
+.chain span{background:#eef2ff;border:2px solid var(--blue);border-radius:12px;padding:6px 12px;color:#30457e}
+.chain em{font-style:normal;color:var(--blue);font-size:18px}
+.flow{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:14px;margin:8px 0}
+.flow span{background:#eef2ff;border-radius:10px;padding:6px 10px;font-weight:700;color:#30457e}
+.flow em{font-style:normal;color:var(--blue);font-weight:800}
+.shape{background:#fff;border:2px solid var(--line);border-radius:16px;padding:10px 12px;margin:10px 0}
+.shape svg{width:100%;height:auto;display:block}
+.shape h3{margin:0 0 6px;font-size:16px}
+.shape p{margin:6px 0 0;font-size:14px;line-height:1.5;color:var(--muted)}
+@media print{.clockbar,.printrow,.crumbs,footer,#ding{display:none!important}.stepbox,.anat,.shape{break-inside:avoid}}
 </style>
 </head>
 <body>
@@ -87,6 +101,7 @@ details p{margin:8px 0 0;font-size:15px;line-height:1.55}
     <li><b>Relevancy, logic and ideas</b> are marked first. A plan is where you get them.</li>
     <li><b>Ten minutes of planning</b> saves you from writing a page that does not answer the question.</li>
     <li><b>One paragraph, one main point.</b> If you cannot say the point in one line, you do not have a paragraph yet.</li>
+    <li><b>Prefer an argumentative topic.</b> The vocabulary demand is lower and the points come easily. <span class="zh">Search for argumentative writing：字 requirement 唔高，容易諗到 point。</span></li>
   </ul>
 
   <h2 class="ask">The ten-minute plan</h2>
@@ -109,8 +124,7 @@ details p{margin:8px 0 0;font-size:15px;line-height:1.55}
 
   <div class="stepbox" id="p2">
     <h3><span class="num">2</span>Text type<span class="mins">1 min</span></h3>
-    <p>Decide what you are writing. The format and the tone follow from this.</p>
-    <span class="zh">先定文體，格式和語氣自然跟住定。</span>
+    <p>Decide what you are writing. The format and the tone follow from this. <span class="zh">先定文體，格式和語氣自然跟住定。</span></p>
     <div class="chips" id="typeChips">
       <button type="button" data-v="Letter to the Editor">Letter to the Editor</button>
       <button type="button" data-v="Article">Article</button>
@@ -168,17 +182,117 @@ details p{margin:8px 0 0;font-size:15px;line-height:1.55}
     <p><b>Rule 2.</b> Three points, not five. Three developed points beat five thin ones.</p>
     <p><b>Rule 3.</b> Every point needs one example: a case, a number, or a small story.</p>
     <p><b>Rule 4.</b> One paragraph carries one main point. Do not wander.</p>
-    <p><b>Rule 5.</b> If you cannot fill the boxes in ten minutes, your topic knowledge is the problem, not your planning.</p>
+    <p><b>Rule 5.</b> Every main idea answers two questions: How come? and So what? Two steps only.</p>
+    <p><b>Rule 6.</b> If you cannot fill the boxes in ten minutes, your topic knowledge is the problem, not your planning.</p>
   </details>
+
+  <h2 class="ask">How to build a paragraph</h2>
+  <p class="note">A paragraph has three parts, and each part has its own job.</p>
+
+  <div class="anat">
+    <h3>1. Topic sentence</h3>
+    <p>Simple, directional, general. No elaboration needed, except in a news report, where you write like the Guardian or the SCMP.</p>
+    <span class="zh">Simple + Directional + General；唔需要 elab（news report 除外）。</span>
+  </div>
+
+  <div class="anat">
+    <h3>2. Background and support</h3>
+    <p>This is the head of the paragraph. Use what you need:</p>
+    <ul class="tips" style="margin-top:6px">
+      <li>Why support this argument? Its importance or relevance.</li>
+      <li>Problem analysis.</li>
+      <li>Contrast: you against others, or time, or place.</li>
+      <li>An overall statement.</li>
+      <li>A counter-argument.</li>
+    </ul>
+    <span class="zh">頭：importance / relevance、problem analysis、contrast（U / others / time / place）、overall statement、counter-argument。</span>
+  </div>
+
+  <div class="anat">
+    <h3>3. Main idea</h3>
+    <ul class="tips">
+      <li>Elaboration.</li>
+      <li>Illustration: what to do?</li>
+      <li>Details: answer one or two wh- questions.</li>
+      <li>An example: a case study, then what it teaches. <span class="zh">事 + 啟發</span></li>
+    </ul>
+    <div class="chain"><span>How come?</span><em>&#8594;</em><span>So what?</span></div>
+    <p class="mini">Two steps only. <span class="zh">How come + so what（2-step only）。</span></p>
+  </div>
+
+  <div class="anat">
+    <h3>4. Closing sentence</h3>
+    <p>Wrap the paragraph up, so the reader knows the point is made. <span class="zh">C.S. 再 wrap。</span></p>
+  </div>
+
+  <div class="anat">
+    <h3>The introduction</h3>
+    <div class="flow">
+      <span>Open with something that catches the eye</span><em>&#8594;</em>
+      <span>+ the positive</span><em>&#8594;</em>
+      <span>&#8722; the negative</span><em>&#8594;</em>
+      <span>Nowadays ...</span><em>&#8594;</em>
+      <span>My stance</span>
+    </div>
+    <span class="zh">入題（靚啲唔該）、+、&#8722;、Nowadays、My Stance。</span>
+  </div>
+
+  <div class="anat">
+    <h3>One point per paragraph</h3>
+    <div class="flow">
+      <span>Background</span><em>&#8594;</em><span>Topic sentence</span><em>&#8594;</em><span>Result</span><em>&#8594;</em><span>Main idea</span><em>&#8594;</em><span>Conclusion</span>
+    </div>
+    <p class="mini">One case per paragraph: a suggestion or a problem. <span class="zh">一段一個 pt / case；Single Case（suggestion / problems）。</span></p>
+  </div>
+
+  <h2 class="ask">The shape of a paragraph</h2>
+  <p class="note">Two pictures from the notes. Both say the same thing: start general, get specific, then wrap up.</p>
+
+  <div class="shape">
+    <h3>Big box, small content</h3>
+    <svg viewBox="0 0 320 200" role="img" aria-label="A large box labelled topic sentence, general, wrapping a green oval. Inside the oval a chain runs downwards: example, elaboration, case study, closing sentence wrapping again. An arrow points out of the oval to the words be specific.">
+      <rect x="8" y="8" width="206" height="184" rx="14" fill="#fffdf8" stroke="#1b2433" stroke-width="2.5"/>
+      <text x="20" y="30" font-size="11" font-weight="800" fill="#1b2433">T.S. 對 General / 大包圍</text>
+      <ellipse cx="111" cy="118" rx="78" ry="70" fill="#e8f6f4" stroke="#2aa39a" stroke-width="2.5"/>
+      <text x="111" y="72" font-size="11" text-anchor="middle" fill="#1b2433">e.g.</text>
+      <path d="M111 78 L111 88" stroke="#2aa39a" stroke-width="2"/>
+      <polygon points="111,92 107,86 115,86" fill="#2aa39a"/>
+      <text x="111" y="106" font-size="11" text-anchor="middle" fill="#1b2433">elab.</text>
+      <path d="M111 112 L111 122" stroke="#2aa39a" stroke-width="2"/>
+      <polygon points="111,126 107,120 115,120" fill="#2aa39a"/>
+      <text x="111" y="140" font-size="11" text-anchor="middle" fill="#1b2433">Case Study</text>
+      <path d="M111 146 L111 154" stroke="#2aa39a" stroke-width="2"/>
+      <polygon points="111,158 107,152 115,152" fill="#2aa39a"/>
+      <text x="111" y="172" font-size="11" text-anchor="middle" fill="#1b2433">C.S. 再 wrap</text>
+      <path d="M194 118 L246 118" stroke="#2f6fed" stroke-width="2.5" fill="none"/>
+      <polygon points="252,118 244,113 244,123" fill="#2f6fed"/>
+      <text x="256" y="122" font-size="11" font-weight="800" fill="#2f6fed">be Specific</text>
+    </svg>
+    <p>A general topic sentence wraps the whole paragraph, and the chain inside narrows from an example to a case study, then wraps again.</p>
+  </div>
+
+  <div class="shape">
+    <h3>Dumbbell</h3>
+    <svg viewBox="0 0 320 200" role="img" aria-label="A dumbbell shape: wide at the top for the general topic sentence, pinched in the middle where the specific case study sits, wide again at the bottom for the closing sentence.">
+      <rect x="92" y="62" width="36" height="76" fill="#fff" stroke="#2f6fed" stroke-width="2.5" stroke-dasharray="5 4"/>
+      <rect x="30" y="16" width="160" height="46" rx="20" fill="#eef2ff" stroke="#2f6fed" stroke-width="2.5"/>
+      <rect x="30" y="138" width="160" height="46" rx="20" fill="#eef2ff" stroke="#2f6fed" stroke-width="2.5"/>
+      <text x="110" y="44" font-size="11" font-weight="800" text-anchor="middle" fill="#1b2433">T.S. (general)</text>
+      <text x="140" y="104" font-size="11" fill="#1b2433">Case study (specific)</text>
+      <text x="110" y="166" font-size="11" font-weight="800" text-anchor="middle" fill="#1b2433">C.S. (wrap)</text>
+    </svg>
+    <p>Wide at the top and at the bottom, pinched in the middle: that is where your case study sits.</p>
+  </div>
 
   <h2 class="ask">A worked example</h2>
   <p class="note">From Mr Yuen's class notes, on the topic "should students study abroad?".</p>
   <div class="eg">
     <p><b>Topic sentence:</b> autonomy and independence.</p>
-    <p><b>Background:</b> more students in Hong Kong and overseas are going abroad.</p>
-    <p><b>Main ideas:</b> self care; they do their own laundry; they look after themselves.</p>
-    <p><b>Closing sentence:</b> always.</p>
-    <p class="mini">Notice what the plan holds: one main point, one background line, three small ideas that all point the same way. No sentences yet.</p>
+    <p><b>Background:</b> compare Hong Kong with overseas.</p>
+    <p><b>Main ideas:</b> self care. They do their own laundry, so independence. They look after themselves, so independence.</p>
+    <p><b>How come, then so what:</b> two steps, no more.</p>
+    <p><b>Closing sentence:</b> the advantage.</p>
+    <p class="mini">Notice what the plan holds: one main point, one background line, and small ideas that all point the same way. No sentences yet.</p>
   </div>
 
   <h2 class="ask">What the examiner looks at</h2>
@@ -186,9 +300,9 @@ details p{margin:8px 0 0;font-size:15px;line-height:1.55}
   <table class="t">
     <thead><tr><th>Area</th><th>What it means for your plan</th></tr></thead>
     <tbody>
-      <tr><td>Content</td><td>Relevancy, logic, ideas. Do your points answer the keywords?</td></tr>
-      <tr><td>Language</td><td>Tone and style that fit the text type, and accurate grammar and word choice.</td></tr>
-      <tr><td>Organisation</td><td>Format and cohesion. Paragraphs that join up, not just a list.</td></tr>
+      <tr><td>C: Content</td><td>Relevancy, logic, ideas. Do your points answer the keywords?</td></tr>
+      <tr><td>L: Language</td><td>Tone and style that fit the text type, and accurate grammar and word choice.</td></tr>
+      <tr><td>O: Organisation</td><td>Format and cohesion. Cohesion is not the same as the flow of ideas. <span class="zh">Cohesion 唔等於 ideas flow。</span></td></tr>
     </tbody>
   </table>
   </div>
@@ -198,20 +312,30 @@ details p{margin:8px 0 0;font-size:15px;line-height:1.55}
   <table class="t">
     <thead><tr><th>Feature article</th><th>Article</th></tr></thead>
     <tbody>
-      <tr><td>To share something</td><td>To argue a point of view</td></tr>
-      <tr><td>For readers who want something new, creative and unusual</td><td>For a school magazine or a news letter</td></tr>
-      <tr><td>Use more <b>subject</b> pronouns</td><td>Inline sharing</td></tr>
-      <tr><td>Example: a feature on a school club</td><td>Argue with a stance and concrete reasons</td></tr>
+      <tr><td>To share something</td><td>To argue, to give a point of view</td></tr>
+      <tr><td>Example: 2014 Part A</td><td>For a school magazine or newsletter</td></tr>
+      <tr><td>Readers want something new, creative and unusual</td><td>Readers are inclined to share it</td></tr>
+      <tr><td>Use more <b>subject</b> pronouns</td><td>Argue with a stance and concrete reasons</td></tr>
     </tbody>
   </table>
   </div>
 
   <h2 class="ask">Useful numbers</h2>
   <ul class="tips">
-    <li>About <b>600 words</b>. Too short or too long both cost marks.</li>
-    <li>Around <b>120 words</b> per paragraph if you use three points and one counter-argument; around <b>150 words</b> if you use two points and one counter-argument.</li>
-    <li>One paragraph, one main point. Do not wander.</li>
+    <li><b>580 to 680 words</b> in total. Too short or too long both cost marks. <span class="zh">580–680 字。</span></li>
+    <li>About <b>120 words a paragraph</b> if you write three points and one counter-argument. <span class="zh">120 字一段：三立一破。</span></li>
+    <li>About <b>150 words a paragraph</b> if you write two points and one counter-argument. This is the recommended approach. <span class="zh">150 字一段：兩立一破（Recommended Approach）。</span></li>
+    <li>One paragraph, one main point. Do not wander. <span class="zh">一段一個 main point，唔好遊花園。</span></li>
+    <li>Timing: Part A 45 minutes, Part B 75 minutes.</li>
   </ul>
+
+  <h2 class="ask">A model sentence from the notes</h2>
+  <div class="eg">
+    <p>"In terms of health, real sports excels as it involves more activity in high, even vigorous intensity."</p>
+    <p class="mini">Written exactly as it appears in the notes.</p>
+  </div>
+
+  <p class="mini">The ten-minute split is not from the notes; it is a suggested pace, so change it if it does not fit your class. A few words in the notes could not be read with certainty: the note beside the introduction ("Hi大咗先好寫"), the word "elab." inside the green oval, the yellow note "pr/case", and "Incline Sharing" in the table above. Please check them with Mr Yuen.</p>
 
   <footer>
     <a href="../index.html">&#8592; Back to Mr Yuen's English Learning Space</a>
