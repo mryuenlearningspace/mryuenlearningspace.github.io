@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en" translate="no">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="google" content="notranslate">
+<meta name="theme-color" content="#2f6fed">
+<title>Flashcards: your wrong-spelling bank - Mr Yuen's English Learning Space</title>
+<meta name="description" content="How to build and use paper flashcards to fix the words you keep misspelling: the four steps, a 3D demo you can play, and a simple revision plan.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Flashcards: your wrong-spelling bank">
+<meta property="og:description" content="The four-step flashcard method for spelling, with a 3D demo you can step through.">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../../assets/style.css">
+<style>
+.wrap{max-width:680px}
+.stepbox{background:#fff;border:0;border-left:5px solid var(--line);border-radius:14px;padding:16px 18px;box-shadow:var(--lift);position:relative}
+.stepbox.on{border-left-color:var(--accent);box-shadow:0 1px 2px rgba(27,34,48,.06),0 12px 26px rgba(27,34,48,.09)}
+.stepbox h3{display:flex;align-items:center;margin:0 0 6px;font-family:var(--serif);font-weight:700;font-size:19px;line-height:1.3}
+.stepbox .num{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:999px;background:var(--accent);color:#fff;font-family:var(--sans);font-weight:800;font-size:15px;margin-right:8px;flex:none}
+.stepbox p{margin:0;font-size:15px;line-height:1.6}
+.stepbox .zh{display:block;color:var(--muted);font-size:13px;margin-top:4px}
+.arrow{display:flex;justify-content:center;align-items:center;height:34px;color:var(--accent)}
+.arrow svg{width:26px;height:30px}
+.loop{display:flex;align-items:center;gap:10px;background:var(--accent-soft);border:0;border-radius:14px;padding:12px 14px;margin-top:4px;font-size:14px;line-height:1.5}
+.loop b{color:var(--accent-ink)}
+.loop svg path{stroke:var(--accent)}
+.loop svg path[fill]{fill:var(--accent)}
+#stageWrap{position:relative;background:linear-gradient(#dbeafe,#eef6ff);border:0;border-radius:14px;overflow:hidden;box-shadow:var(--lift)}
+#stage{display:block;width:100%;height:300px;touch-action:manipulation}
+#stageMsg{position:absolute;inset:0;display:none;align-items:center;justify-content:center;text-align:center;padding:20px;font-size:15px;line-height:1.5;background:var(--paper)}
+#stageMsg.show{display:flex}
+#stepText{background:#fff;border:0;border-left:5px solid var(--accent);border-radius:14px;padding:12px 14px;margin:10px 0 0;font-size:15px;line-height:1.55;box-shadow:var(--lift)}
+#stepText b{color:var(--accent-ink)}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.btns button{flex:1 1 46%;min-height:48px;border-radius:999px;border:2px solid var(--line);background:#fff;color:var(--ink);font:inherit;font-weight:800;font-size:15px;padding:8px 12px;cursor:pointer}
+.btns button.go{background:var(--accent);border-color:var(--accent);color:#fff}
+.btns button.good{background:#e8f7ee;border-color:#1f9d55;color:#14663a}
+.btns button.bad{background:#fdecec;border-color:#d64545;color:#9c2b2b}
+.btns button:disabled{opacity:.45;cursor:default}
+.btns button:active{transform:translateY(1px)}
+.pillrow{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.pillrow span{background:var(--accent-soft);border-radius:999px;padding:4px 10px;font-size:12px;font-weight:800;color:var(--accent-ink)}
+table.cal{width:100%;border-collapse:collapse;background:#fff;border-radius:12px;overflow:hidden;box-shadow:var(--lift);font-size:14.5px;margin:10px 0}
+table.cal th,table.cal td{padding:10px 12px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top;line-height:1.45}
+table.cal th{background:var(--accent);color:#fff;font-size:12.5px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;border-bottom:0}
+table.cal tr:nth-child(even) td{background:#faf7ef}
+table.cal tr:last-child td{border-bottom:0}
+table.cal td.d{font-weight:800;white-space:nowrap;color:var(--accent-ink)}
+ul.tips{margin:0;padding-left:20px;font-size:15px;line-height:1.6}
+ul.tips li{margin-bottom:6px}
+@media (max-width:420px){#stage{height:270px}.btns button{font-size:14px}}
+</style>
+</head>
+<body data-accent="methods">
+<div class="wrap">
+  <nav class="crumbs" aria-label="Breadcrumb">
+    <a href="../../index.html">Home</a>
+    <span class="sep" aria-hidden="true">&#8250;</span>
+    <span>Learning methods</span>
+    <span class="sep" aria-hidden="true">&#8250;</span>
+    <span aria-current="page">Flashcards</span>
+  </nav>
+
+  <header class="small">
+    <svg class="doodle" viewBox="0 0 220 290" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A pile of paper flashcards with a golden bell on top">
+      <g fill="none" stroke="#1b2433" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M40 196 L180 196 C186 196 190 200 190 206 L190 232 C190 238 186 242 180 242 L40 242 C34 242 30 238 30 232 L30 206 C30 200 34 196 40 196 Z" fill="#fbfaf5"/>
+        <path d="M46 168 L186 168 C192 168 196 172 196 178 L196 204 C196 210 192 214 186 214 L46 214 C40 214 36 210 36 204 L36 178 C36 172 40 168 46 168 Z" fill="#fbfaf5"/>
+        <path d="M52 140 L192 140 C198 140 202 144 202 150 L202 176 C202 182 198 186 192 186 L52 186 C46 186 42 182 42 176 L42 150 C42 144 46 140 52 140 Z" fill="#fffdf8"/>
+        <path d="M60 158 L120 158" stroke="#2f6fed"/>
+        <path d="M60 172 L104 172" stroke="#9aa5b8"/>
+        <path d="M104 66 C88 66 80 86 80 104 C80 120 74 128 66 136 L142 136 C134 128 128 120 128 104 C128 86 120 66 104 66 Z" fill="#f5b942"/>
+        <path d="M60 136 L148 136 C148 143 143 147 137 147 L71 147 C65 147 60 143 60 136 Z" fill="#e0a52e"/>
+        <circle cx="104" cy="62" r="6" fill="#e0a52e"/>
+        <circle cx="96" cy="104" r="3.4" fill="#1b2433" stroke="none"/>
+        <circle cx="112" cy="104" r="3.4" fill="#1b2433" stroke="none"/>
+        <path d="M98 116 C102 122 108 122 112 116"/>
+        <path d="M168 60 L176 52"/><path d="M172 76 L184 76"/><path d="M40 60 L32 52"/><path d="M36 76 L24 76"/>
+      </g>
+    </svg>
+    <div>
+      <h1>Flashcards</h1>
+      <p>Your wrong-spelling bank: how to build it and how to use it.</p>
+    </div>
+  </header>
+
+  <ol class="lesson-list" aria-label="Sections">
+    <li><a href="1.html"><span class="n">1</span>Why this works</a></li>
+    <li><a href="2.html"><span class="n">2</span>The four steps</a></li>
+    <li><a href="3.html"><span class="n">3</span>Try it in 3D</a></li>
+    <li><a href="4.html"><span class="n">4</span>How to make good cards</a></li>
+    <li><a href="5.html"><span class="n">5</span>A simple revision plan</a></li>
+  </ol>
+
+  <footer>
+    <a href="../../index.html">&#8592; Back to Mr Yuen's English Learning Space</a>
+  </footer>
+</div>
+<script src="../../assets/guide-data.js" data-page="methods/flashcards"></script>
+<script src="../../assets/mascot.js"></script>
+</body>
+</html>

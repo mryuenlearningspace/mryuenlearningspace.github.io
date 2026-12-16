@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en" translate="no">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="google" content="notranslate">
+<meta name="theme-color" content="#2f6fed">
+<title>The ten-minute plan - Brainstorming: plan before you write - Mr Yuen's English Learning Space</title>
+<meta name="description" content="A ten-minute planning method for the writing paper: keywords, text type, stance, three points, what to avoid, and a one-line outline, with a timer, a paragraph builder and a worked example.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Brainstorming: plan before you write">
+<meta property="og:description" content="Ten minutes of planning, step by step, with a timer, a paragraph builder and a worked example.">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../../assets/style.css">
+<style>
+.wrap{max-width:680px}
+.clockbar{display:flex;flex-wrap:wrap;align-items:center;gap:10px;background:#fff;border:0;border-radius:14px;padding:12px 14px;margin:12px 0 14px;box-shadow:var(--lift)}
+.clockbar .time{font-family:var(--serif);font-size:30px;font-weight:700;font-variant-numeric:tabular-nums;min-width:82px;line-height:1.1}
+.clockbar .lbl{font-size:13px;color:var(--muted);line-height:1.35;flex:1 1 110px}
+.clockbar button{min-height:44px;border-radius:999px;border:2px solid var(--accent);background:var(--accent);color:#fff;font:inherit;font-weight:800;font-size:14px;padding:6px 16px;cursor:pointer}
+.clockbar button.ghost{background:#fff;color:var(--accent-ink)}
+.stepbox{background:#fff;border:0;border-left:5px solid var(--line);border-radius:14px;padding:16px 18px;box-shadow:var(--lift);margin-bottom:10px}
+.stepbox.on{border-left-color:var(--accent);box-shadow:0 1px 2px rgba(27,34,48,.06),0 12px 26px rgba(27,34,48,.09)}
+.stepbox h3{display:flex;align-items:center;margin:0 0 6px;font-family:var(--serif);font-weight:700;font-size:19px;line-height:1.3}
+.stepbox .num{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:999px;background:var(--accent);color:#fff;font-family:var(--sans);font-weight:800;font-size:15px;margin-right:8px;flex:none}
+.stepbox .mins{margin-left:auto;font-size:11.5px;font-weight:800;color:var(--accent-ink);background:var(--accent-soft);border-radius:999px;padding:3px 10px;white-space:nowrap;letter-spacing:.03em;text-transform:uppercase}
+.stepbox p{margin:0 0 6px;font-size:15px;line-height:1.6}
+.stepbox .zh{display:block;color:var(--muted);font-size:13px;margin-top:2px}
+label.f{display:block;font-size:13px;font-weight:800;color:var(--accent-ink);margin:10px 0 4px}
+textarea,input[type=text]{width:100%;font:inherit;font-size:15px;padding:9px 11px;border:2px solid var(--line);border-radius:12px;background:var(--paper);color:var(--ink);resize:vertical}
+textarea:focus,input[type=text]:focus{outline:none;border-color:var(--accent)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.chips button{border:2px solid var(--line);background:#fff;border-radius:999px;padding:7px 14px;font:inherit;font-size:13px;font-weight:700;cursor:pointer;color:var(--ink)}
+.chips button.sel{border-color:var(--accent);background:var(--accent-soft);color:var(--accent-ink)}
+ul.tips{margin:0;padding-left:20px;font-size:15px;line-height:1.6}
+ul.tips li{margin-bottom:6px}
+.tw{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:10px 0;border-radius:12px;box-shadow:var(--lift)}
+.tw table.t{margin:0;box-shadow:none;border-radius:0}
+.eg{background:#fff6dc;border:0;border-left:5px solid var(--gold);border-radius:14px;padding:14px 16px;font-size:15px;line-height:1.6;margin:10px 0}
+.eg b{color:var(--accent-ink)}
+.eg p{margin:0 0 8px}
+.eg p:last-child{margin-bottom:0}
+.printrow{display:flex;gap:8px;margin-top:12px}
+.printrow button{flex:1;min-height:46px;border-radius:999px;border:2px solid var(--ink);background:#fff;color:var(--ink);font:inherit;font-weight:800;font-size:14px;cursor:pointer}
+.anat{background:#fff;border:0;border-left:5px solid var(--accent);border-radius:14px;padding:14px 16px;margin:10px 0;box-shadow:var(--lift)}
+.anat h3{margin:0 0 6px;font-family:var(--serif);font-size:18px;line-height:1.3}
+.anat p{margin:0 0 6px;font-size:15px;line-height:1.6}
+.anat .zh{display:block;color:var(--muted);font-size:13px;margin-top:4px}
+.chain{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:15px;font-weight:800;margin:10px 0 2px}
+.chain span{background:var(--accent-soft);border:0;border-radius:999px;padding:6px 14px;color:var(--accent-ink)}
+.chain em{font-style:normal;color:var(--accent);font-size:18px}
+.flow span{background:var(--accent-soft);border-radius:999px;padding:6px 12px;font-weight:700;color:var(--accent-ink)}
+.flow em{font-style:normal;color:var(--accent);font-weight:800}
+.shape{background:#fff;border:0;border-left:5px solid var(--gold);border-radius:14px;padding:14px 16px;margin:10px 0;box-shadow:var(--lift)}
+.shape svg{width:100%;height:auto;display:block}
+.shape h3{margin:0 0 6px;font-family:var(--serif);font-size:18px}
+.shape p{margin:8px 0 0;font-size:14.5px;line-height:1.55;color:var(--muted)}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+@media print{.toc,.clockbar,.printrow,.crumbs,footer,#ding{display:none!important}.stepbox,.anat,.shape{break-inside:avoid}}
+</style>
+</head>
+<body data-accent="methods" class="section-page" data-section="s2">
+<div class="wrap">
+  <nav class="crumbs" aria-label="Breadcrumb">
+    <a href="../../index.html">Home</a>
+    <span class="sep" aria-hidden="true">&#8250;</span>
+    <span>Learning methods</span>
+    <span class="sep" aria-hidden="true">&#8250;</span>
+    <a href="index.html">Brainstorming</a>
+    <span class="sep" aria-hidden="true">&#8250;</span>
+    <span aria-current="page">The ten-minute plan</span>
+  </nav>
+
+  <nav class="toc" id="toc" aria-label="Contents" data-toc="chapter">
+    <div class="tocbar">
+      <button type="button" class="tocbtn" id="tocBtn" aria-expanded="false" aria-controls="tocList">Contents<span class="ar" aria-hidden="true">&#9662;</span></button>
+      <div class="tocnow"><span class="cnt" id="tocCnt">Section 2 of 9</span><span id="tocName">Brainstorming</span></div>
+    </div>
+    <div class="prog" role="progressbar" aria-label="How far down the page you are" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="prog"><i id="progFill"></i></div>
+    <ol class="toclist" id="tocList" hidden>
+      <li><a href="1.html" aria-current="false"><span class="n">1</span>Why plan first</a></li>
+      <li><a href="2.html" aria-current="true"><span class="n">2</span>The ten-minute plan</a></li>
+      <li><a href="3.html" aria-current="false"><span class="n">3</span>How to build a paragraph</a></li>
+      <li><a href="4.html" aria-current="false"><span class="n">4</span>The shape of a paragraph</a></li>
+      <li><a href="5.html" aria-current="false"><span class="n">5</span>A worked example</a></li>
+      <li><a href="6.html" aria-current="false"><span class="n">6</span>What the examiner looks at</a></li>
+      <li><a href="7.html" aria-current="false"><span class="n">7</span>Two text types people mix up</a></li>
+      <li><a href="8.html" aria-current="false"><span class="n">8</span>Useful numbers</a></li>
+      <li><a href="9.html" aria-current="false"><span class="n">9</span>A model sentence from the notes</a></li>
+    </ol>
+  </nav>
+
+  <h2 class="ask" id="s2">The ten-minute plan</h2>
+  <p class="note">Press start and work through the six steps. Type in the boxes if you want; nothing is saved or sent anywhere.</p>
+
+  <div class="clockbar">
+    <div class="time" id="clock">10:00</div>
+    <div class="lbl" id="clockLbl">Step 1: keywords</div>
+    <button type="button" id="bStart">Start</button>
+    <button type="button" class="ghost" id="bReset">Reset</button>
+  </div>
+
+  <div class="stepbox" id="p1">
+    <h3><span class="num">1</span>Keywords<span class="mins">1 min</span></h3>
+    <p>Read the question twice. Circle the words that tell you <b>what to write about</b> and <b>who you are writing for</b>.</p>
+    <span class="zh">圈出關鍵字：寫甚麼、寫給誰。</span>
+    <label class="f" for="k1">My keywords</label>
+    <textarea id="k1" rows="2" placeholder="e.g. study abroad, teenagers, benefits"></textarea>
+  </div>
+
+  <div class="stepbox" id="p2">
+    <h3><span class="num">2</span>Text type<span class="mins">1 min</span></h3>
+    <p>Decide what you are writing. The format and the tone follow from this. <span class="zh">先定文體，格式和語氣自然跟住定。</span></p>
+    <div class="chips" id="typeChips">
+      <button type="button" data-v="Letter to the Editor">Letter to the Editor</button>
+      <button type="button" data-v="Article">Article</button>
+      <button type="button" data-v="Feature Article">Feature Article</button>
+    </div>
+  </div>
+
+  <div class="stepbox" id="p3">
+    <h3><span class="num">3</span>Stance and three points<span class="mins">3 min</span></h3>
+    <p>Write your position in one sentence. Then write <b>three main points</b>. For each point, write one line: what it is, and one example or detail.</p>
+    <span class="zh">一句講立場，再寫三個重點，每個重點配一個例子。</span>
+    <label class="f" for="k3">My stance</label>
+    <input type="text" id="k3" placeholder="e.g. I support studying abroad.">
+    <label class="f" for="k3b">Point 1 and example</label>
+    <input type="text" id="k3b" placeholder="e.g. independence: they do their own laundry">
+    <label class="f" for="k3c">Point 2 and example</label>
+    <input type="text" id="k3c" placeholder="e.g. language: they use English every day">
+    <label class="f" for="k3d">Point 3 and example</label>
+    <input type="text" id="k3d" placeholder="e.g. career: they meet people from other places">
+  </div>
+
+  <div class="stepbox" id="p4">
+    <h3><span class="num">4</span>What to avoid<span class="mins">2 min</span></h3>
+    <p>Look at your three points and cross out anything that does not answer the keywords. Then check the traps:</p>
+    <span class="zh">刪走離題的點，再對一對下面三個陷阱。</span>
+    <ul class="tips" style="margin-top:6px">
+      <li><b>Off topic:</b> a true point that the question did not ask for.</li>
+      <li><b>Wrong tone:</b> too casual for a letter to the editor, too stiff for a feature article.</li>
+      <li><b>No format:</b> missing salutation, title, or paragraph breaks.</li>
+    </ul>
+  </div>
+
+  <div class="stepbox" id="p5">
+    <h3><span class="num">5</span>Order the paragraphs<span class="mins">2 min</span></h3>
+    <p>Write one line for each paragraph, in order. A typical long article goes: introduction, point 1, point 2, point 3, a counter-argument and your answer to it, conclusion.</p>
+    <span class="zh">每段寫一行，排好次序。</span>
+    <label class="f" for="k5">My outline</label>
+    <textarea id="k5" rows="6" placeholder="Intro: nowadays ... my stance&#10;Point 1: ...&#10;Point 2: ...&#10;Point 3: ...&#10;Counter-argument: some people say ... but ...&#10;Conclusion: ..."></textarea>
+  </div>
+
+  <div class="stepbox" id="p6">
+    <h3><span class="num">6</span>Check the clock<span class="mins">1 min</span></h3>
+    <p>Stop planning at ten minutes, even if the plan is not perfect. A rough plan you can follow beats a perfect plan you never start.</p>
+    <span class="zh">十分鐘到就停，計劃未完美也要開始寫。</span>
+  </div>
+
+  <div class="printrow">
+    <button type="button" id="bPrint">Print my plan</button>
+    <button type="button" id="bClear">Clear the boxes</button>
+  </div>
+
+  <details id="rules">
+    <summary>Stuck? Show the rules</summary>
+    <p><b>Rule 1.</b> No sentence in the plan. Words and short phrases only.</p>
+    <p><b>Rule 2.</b> Three points, not five. Three developed points beat five thin ones.</p>
+    <p><b>Rule 3.</b> Every point needs one example: a case, a number, or a small story.</p>
+    <p><b>Rule 4.</b> One paragraph carries one main point. Do not wander.</p>
+    <p><b>Rule 5.</b> Every main idea answers two questions: How come? and So what? Two steps only.</p>
+    <p><b>Rule 6.</b> If you cannot fill the boxes in ten minutes, your topic knowledge is the problem, not your planning.</p>
+  </details>
+
+  <nav class="pager" aria-label="Section navigation">
+    <a class="pager-link prev" href="1.html"><span class="pager-dir">Previous:</span> <span class="pager-title">Why plan first</span></a>
+    <a class="pager-link next" href="3.html"><span class="pager-dir">Next:</span> <span class="pager-title">How to build a paragraph</span></a>
+  </nav>
+  <p class="chapter-back"><a href="index.html">&#8592; Back to Brainstorming</a></p>
+
+  <footer>
+    <a href="../../index.html">&#8592; Back to Mr Yuen's English Learning Space</a>
+  </footer>
+</div>
+<script src="../../assets/guide-data.js" data-page="methods/brainstorming"></script>
+<script src="../../assets/mascot.js"></script>
+<script>
+(function () {
+  "use strict";
+
+  var STEPS = [
+    { id: "p1", secs: 60, label: "Step 1: keywords" },
+    { id: "p2", secs: 60, label: "Step 2: text type" },
+    { id: "p3", secs: 180, label: "Step 3: stance and three points" },
+    { id: "p4", secs: 120, label: "Step 4: what to avoid" },
+    { id: "p5", secs: 120, label: "Step 5: order the paragraphs" },
+    { id: "p6", secs: 60, label: "Step 6: check the clock" }
+  ];
+  var TOTAL = 600;
+
+  var clock = document.getElementById("clock");
+  var clockLbl = document.getElementById("clockLbl");
+  var bStart = document.getElementById("bStart");
+  var bReset = document.getElementById("bReset");
+  var left = TOTAL, timer = null, idx = 0;
+
+  function show() {
+    var m = Math.floor(left / 60), s = left % 60;
+    clock.textContent = (m < 10 ? "0" : "") + m + ":" + (s < 10 ? "0" : "") + s;
+  }
+
+  function highlight() {
+    var spent = TOTAL - left, acc = 0, current = 0;
+    for (var i = 0; i < STEPS.length; i++) {
+      acc += STEPS[i].secs;
+      if (spent < acc) { current = i; break; }
+      current = i;
+    }
+    idx = current;
+    clockLbl.textContent = STEPS[current].label;
+    for (var j = 0; j < STEPS.length; j++) {
+      document.getElementById(STEPS[j].id).classList.toggle("on", j === current && left > 0);
+    }
+  }
+
+  function tick() {
+    left--;
+    if (left <= 0) {
+      left = 0;
+      clearInterval(timer);
+      timer = null;
+      bStart.textContent = "Start";
+      show();
+      clockLbl.textContent = "Time to write. Stop planning.";
+      for (var j = 0; j < STEPS.length; j++) document.getElementById(STEPS[j].id).classList.remove("on");
+      if (window.Mascot) window.Mascot.say("Ten minutes are up. Pen down, start writing!", "alert", 4000);
+      return;
+    }
+    show();
+    highlight();
+  }
+
+  bStart.addEventListener("click", function () {
+    if (timer) {
+      clearInterval(timer);
+      timer = null;
+      bStart.textContent = "Resume";
+      return;
+    }
+    if (left === 0) { left = TOTAL; }
+    bStart.textContent = "Pause";
+    highlight();
+    timer = setInterval(tick, 1000);
+  });
+
+  bReset.addEventListener("click", function () {
+    if (timer) { clearInterval(timer); timer = null; }
+    left = TOTAL;
+    bStart.textContent = "Start";
+    clockLbl.textContent = "Step 1: keywords";
+    show();
+    for (var j = 0; j < STEPS.length; j++) document.getElementById(STEPS[j].id).classList.remove("on");
+  });
+
+  var chips = document.getElementById("typeChips").querySelectorAll("button");
+  for (var c = 0; c < chips.length; c++) {
+    chips[c].addEventListener("click", function () {
+      for (var k = 0; k < chips.length; k++) chips[k].classList.remove("sel");
+      this.classList.add("sel");
+    });
+  }
+
+  document.getElementById("bPrint").addEventListener("click", function () { window.print(); });
+  document.getElementById("bClear").addEventListener("click", function () {
+    var boxes = document.querySelectorAll("textarea, input[type=text]");
+    for (var i = 0; i < boxes.length; i++) boxes[i].value = "";
+  });
+
+  show();
+  if (window.Mascot) window.Mascot.say("Ten minutes, six steps. Press Start when you have your question.", "happy", 4200);
+})();
+</script>
+<script src="../../assets/toc.js"></script>
+</body>
+</html>

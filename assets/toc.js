@@ -28,8 +28,12 @@
   var prog = document.getElementById("prog");
   var fill = document.getElementById("progFill");
   var heads = [].slice.call(document.querySelectorAll("h2.ask"));
+  /* Chapter mode (the split notes pages): the menu lists every section page of the
+     chapter. The links are already in the HTML; scrolling does not change which one
+     is current, because the whole page is one section. */
+  var chapterMode = toc.getAttribute("data-toc") === "chapter";
 
-  if (!btn || !list || !heads.length) {
+  if (!btn || !list || (!heads.length && !chapterMode)) {
     toc.style.display = "none";
     return;
   }
@@ -50,25 +54,29 @@
   }
 
   var links = [];
-  heads.forEach(function (h, i) {
-    if (!h.id) h.id = "sec-" + (i + 1);
-    var text = clean(h.textContent);
-    var m = text.match(/^(\d+)[.)]\s+(.*)$/);
-    var num = m ? m[1] : String(i + 1);
-    var title = m ? m[2] : text;
+  if (chapterMode) {
+    links = [].slice.call(list.querySelectorAll("a"));
+  } else {
+    heads.forEach(function (h, i) {
+      if (!h.id) h.id = "sec-" + (i + 1);
+      var text = clean(h.textContent);
+      var m = text.match(/^(\d+)[.)]\s+(.*)$/);
+      var num = m ? m[1] : String(i + 1);
+      var title = m ? m[2] : text;
 
-    var li = document.createElement("li");
-    var a = document.createElement("a");
-    a.href = "#" + h.id;
-    var n = document.createElement("span");
-    n.className = "n";
-    n.textContent = num;
-    a.appendChild(n);
-    a.appendChild(document.createTextNode(title));
-    li.appendChild(a);
-    list.appendChild(li);
-    links.push(a);
-  });
+      var li = document.createElement("li");
+      var a = document.createElement("a");
+      a.href = "#" + h.id;
+      var n = document.createElement("span");
+      n.className = "n";
+      n.textContent = num;
+      a.appendChild(n);
+      a.appendChild(document.createTextNode(title));
+      li.appendChild(a);
+      list.appendChild(li);
+      links.push(a);
+    });
+  }
 
   function closeMenu() {
     btn.setAttribute("aria-expanded", "false");
@@ -92,6 +100,12 @@
   list.addEventListener("click", function (e) {
     var a = e.target.closest ? e.target.closest("a") : null;
     if (!a) return;
+    if (chapterMode) {
+      /* Real links to the other section pages: close the menu, then let the browser go. */
+      closeMenu();
+      if (a.getAttribute("aria-current") === "true") e.preventDefault();
+      return;
+    }
     e.preventDefault();
     closeMenu();
     var el = document.getElementById(a.getAttribute("href").slice(1));
@@ -108,6 +122,9 @@
     var pct = max > 0 ? Math.min(1, Math.max(0, window.pageYOffset / max)) : 0;
     if (fill) fill.style.width = (pct * 100).toFixed(1) + "%";
     if (prog) prog.setAttribute("aria-valuenow", String(Math.round(pct * 100)));
+
+    /* Chapter pages are one section each: the current link and the label stay put. */
+    if (chapterMode) return;
 
     var current = 0;
     var line = isSide() ? 130 : toc.offsetHeight + 24;

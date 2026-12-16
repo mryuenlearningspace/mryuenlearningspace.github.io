@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="en" translate="no">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="google" content="notranslate">
+<meta name="theme-color" content="#2f6fed">
+<title>Try it in 3D - Flashcards: your wrong-spelling bank - Mr Yuen's English Learning Space</title>
+<meta name="description" content="How to build and use paper flashcards to fix the words you keep misspelling: the four steps, a 3D demo you can play, and a simple revision plan.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Flashcards: your wrong-spelling bank">
+<meta property="og:description" content="The four-step flashcard method for spelling, with a 3D demo you can step through.">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../../assets/style.css">
+<style>
+.wrap{max-width:680px}
+.stepbox{background:#fff;border:0;border-left:5px solid var(--line);border-radius:14px;padding:16px 18px;box-shadow:var(--lift);position:relative}
+.stepbox.on{border-left-color:var(--accent);box-shadow:0 1px 2px rgba(27,34,48,.06),0 12px 26px rgba(27,34,48,.09)}
+.stepbox h3{display:flex;align-items:center;margin:0 0 6px;font-family:var(--serif);font-weight:700;font-size:19px;line-height:1.3}
+.stepbox .num{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:999px;background:var(--accent);color:#fff;font-family:var(--sans);font-weight:800;font-size:15px;margin-right:8px;flex:none}
+.stepbox p{margin:0;font-size:15px;line-height:1.6}
+.stepbox .zh{display:block;color:var(--muted);font-size:13px;margin-top:4px}
+.arrow{display:flex;justify-content:center;align-items:center;height:34px;color:var(--accent)}
+.arrow svg{width:26px;height:30px}
+.loop{display:flex;align-items:center;gap:10px;background:var(--accent-soft);border:0;border-radius:14px;padding:12px 14px;margin-top:4px;font-size:14px;line-height:1.5}
+.loop b{color:var(--accent-ink)}
+.loop svg path{stroke:var(--accent)}
+.loop svg path[fill]{fill:var(--accent)}
+#stageWrap{position:relative;background:linear-gradient(#dbeafe,#eef6ff);border:0;border-radius:14px;overflow:hidden;box-shadow:var(--lift)}
+#stage{display:block;width:100%;height:300px;touch-action:manipulation}
+#stageMsg{position:absolute;inset:0;display:none;align-items:center;justify-content:center;text-align:center;padding:20px;font-size:15px;line-height:1.5;background:var(--paper)}
+#stageMsg.show{display:flex}
+#stepText{background:#fff;border:0;border-left:5px solid var(--accent);border-radius:14px;padding:12px 14px;margin:10px 0 0;font-size:15px;line-height:1.55;box-shadow:var(--lift)}
+#stepText b{color:var(--accent-ink)}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.btns button{flex:1 1 46%;min-height:48px;border-radius:999px;border:2px solid var(--line);background:#fff;color:var(--ink);font:inherit;font-weight:800;font-size:15px;padding:8px 12px;cursor:pointer}
+.btns button.go{background:var(--accent);border-color:var(--accent);color:#fff}
+.btns button.good{background:#e8f7ee;border-color:#1f9d55;color:#14663a}
+.btns button.bad{background:#fdecec;border-color:#d64545;color:#9c2b2b}
+.btns button:disabled{opacity:.45;cursor:default}
+.btns button:active{transform:translateY(1px)}
+.pillrow{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.pillrow span{background:var(--accent-soft);border-radius:999px;padding:4px 10px;font-size:12px;font-weight:800;color:var(--accent-ink)}
+table.cal{width:100%;border-collapse:collapse;background:#fff;border-radius:12px;overflow:hidden;box-shadow:var(--lift);font-size:14.5px;margin:10px 0}
+table.cal th,table.cal td{padding:10px 12px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top;line-height:1.45}
+table.cal th{background:var(--accent);color:#fff;font-size:12.5px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;border-bottom:0}
+table.cal tr:nth-child(even) td{background:#faf7ef}
+table.cal tr:last-child td{border-bottom:0}
+table.cal td.d{font-weight:800;white-space:nowrap;color:var(--accent-ink)}
+ul.tips{margin:0;padding-left:20px;font-size:15px;line-height:1.6}
+ul.tips li{margin-bottom:6px}
+@media (max-width:420px){#stage{height:270px}.btns button{font-size:14px}}
+</style>
+</head>
+<body data-accent="methods" class="section-page" data-section="s3">
+<div class="wrap">
+  <nav class="crumbs" aria-label="Breadcrumb">
+    <a href="../../index.html">Home</a>
+    <span class="sep" aria-hidden="true">&#8250;</span>
+    <span>Learning methods</span>
+    <span class="sep" aria-hidden="true">&#8250;</span>
+    <a href="index.html">Flashcards</a>
+    <span class="sep" aria-hidden="true">&#8250;</span>
+    <span aria-current="page">Try it in 3D</span>
+  </nav>
+
+  <nav class="toc" id="toc" aria-label="Contents" data-toc="chapter">
+    <div class="tocbar">
+      <button type="button" class="tocbtn" id="tocBtn" aria-expanded="false" aria-controls="tocList">Contents<span class="ar" aria-hidden="true">&#9662;</span></button>
+      <div class="tocnow"><span class="cnt" id="tocCnt">Section 3 of 5</span><span id="tocName">Flashcards</span></div>
+    </div>
+    <div class="prog" role="progressbar" aria-label="How far down the page you are" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="prog"><i id="progFill"></i></div>
+    <ol class="toclist" id="tocList" hidden>
+      <li><a href="1.html" aria-current="false"><span class="n">1</span>Why this works</a></li>
+      <li><a href="2.html" aria-current="false"><span class="n">2</span>The four steps</a></li>
+      <li><a href="3.html" aria-current="true"><span class="n">3</span>Try it in 3D</a></li>
+      <li><a href="4.html" aria-current="false"><span class="n">4</span>How to make good cards</a></li>
+      <li><a href="5.html" aria-current="false"><span class="n">5</span>A simple revision plan</a></li>
+    </ol>
+  </nav>
+
+  <h2 class="ask" id="s3">Try it in 3D</h2>
+  <p class="note">A deck of six cards on a desk. Press the buttons, or tap the card to flip it.</p>
+
+  <div id="stageWrap">
+    <canvas id="stage" role="img" aria-label="3D demo of a flashcard deck on a desk"></canvas>
+    <div id="stageMsg">This device cannot show the 3D demo. The four steps above are the whole method, so you can still use it.</div>
+  </div>
+  <div id="stepText" role="status" aria-live="polite">Loading the demo...</div>
+
+  <div class="btns">
+    <button type="button" class="go" id="bPlay">Play the whole flow</button>
+    <button type="button" id="bFlip">Flip the card</button>
+    <button type="button" class="good" id="bRight">I got it right</button>
+    <button type="button" class="bad" id="bWrong">I got it wrong</button>
+  </div>
+  <div class="pillrow">
+    <span id="pDeck">Deck: 6 cards</span>
+    <span id="pFront">Front pile: 6</span>
+    <span id="pBack">Back pile: 0</span>
+    <span id="pDone">Retired: 0</span>
+  </div>
+
+  <details id="rules">
+    <summary>Stuck? Show the rules</summary>
+    <p><b>Rule 1.</b> One word per card. Never two.</p>
+    <p><b>Rule 2.</b> Say the spelling out loud before you turn the card. If you are not sure, it counts as wrong.</p>
+    <p><b>Rule 3.</b> A wrong card goes back near the front, about three cards in, not right on top.</p>
+    <p><b>Rule 4.</b> A card that is right three times in a row is retired to the known pile. It can come back next month.</p>
+    <p><b>Rule 5.</b> Five minutes every day beats one hour on Sunday.</p>
+  </details>
+
+  <nav class="pager" aria-label="Section navigation">
+    <a class="pager-link prev" href="2.html"><span class="pager-dir">Previous:</span> <span class="pager-title">The four steps</span></a>
+    <a class="pager-link next" href="4.html"><span class="pager-dir">Next:</span> <span class="pager-title">How to make good cards</span></a>
+  </nav>
+  <p class="chapter-back"><a href="index.html">&#8592; Back to Flashcards</a></p>
+
+  <footer>
+    <a href="../../index.html">&#8592; Back to Mr Yuen's English Learning Space</a>
+  </footer>
+</div>
+<script src="../../assets/three.min.js"></script>
+<script src="../../assets/guide-data.js" data-page="methods/flashcards"></script>
+<script src="../../assets/mascot.js"></script>
+<script src="../../assets/toc.js"></script>
+<script>
+(function () {
+  "use strict";
+
+  var WORDS = [
+    { word: "environment", wrong: "enviroment", zh: "環境", en: "the place we live in", sent: "We must protect the ____." },
+    { word: "receive", wrong: "recieve", zh: "收到", en: "to get something", sent: "Did you ____ my email?" },
+    { word: "government", wrong: "goverment", zh: "政府", en: "the people who rule a place", sent: "The ____ should help." },
+    { word: "necessary", wrong: "neccessary", zh: "必要的", en: "needed", sent: "It is ____ to bring a pen." },
+    { word: "opportunity", wrong: "oppotunity", zh: "機會", en: "a chance", sent: "This is a good ____ to learn." },
+    { word: "definitely", wrong: "definately", zh: "必定", en: "for sure", sent: "I will ____ be there." }
+  ];
+
+  var stepText = document.getElementById("stepText");
+  var bPlay = document.getElementById("bPlay");
+  var bFlip = document.getElementById("bFlip");
+  var bRight = document.getElementById("bRight");
+  var bWrong = document.getElementById("bWrong");
+  var pDeck = document.getElementById("pDeck");
+  var pFront = document.getElementById("pFront");
+  var pBack = document.getElementById("pBack");
+  var pDone = document.getElementById("pDone");
+  var stageMsg = document.getElementById("stageMsg");
+  var canvas = document.getElementById("stage");
+
+  function setText(html) { stepText.innerHTML = html; }
+
+  function setButtons(play, flip, right, wrong) {
+    bPlay.disabled = !play;
+    bFlip.disabled = !flip;
+    bRight.disabled = !right;
+    bWrong.disabled = !wrong;
+  }
+
+  function highlight(n) {
+    for (var i = 1; i <= 4; i++) {
+      var el = document.querySelector('.stepbox[data-step="' + i + '"]');
+      if (el) el.classList.toggle("on", i === n);
+    }
+  }
+
+  function counters(front, back, done) {
+    pDeck.textContent = "Deck: " + (front + back) + " cards";
+    pFront.textContent = "Front pile: " + front;
+    pBack.textContent = "Back pile: " + back;
+    pDone.textContent = "Retired: " + done;
+  }
+
+  if (typeof THREE === "undefined") {
+    stageMsg.classList.add("show");
+    setText("The 3D engine did not load. The four steps above are the whole method.");
+    setButtons(false, false, false, false);
+    return;
+  }
+
+  var renderer, scene, camera, desk, pile = [], current = null, active = null;
+  var W = 640, H = 440;
+  var PILE_X = -2.0, CARD_X = 0.7, LIFT_S = 1.2;
+  var state = { step: 0, front: [], back: [], done: [], flipped: false, busy: false, playing: false, idleSpin: 0 };
+
+  function makeTexture(draw) {
+    var c = document.createElement("canvas");
+    c.width = W; c.height = H;
+    var g = c.getContext("2d");
+    draw(g);
+    var t = new THREE.CanvasTexture(c);
+    t.anisotropy = 4;
+    return t;
+  }
+
+  function cardFront(w) {
+    return makeTexture(function (g) {
+      g.fillStyle = "#fffdf8"; g.fillRect(0, 0, W, H);
+      g.strokeStyle = "#1b2433"; g.lineWidth = 8; g.strokeRect(10, 10, W - 20, H - 20);
+      g.fillStyle = "#2f6fed"; g.font = "800 30px Segoe UI, system-ui, sans-serif";
+      g.fillText("FRONT", 34, 60);
+      g.fillStyle = "#6b7280"; g.font = "600 26px Segoe UI, system-ui, sans-serif";
+      g.fillText("say the spelling", 160, 60);
+      g.fillStyle = "#1b2433"; g.font = "800 54px Segoe UI, system-ui, sans-serif";
+      g.fillText(w.zh, 34, 150);
+      g.font = "600 32px Segoe UI, system-ui, sans-serif";
+      g.fillText(w.en, 34, 200);
+      g.font = "700 40px Segoe UI, system-ui, sans-serif";
+      g.fillText(w.sent, 34, 270);
+      g.fillStyle = "#d64545"; g.font = "800 56px Segoe UI, system-ui, sans-serif";
+      var x = 34, y = 370;
+      g.fillText(w.wrong, x, y);
+      var m = g.measureText(w.wrong).width;
+      g.strokeStyle = "#d64545"; g.lineWidth = 7;
+      g.beginPath(); g.moveTo(x - 6, y - 18); g.lineTo(x + m + 6, y - 18); g.stroke();
+      g.fillStyle = "#6b7280"; g.font = "600 26px Segoe UI, system-ui, sans-serif";
+      g.fillText("your old spelling", 34, 412);
+    });
+  }
+
+  function cardBack(w) {
+    return makeTexture(function (g) {
+      g.fillStyle = "#eef6ff"; g.fillRect(0, 0, W, H);
+      g.strokeStyle = "#1b2433"; g.lineWidth = 8; g.strokeRect(10, 10, W - 20, H - 20);
+      g.fillStyle = "#2f6fed"; g.font = "800 30px Segoe UI, system-ui, sans-serif";
+      g.fillText("BACK", 34, 60);
+      g.fillStyle = "#1b2433"; g.font = "800 92px Segoe UI, system-ui, sans-serif";
+      g.fillText(w.word, 34, 190);
+      g.fillStyle = "#1f9d55"; g.font = "800 46px Segoe UI, system-ui, sans-serif";
+      g.fillText(w.zh + "  correct", 34, 262);
+      g.fillStyle = "#1b2433"; g.font = "600 32px Segoe UI, system-ui, sans-serif";
+      g.fillText(w.sent.replace("____", w.word), 34, 336);
+      g.fillStyle = "#6b7280"; g.font = "600 26px Segoe UI, system-ui, sans-serif";
+      g.fillText("right? put it at the back", 34, 396);
+    });
+  }
+
+  function buildCard(w, index) {
+    var geo = new THREE.BoxGeometry(3.2, 0.04, 2.2);
+    var side = new THREE.MeshLambertMaterial({ color: 0x1b2433 });
+    var mats = [side, side,
+      new THREE.MeshLambertMaterial({ map: cardFront(w) }),
+      new THREE.MeshLambertMaterial({ map: cardBack(w) }),
+      side, side];
+    var mesh = new THREE.Mesh(geo, mats);
+    mesh.userData = { word: w, index: index };
+    return mesh;
+  }
+
+  function layout() {
+    var i, card;
+    var order = state.front.concat(state.back);
+    for (i = 0; i < order.length; i++) {
+      card = order[i];
+      var isFront = i < state.front.length;
+      card.position.set(PILE_X, 0.03 + i * 0.05, 0);
+      card.rotation.set(0, 0, 0);
+      card.scale.set(1, 1, 1);
+    }
+  }
+
+  function init() {
+    try {
+      renderer = new THREE.WebGLRenderer({ canvas: canvas, antialias: true });
+    } catch (e) {
+      stageMsg.classList.add("show");
+      setText("This device cannot show the 3D demo. The four steps above are the whole method.");
+      setButtons(false, false, false, false);
+      return false;
+    }
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    scene = new THREE.Scene();
+    scene.background = new THREE.Color(0xcfe9ff);
+    camera = new THREE.PerspectiveCamera(42, 1, 0.1, 100);
+
+    var amb = new THREE.AmbientLight(0xffffff, 0.82);
+    scene.add(amb);
+    var sun = new THREE.DirectionalLight(0xffffff, 0.55);
+    sun.position.set(4, 9, 6);
+    scene.add(sun);
+
+    var deskTex = makeTexture(function (g) {
+      g.fillStyle = "#e7d3ad"; g.fillRect(0, 0, W, H);
+      g.strokeStyle = "#d9c197"; g.lineWidth = 3;
+      for (var y = 30; y < H; y += 46) { g.beginPath(); g.moveTo(0, y); g.lineTo(W, y + 8); g.stroke(); }
+    });
+    desk = new THREE.Mesh(new THREE.PlaneGeometry(16, 11), new THREE.MeshLambertMaterial({ map: deskTex }));
+    desk.rotation.x = -Math.PI / 2;
+    scene.add(desk);
+
+    for (var i = 0; i < WORDS.length; i++) {
+      var card = buildCard(WORDS[i], i);
+      card.position.set(PILE_X, 0.03 + i * 0.05, 0);
+      scene.add(card);
+      pile.push(card);
+      state.front.push(card);
+    }
+    state.step = 0;
+    resize();
+    window.addEventListener("resize", resize);
+    canvas.addEventListener("click", function () { if (state.step === 3 && !state.busy) flip(); });
+    setText("Press <b>Play the whole flow</b> to watch the four steps, or tap step 1 above.");
+    setButtons(true, false, false, false);
+    counters(state.front.length, 0, 0);
+    requestAnimationFrame(loop);
+    return true;
+  }
+
+  function resize() {
+    var w = canvas.clientWidth || 320, h = canvas.clientHeight || 300;
+    renderer.setSize(w, h, false);
+    camera.aspect = w / h;
+    var k = Math.max(1, 1.6 / camera.aspect);
+    camera.position.set(0, 5.6 * k, 6.6 * k);
+    camera.lookAt(0, 1.2, 0.9);
+    var narrow = camera.aspect < 1.3;
+    CARD_X = narrow ? 0 : 0.7;
+    LIFT_S = narrow ? 1.7 : 1.2;
+    camera.updateProjectionMatrix();
+  }
+
+  function ease(t) { return t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2; }
+
+  function tween(obj, to, ms, done) {
+    var from = { x: obj.position.x, y: obj.position.y, z: obj.position.z, rx: obj.rotation.x, ry: obj.rotation.y, rz: obj.rotation.z, s: obj.scale.x };
+    var ts = typeof to.s === "number" ? to.s : from.s;
+    var t0 = performance.now();
+    function tick(now) {
+      var k = Math.min(1, (now - t0) / ms);
+      var e = ease(k);
+      obj.position.set(from.x + (to.x - from.x) * e, from.y + (to.y - from.y) * e, from.z + (to.z - from.z) * e);
+      obj.rotation.set(from.rx + (to.rx - from.rx) * e, from.ry + (to.ry - from.ry) * e, from.rz + (to.rz - from.rz) * e);
+      var sc = from.s + (ts - from.s) * e;
+      obj.scale.set(sc, sc, sc);
+      if (k < 1) { requestAnimationFrame(tick); }
+      else if (done) { done(); }
+    }
+    requestAnimationFrame(tick);
+  }
+
+  function wait(ms, done) { setTimeout(done, ms); }
+
+  function loop() {
+    if (state.busy && active) { /* animations drive themselves */ }
+    state.idleSpin += 0.01;
+    renderer.render(scene, camera);
+    requestAnimationFrame(loop);
+  }
+
+  function lift(card, done) {
+    state.busy = true;
+    tween(card, { x: CARD_X, y: 2.4, z: 2.3, rx: 0.95, ry: 0, rz: 0, s: LIFT_S }, 650, function () { state.busy = false; if (done) done(); });
+  }
+
+  function flip() {
+    if (state.busy || !active) return;
+    state.busy = true;
+    var to = state.flipped ? 0.95 : 0.95 + Math.PI;
+    tween(active, { x: active.position.x, y: active.position.y, z: active.position.z, rx: to, ry: 0, rz: 0, s: active.scale.x }, 620, function () {
+      state.flipped = !state.flipped;
+      state.busy = false;
+      if (state.flipped) {
+        setText("<b>Step 3.</b> Check your spelling. Right: it goes to the back of the pile. Wrong: it comes back near the front.");
+        setButtons(true, true, true, true);
+      } else {
+        setText("<b>Step 3.</b> Say the spelling out loud, then flip the card.");
+        setButtons(true, true, false, false);
+      }
+    });
+  }
+
+  function place(card, front, done) {
+    state.busy = true;
+    var idx = front ? state.front.length - 1 : state.front.length + state.back.length - 1;
+    var y = 0.03 + Math.max(0, idx) * 0.05;
+    tween(card, { x: PILE_X, y: y, z: 0, rx: 0, ry: 0, rz: 0, s: 1 }, 620, function () { state.busy = false; if (done) done(); });
+  }
+
+  function sort(right) {
+    if (state.busy || !active || !state.flipped) return;
+    var card = active;
+    state.front.shift();
+    if (right) { state.back.push(card); } else { state.front.splice(Math.min(2, state.front.length), 0, card); }
+    active = null;
+    place(card, !right, function () {
+      counters(state.front.length, state.back.length, state.done.length);
+      if (state.front.length === 0) {
+        setText("<b>Deck sorted.</b> Every card is right. Retire the ones you got right three times, then press <b>Play the whole flow</b> to revise again.");
+        setButtons(true, false, false, false);
+        state.step = 4;
+        highlight(4);
+        return;
+      }
+      nextCard();
+    });
+  }
+
+  function nextCard() {
+    active = state.front[0];
+    state.flipped = false;
+    lift(active, function () {
+      setText("<b>Step 3.</b> Say the spelling out loud, then flip the card.");
+      setButtons(true, true, false, false);
+    });
+  }
+
+  function step1(done) {
+    state.step = 1; highlight(1);
+    setText("<b>Step 1.</b> Find the words you got wrong in your compositions and the words on your exam list. Here are six.");
+    setButtons(false, false, false, false);
+    state.busy = true;
+    var n = pile.length;
+    pile.forEach(function (card, i) {
+      wait(i * 260, function () {
+        var col = i % 3, row = Math.floor(i / 3);
+        tween(card, { x: -3.5 + col * 2.5, y: 0.03, z: 0.4 + row * 2.4, rx: 0, ry: (col - 1) * 0.12, rz: 0, s: 1 }, 600, function () {
+          if (i === n - 1) { state.busy = false; if (done) done(); }
+        });
+      });
+    });
+  }
+
+  function step2(done) {
+    state.step = 2; highlight(2);
+    setText("<b>Step 2.</b> One word per card. The front shows the meaning and a gap; the back shows the correct spelling.");
+    setButtons(false, false, false, false);
+    state.busy = true;
+    pile.forEach(function (card, i) {
+      wait(i * 200, function () {
+        tween(card, { x: PILE_X, y: 0.03 + i * 0.05, z: 0, rx: 0, ry: 0, rz: 0, s: 1 }, 600, function () {
+          if (i === pile.length - 1) { state.busy = false; if (done) done(); }
+        });
+      });
+    });
+  }
+
+  function step3(done) {
+    state.step = 3; highlight(3);
+    nextCard();
+    if (done) wait(1400, done);
+  }
+
+  function step4(done) {
+    state.step = 4; highlight(4);
+    setText("<b>Step 4.</b> Come back to the deck again and again. The cards you keep missing come back sooner; the easy ones wait. See the revision plan below.");
+    setButtons(true, false, false, false);
+    if (done) done();
+  }
+
+  function play() {
+    if (state.busy) return;
+    state.playing = true;
+    state.front = pile.slice();
+    state.back = [];
+    state.done = [];
+    active = null;
+    layout();
+    counters(state.front.length, 0, 0);
+    step1(function () {
+      wait(900, function () {
+        step2(function () {
+          wait(900, function () {
+            step3(function () { state.playing = false; });
+          });
+        });
+      });
+    });
+  }
+
+  function goStep(n) {
+    if (state.busy) return;
+    state.playing = false;
+    if (n === 1) { step1(function () { setButtons(true, false, false, false); }); }
+    else if (n === 2) { step2(function () { setButtons(true, false, false, false); }); }
+    else if (n === 3) {
+      if (state.front.length === 0) { state.front = pile.slice(); state.back = []; layout(); counters(state.front.length, 0, 0); }
+      step3();
+    } else { step4(); }
+  }
+
+  bPlay.addEventListener("click", play);
+  bFlip.addEventListener("click", flip);
+  bRight.addEventListener("click", function () { sort(true); });
+  bWrong.addEventListener("click", function () { sort(false); });
+
+  [1, 2, 3, 4].forEach(function (n) {
+    var el = document.querySelector('.stepbox[data-step="' + n + '"]');
+    if (!el) return;
+    el.addEventListener("click", function () { goStep(n); });
+    el.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); goStep(n); } });
+  });
+
+  if (!init()) { return; }
+
+  /* Arriving from "The four steps": open the 3D demo at that step. */
+  var hm = /^#demo-([1-4])$/.exec(window.location.hash || "");
+  if (hm) { goStep(Number(hm[1])); }
+
+  if (window.Mascot) {
+    window.Mascot.say("Six cards, one desk. Press Play and watch how the pile moves.", "happy", 4200);
+  }
+})();
+</script>
+</body>
+</html>

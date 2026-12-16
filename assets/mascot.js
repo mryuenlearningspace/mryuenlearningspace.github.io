@@ -146,6 +146,10 @@
   var guidePage = guideScript ? guideScript.getAttribute("data-page") : "";
   var guideEntry = guidePage && window.DING_GUIDE && window.DING_GUIDE[guidePage];
   var inGuide = !!guideEntry;
+  /* Split notes pages: one section per page. Ding shows that section's prompt as the
+     page's prompt, and never the chapter intro (which belongs to the landing page). */
+  var onSectionPage = !!(inGuide && document.body && document.body.classList && document.body.classList.contains("section-page"));
+  var sectionPageId = onSectionPage ? (document.body.getAttribute("data-section") || "") : "";
 
   var root = null, bubble = null, timer = null, wrongRun = 0, asked = 0, bellBtn = null;
 
@@ -365,9 +369,16 @@
     if (!cfg) return false;
     var idx = headingIndex(id);
     var h = idx >= 0 ? guideHeads[idx] : null;
+    /* On a split section page this is the only heading, so take the section
+       number from its id (s2 -> 2) instead of its position in this short page. */
+    var num = idx + 1;
+    if (onSectionPage) {
+      var sm = /^s(\d+)$/.exec(id || "");
+      if (sm) num = Number(sm[1]);
+    }
     currentKey = "section"; currentId = id; currentCfg = cfg;
     var title = h ? headingTitle(h) : "";
-    baseCard("Section " + (idx + 1) + (title ? " · " + title : ""), cfg.say || "", "happy");
+    baseCard("Section " + num + (title ? " · " + title : ""), cfg.say || "", "happy");
     renderSectionBody(cfg, id);
 
     var seen = getMap("seen");
@@ -388,6 +399,14 @@
           if (action.timer) { startCardTimer(action, b); return; }
           if (action.jump) {
             hideCard();
+            /* Split notes pages: a jump to another section opens that section's page. */
+            if (onSectionPage) {
+              var jm = /^s(\d+)$/.exec(action.jump || "");
+              if (jm && action.jump !== sectionPageId) {
+                window.location.href = jm[1] + ".html";
+                return;
+              }
+            }
             if (window.SiteToc && window.SiteToc.jump) window.SiteToc.jump(action.jump);
             else jumpFallback(action.jump);
           }
@@ -510,6 +529,17 @@
       var tb = document.getElementById("tocBtn");
       if (tb) tb.click();
     }
+    /* Section pages show only their own section prompt; no chapter intro, and nothing
+       at all when that section has no prompt. */
+    if (onSectionPage) {
+      var sid = sectionPageId || (guideHeads[0] && guideHeads[0].id) || "";
+      if (sid && guideEntry.sections && guideEntry.sections[sid]) {
+        showSectionPrompt(sid);
+      } else {
+        hideCard();
+      }
+      return;
+    }
     var idx = currentSectionIndex();
     if (idx >= 0) {
       var h = guideHeads[idx];
@@ -605,12 +635,23 @@
     guideStarted = false;
     setTimeout(function () {
       guideStarted = true;
-      if (!sGet("intro")) {
+      /* A section page with no prompt shows nothing at all, not even a deferred notice. */
+      var pageHasPrompt = true;
+      if (onSectionPage) {
+        /* The prompt is the page's prompt: show it once per section page per session. */
+        var sid = sectionPageId || (guideHeads[0] && guideHeads[0].id) || "";
+        var pcfg = sid && guideEntry.sections && guideEntry.sections[sid];
+        pageHasPrompt = !!pcfg;
+        if (pcfg && !sGet("page:" + sid)) {
+          sSet("page:" + sid, "1");
+          showSectionPrompt(sid);
+        }
+      } else if (!sGet("intro")) {
         sSet("intro", "1");
         showIntro();
       }
-      if (NOTICE_TEXT && !sessionNoticeSeen()) noticePending = true;
-      setupObserver();
+      if (NOTICE_TEXT && pageHasPrompt && !sessionNoticeSeen()) noticePending = true;
+      if (!onSectionPage) setupObserver();
       startTranslateWatch();
       watchTimer = setInterval(maybeShowPending, 400);
     }, 700);

@@ -120,25 +120,25 @@ footer a:hover{text-decoration:underline}
 
 /* Desktop on long pages: contents menu in a left column beside the reading column. */
 @media (min-width:1024px){
-  body:has(nav.toc) .wrap{max-width:1000px;display:grid;grid-template-columns:220px minmax(0,660px);column-gap:40px;
+  body:not(.section-page):has(nav.toc) .wrap{max-width:1000px;display:grid;grid-template-columns:220px minmax(0,660px);column-gap:40px;
     justify-content:center;align-items:start;padding-top:24px}
-  body:has(nav.toc) .wrap > *{grid-column:2;min-width:0}
-  body:has(nav.toc) .wrap > nav.crumbs{grid-column:1 / -1;grid-row:1}
-  body:has(nav.toc) .wrap > header{grid-column:1 / -1;grid-row:2}
-  body:has(nav.toc) .wrap > nav.toc{grid-column:1;grid-row:3 / span 600;position:sticky;top:20px;align-self:start;z-index:20;
+  body:not(.section-page):has(nav.toc) .wrap > *{grid-column:2;min-width:0}
+  body:not(.section-page):has(nav.toc) .wrap > nav.crumbs{grid-column:1 / -1;grid-row:1}
+  body:not(.section-page):has(nav.toc) .wrap > header{grid-column:1 / -1;grid-row:2}
+  body:not(.section-page):has(nav.toc) .wrap > nav.toc{grid-column:1;grid-row:3 / span 600;position:sticky;top:20px;align-self:start;z-index:20;
     margin:0;padding:14px 14px 16px;background:#fff;border:2px solid var(--ink);border-radius:16px;
     box-shadow:0 10px 26px rgba(27,34,48,.08);max-height:calc(100vh - 40px);overflow-y:auto}
-  body:has(nav.toc) .wrap > nav.toc .tocbar{display:block}
-  body:has(nav.toc) .wrap > nav.toc .tocbtn{display:none}
-  body:has(nav.toc) .wrap > nav.toc .tocnow{display:block;font-size:13px;font-weight:700}
-  body:has(nav.toc) .wrap > nav.toc .tocnow .cnt{font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin-bottom:2px}
-  body:has(nav.toc) .wrap > nav.toc .tocnow #tocName{display:block;font-family:var(--serif);font-size:16px;font-weight:700;line-height:1.3;color:var(--ink)}
-  body:has(nav.toc) .wrap > nav.toc .prog{margin-top:10px}
-  body:has(nav.toc) .wrap > nav.toc .toclist{display:grid;margin-top:12px;max-height:none;overflow:visible}
-  body:has(nav.toc) .wrap > nav.toc .toclist[hidden]{display:grid}
-  body:has(nav.toc) .wrap > nav.toc .toclist a{padding:8px 10px;font-size:13.5px;border-radius:10px;background:var(--paper);box-shadow:none}
-  body:has(nav.toc) .wrap > nav.toc .toclist a[aria-current="true"]{background:var(--accent);color:#fff}
-  body:has(nav.toc) .wrap > footer{grid-column:2}
+  body:not(.section-page):has(nav.toc) .wrap > nav.toc .tocbar{display:block}
+  body:not(.section-page):has(nav.toc) .wrap > nav.toc .tocbtn{display:none}
+  body:not(.section-page):has(nav.toc) .wrap > nav.toc .tocnow{display:block;font-size:13px;font-weight:700}
+  body:not(.section-page):has(nav.toc) .wrap > nav.toc .tocnow .cnt{font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin-bottom:2px}
+  body:not(.section-page):has(nav.toc) .wrap > nav.toc .tocnow #tocName{display:block;font-family:var(--serif);font-size:16px;font-weight:700;line-height:1.3;color:var(--ink)}
+  body:not(.section-page):has(nav.toc) .wrap > nav.toc .prog{margin-top:10px}
+  body:not(.section-page):has(nav.toc) .wrap > nav.toc .toclist{display:grid;margin-top:12px;max-height:none;overflow:visible}
+  body:not(.section-page):has(nav.toc) .wrap > nav.toc .toclist[hidden]{display:grid}
+  body:not(.section-page):has(nav.toc) .wrap > nav.toc .toclist a{padding:8px 10px;font-size:13.5px;border-radius:10px;background:var(--paper);box-shadow:none}
+  body:not(.section-page):has(nav.toc) .wrap > nav.toc .toclist a[aria-current="true"]{background:var(--accent);color:#fff}
+  body:not(.section-page):has(nav.toc) .wrap > footer{grid-column:2}
 }
 
 @media (max-width:420px){
@@ -158,3 +158,28 @@ footer a:hover{text-decoration:underline}
   a.card.big .ttl{font-size:20px}
 }
 @media print{.toc{display:none!important}}
+
+/* Chapter landing pages: numbered list of the sections. */
+.lesson-list{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:8px}
+.lesson-list li{margin:0}
+.wrap .lesson-list a{display:flex;align-items:center;gap:10px;background:#fff;border-radius:12px;padding:12px 14px;font-family:var(--serif);font-size:18px;font-weight:700;line-height:1.35;color:var(--ink);text-decoration:none;box-shadow:var(--lift);transition:transform .14s,box-shadow .14s}
+.wrap .lesson-list a:hover{transform:translateY(-2px);box-shadow:0 2px 4px rgba(27,34,48,.08),0 16px 30px rgba(27,34,48,.1)}
+.wrap .lesson-list a .n{display:inline-flex;align-items:center;justify-content:center;flex:none;width:28px;height:28px;border-radius:999px;background:var(--accent-soft);color:var(--accent-ink);font-family:var(--sans);font-size:13px;font-weight:800}
+
+/* Section pages: previous and next links, and the way back to the chapter. */
+.pager{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:36px 0 0;padding-top:16px;border-top:2px solid var(--ink)}
+.pager a{display:flex;flex-direction:column;gap:2px;justify-content:center;min-height:64px;background:#fff;border:0;border-left:5px solid var(--accent);border-radius:14px;padding:12px 14px;text-decoration:none;color:var(--ink);box-shadow:var(--lift);line-height:1.35;transition:transform .14s,box-shadow .14s}
+.pager a:hover{transform:translateY(-2px);box-shadow:0 2px 4px rgba(27,34,48,.08),0 16px 30px rgba(27,34,48,.1)}
+.pager a.next{text-align:right;border-left:0;border-right:5px solid var(--accent)}
+.pager a.only{grid-column:1 / -1}
+.pager a.next.only{text-align:left;border-left:5px solid var(--accent);border-right:0}
+.pager .pager-dir{font-family:var(--sans);font-size:11.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+.pager .pager-title{font-family:var(--serif);font-size:16.5px;font-weight:700}
+.chapter-back{margin:16px 0 0;font-size:14.5px;font-weight:700}
+.chapter-back a{color:var(--accent);text-decoration:none}
+.chapter-back a:hover{text-decoration:underline}
+@media (max-width:420px){
+  .pager{grid-template-columns:1fr}
+  .pager a.next{text-align:left;border-left:5px solid var(--accent);border-right:0}
+  .pager a.only{grid-column:auto}
+}
