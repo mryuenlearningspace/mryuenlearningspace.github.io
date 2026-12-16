@@ -96,7 +96,7 @@ window.DING_GUIDE = {
   },
 
   "f4/reading-notes": {
-    intro: "Ten sections. Section 9 is a cross-check, not Mr Yuen's notes.",
+    intro: "Eight sections. Work through them in order.",
     sections: {
       s2: {
         say: "The right answer is the one the passage supports, not the one that sounds sensible.",
@@ -139,9 +139,6 @@ window.DING_GUIDE = {
       },
       s8: {
         say: "Same part of speech, same meaning, none of the same words."
-      },
-      s9: {
-        say: "This section is a cross-check by the compiler. Skip it when you revise Mr Yuen's rules."
       }
     }
   },
