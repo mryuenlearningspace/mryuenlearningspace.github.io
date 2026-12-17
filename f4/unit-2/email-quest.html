@@ -9,7 +9,7 @@
 <style>
 :root{
   --bg:#0f1433; --bg2:#1b2259; --card:#ffffff; --ink:#1a1d33; --muted:#6b7091;
-  --brand:#4c5bd4; --brand2:#7c5cf0; --ok:#18a06a; --bad:#e0483e; --gold:#f5b942;
+  --brand:#4c5bd4; --brand2:#7c5cf0; --ok:#18a06a; --bad:#c43a3a; --gold:#f5b942;
   --line:#e4e6f2; --chip:#eef0fb;
 }
 *{box-sizing:border-box}
@@ -36,12 +36,12 @@ p{margin:0 0 10px;line-height:1.55;font-size:16px}
 .scene.wide .doodle{width:96px}
 .scene .emo{font-size:40px;line-height:1}
 .scene .ttl{font-size:20px;font-weight:700;margin-top:6px}
-.scene .sub{font-size:14px;opacity:.92;margin-top:4px}
+.scene .sub{font-size:14px;opacity:1;margin-top:4px}
 .s1{background:linear-gradient(135deg,#4c5bd4,#2f3aa8)}
-.s2{background:linear-gradient(135deg,#f2994a,#eb5757)}
-.s3{background:linear-gradient(135deg,#18a06a,#0e7c9e)}
-.s4{background:linear-gradient(135deg,#7c5cf0,#4c5bd4)}
-.s5{background:linear-gradient(135deg,#f2c94c,#f2994a)}
+.s2{background:linear-gradient(135deg,#9a4a0b,#b91c1c)}
+.s3{background:linear-gradient(135deg,#0b7a55,#0a607d)}
+.s4{background:linear-gradient(135deg,#6a45e0,#4c5bd4)}
+.s5{background:linear-gradient(135deg,#8a5a00,#a34a00)}
 label{display:block;font-size:14px;font-weight:600;margin:10px 0 6px}
 input[type=text]{width:100%;padding:12px 14px;border:2px solid var(--line);border-radius:12px;font-size:16px;outline:none}
 input[type=text]:focus{border-color:var(--brand)}
@@ -56,7 +56,8 @@ button{font:inherit;cursor:pointer;border:0;border-radius:14px;padding:14px 16px
 .opt:hover{border-color:var(--brand)}
 .opt.right{background:#e8f7f0;border-color:var(--ok);color:#0d6b46}
 .opt.wrong{background:#fdeceb;border-color:var(--bad);color:#a3271f}
-.opt.dim{opacity:.55}
+.opt.dim{opacity:.65}
+.opt.wrong.dim{opacity:1}
 .qtext{font-size:18px;line-height:1.5;margin:6px 0 14px}
 .blank{display:inline-block;min-width:74px;border-bottom:3px solid var(--brand);margin:0 4px;text-align:center;color:var(--brand);font-weight:700}
 .badge{display:inline-block;background:var(--chip);color:var(--brand);border-radius:999px;padding:4px 10px;font-size:12px;font-weight:700;letter-spacing:.02em}
@@ -264,7 +265,7 @@ inbox: {name:"Anatomy and order", items:[
    {k:"fix", q:"A classmate wrote the subject line “Important Reminds”. Which one is better?",
     good:"Revisions needed: your article on plastic surgery holidays",
     bad:["Important Reminders","Article"],
-    why:"Specific beats vague, and the spelling is right."},
+    why:"Specific beats vague; ‘reminds’ is a verb, but the noun ‘reminders’ is needed in that label."},
     {k:"pick", q:"You are emailing your colleague Leo about booking photos for the travel page. Which subject line is best?",
      good:"Booking photos for the travel page",
      bad:["Hello!","Important Message"],
@@ -327,7 +328,7 @@ inbox: {name:"Anatomy and order", items:[
    {k:"fix", q:"A classmate wrote: “I am writing to remind you of the rules.” Which sentence fixes it?",
     good:"It is nice to receive your article, and I have a few suggestions.",
     bad:["I am writing to remind you of the rules again.","You must follow the rules."],
-    why:"Replace the reminder with a warm thank-you."},
+    why:"Replace the reminder with a warm acknowledgement."},
     {k:"pick", q:"Which opening is better for an email to a new advertiser?",
      good:"Thank you for your interest in advertising with our magazine.",
      bad:["I am writing to tell you about our rates.","You have not paid us yet."],
@@ -389,8 +390,8 @@ tone: {name:"Tone and register", items:[
     bad:["Can u check the name lol","Check the name!!"],
     why:"Polite and complete, with no slang."},
    {k:"gap", q:"Could you ___ check the spelling of the guest's name?",
-    good:"please", bad:["lol","now"],
-    why:"Please and could you are the work words."},
+    good:"please", bad:["lol","u"],
+    why:"Could you please is the polite work phrase."},
    {k:"type", q:"Type the word that makes a work request polite: Could you ___ check the name?",
     ans:"please", alt:[],
     why:"Please is the polite work word."},
@@ -408,19 +409,19 @@ tone: {name:"Tone and register", items:[
   ]},
  {id:"t2", skill:"Friends register", zh:"朋友語域", rule:"With friends: it's, dashes, exclamation marks, Cheers and your first name.",
   qs:[
-   {k:"pick", q:"You are emailing your best friend. Which ending fits?",
+   {k:"pick", q:"You are emailing your best friend. Which ending uses Cheers and your first name, as the friend-register rule describes?",
     good:"Cheers, Marty",
     bad:["Yours faithfully, Marty Poon","I look forward to your reply. Yours sincerely, Marty Poon"],
     why:"Friends get a first name and Cheers."},
-   {k:"pick", q:"Which sentence sounds like a friend, not a boss?",
+   {k:"pick", q:"Which sentence tells a friend that you are happy to hear from them?",
     good:"It's great to hear from you!",
     bad:["I am writing to inform you that I have received your message.","Please find attached the document."],
     why:"A contraction and an exclamation mark are friendly."},
-    {k:"pick", q:"You are emailing your friend Alex about a football match. Which ending sounds like a friend?",
+    {k:"pick", q:"You are emailing your friend Alex about a football match. Which ending tells Alex that you will see him there?",
      good:"See you there! Marty",
      bad:["Yours faithfully, Marty Poon","I look forward to your reply. Yours sincerely, Marty Poon"],
      why:"An exclamation mark and a first name fit a friend."},
-    {k:"pick", q:"Which message would you send to a friend?",
+    {k:"pick", q:"Which message tells a friend that you are happy they can come on Saturday?",
      good:"It's awesome that you can come on Saturday!",
      bad:["I am writing to confirm your attendance on Saturday.","Please confirm whether you will attend on Saturday."],
      why:"A contraction and an exclamation mark are friendly."}
@@ -431,7 +432,7 @@ tone: {name:"Tone and register", items:[
     good:"Could you add a title to the article?",
     bad:["You must add a title now.","Add a title."],
     why:"A question with could you is a request, not an order."},
-   {k:"pick", q:"Which sentence asks without ordering?",
+   {k:"pick", q:"Which sentence makes a polite work request without ordering?",
     good:"Could you make the title a little bigger?",
     bad:["Make the title bigger.","You have to make the title bigger."],
     why:"Could you... asks. The others tell."},
@@ -469,7 +470,7 @@ tone: {name:"Tone and register", items:[
     good:"No. Write only the five points in the Data File.",
     bad:["Yes, it makes the email longer.","Yes, it shows you are helpful."],
     why:"Content marks want all five points, accurate, and nothing extra."},
-   {k:"pick", q:"Which sentence would you leave out?",
+   {k:"pick", q:"Which irrelevant personal detail would you leave out?",
     good:"By the way, I went to Thailand last summer.",
     bad:["Could you add a title to the article?","Could you send the revised article by Friday?"],
     why:"It is not in the Data File, so it is extra."},
@@ -477,7 +478,7 @@ tone: {name:"Tone and register", items:[
      good:"No. Ask only about the points in the Data File.",
      bad:["Yes, it shows you are friendly.","Yes, it makes the email longer."],
      why:"Content marks want all five points and nothing extra."},
-    {k:"pick", q:"Which sentence would you leave out of an email about booking photos?",
+    {k:"pick", q:"Which irrelevant personal detail would you leave out of an email about booking photos?",
      good:"I hope you had a lovely holiday in Japan.",
      bad:["Could you send the photos by Friday?","Thank you for your photos of the harbour."],
      why:"It is not one of the points in the Data File, so it is extra."}
@@ -509,7 +510,7 @@ notes: {name:"Notes into requests", items:[
    {k:"pick", q:"The note says: “Title: missing”. Which sentence turns it into a request?",
     good:"You missed out the title, so could you add one?",
     bad:["Titles must not be more than 80 characters long.","Title: missing."],
-    why:"It tells her what to do. The other one recites a rule and never asks."},
+    why:"It tells her what to do. The other options recite a rule or repeat the note."},
    {k:"pick", q:"The note says: “Photo caption: none”. Which sentence is a request?",
     good:"Could you add a caption under the photo?",
     bad:["Photo captions are important.","Photo caption: none."],
@@ -526,9 +527,9 @@ notes: {name:"Notes into requests", items:[
  {id:"n2", skill:"Accurate numbers", zh:"數字要準確", rule:"Copy the numbers exactly. A wrong number is a content error.",
   qs:[
    {k:"pick", q:"The Data File says the article must be no more than 900 words. Which sentence is accurate?",
-    good:"Please keep the article to 900 words.",
+    good:"Please keep the article to 900 words or fewer.",
     bad:["Please keep the article to 800 words.","Please keep the article short."],
-    why:"900 is the number in the Data File."},
+    why:"900 words is the maximum in the Data File."},
    {k:"pick", q:"A classmate wrote 800 instead of 900. What does the marker do?",
     good:"Takes it as a content error, because the number is wrong.",
     bad:["Gives extra marks for a smaller number.","Ignores it."],
@@ -599,13 +600,13 @@ notes: {name:"Notes into requests", items:[
      bad:["Send the photos before Thursday if possible.","The travel page prints on Thursdays."],
      why:"It turns a fact into a request with a deadline."}
   ]},
- {id:"n6", skill:"Check before you send", zh:"寄出前檢查", rule:"Read your email once for the points, once for the tone, once for the ending.",
+ {id:"n6", skill:"Check before you send", zh:"寄出前檢查", rule:"Read your email once for the points, once for the tone, and once for the deadline and the ending.",
   qs:[
    {k:"pick", q:"You have finished the email. What is the last thing to check?",
     good:"That the ending has a warm close and a full sign-off.",
     bad:["That the email is longer than one page.","That you have used every word in the Data File."],
     why:"A missing sign-off is an easy mark to lose."},
-   {k:"order", q:"Put this checking list in the order you would use it.",
+   {k:"order", q:"Put this checking list in the order given in the rule for this desk.",
     parts:["Count the five points.",
            "Read the requests for tone.",
            "Check the deadline.",
@@ -615,7 +616,7 @@ notes: {name:"Notes into requests", items:[
      good:"To make sure every request sounds polite and not like an order.",
      bad:["To add more points from the Data File.","To make the email longer before sending."],
      why:"Points, tone and ending each get their own check."},
-    {k:"order", q:"Put this checking list in the order you would use it.",
+    {k:"order", q:"Put this checking list in the order given in the rule for this desk.",
      parts:["Read once to tick off all five points.",
             "Read again to check that every request sounds polite.",
             "Check the deadline, the warm close and the sign-off.",
@@ -627,25 +628,25 @@ notes: {name:"Notes into requests", items:[
 advice: {name:"Advice and strength", items:[
  {id:"a1", skill:"should = advice", zh:"should 表示建議", rule:"should, ought to and had better give advice. must and have to leave no choice.",
   qs:[
-   {k:"pick", q:"Your friend sleeps three hours a night before the exam. Which sentence gives advice?",
+   {k:"pick", q:"Your friend revises so late that they sleep only three hours a night before the exam. Which sentence gives softer advice?",
     good:"You should stop by 11 p.m., because your brain needs sleep.",
     bad:["You must stop by 11 p.m.","Stop by 11 p.m.!"],
     why:"Should advises. Must and the imperative order."},
    {k:"pick", q:"Which word means there is no choice?",
     good:"must", bad:["could","might"],
     why:"Must, have to and need to leave no choice."},
-   {k:"type", q:"Type the word that gives advice, not an order: You ___ stop by 11 p.m.",
+   {k:"type", q:"Type the word or phrase that gives advice, not an order: You ___ stop by 11 p.m.",
     ans:"should", alt:["ought to"],
     why:"Should is advice. Must is an order."},
-    {k:"pick", q:"Your classmate has not started the group project. Which sentence gives advice?",
+    {k:"pick", q:"Your classmate has not started the group project. Which sentence gives softer advice?",
      good:"You should make a plan before you start.",
      bad:["You must make a plan.","Make a plan!"],
      why:"Should advises. Must and the imperative order."},
-    {k:"pick", q:"Which sentence leaves your friend no choice?",
+    {k:"pick", q:"Which sentence uses have to to say that your friend must finish the form today?",
      good:"You have to finish the form today.",
      bad:["You might finish the form today.","You could finish the form today."],
      why:"Have to leaves no choice. Might and could are softer."},
-    {k:"type", q:"Type the word that gives advice, not an order: You ___ revise the main points before Friday.",
+    {k:"type", q:"Type the word or phrase that gives advice, not an order: You ___ revise the main points before Friday.",
      ans:"should", alt:["ought to"],
      why:"Should is advice. Must is an order."}
   ]},
@@ -675,7 +676,7 @@ advice: {name:"Advice and strength", items:[
     why:"If I were you, I would + base verb."},
    {k:"pick", q:"Which sentence is correct?",
     good:"If I were you, I would practise in front of a mirror.",
-    bad:["If I was you, I would practise in front of a mirror.","If I were you, I will practise in front of a mirror."],
+    bad:["If I were you, I would practising in front of a mirror.","If I were you, I will practise in front of a mirror."],
     why:"Were + would + base verb."},
     {k:"gap", q:"If I ___ you, I would ask the teacher for help.",
      good:"were",
@@ -683,22 +684,22 @@ advice: {name:"Advice and strength", items:[
      why:"If I were you, I would + base verb."},
     {k:"pick", q:"Your friend is worried about the exam. Which sentence gives advice correctly?",
      good:"If I were you, I would make a revision timetable.",
-     bad:["If I was you, I would make a revision timetable.","If I were you, I will make a revision timetable."],
+     bad:["If I were you, I would making a revision timetable.","If I were you, I will make a revision timetable."],
      why:"Were + would + base verb."}
   ]},
- {id:"a4", skill:"You could try + V-ing", zh:"You could try + 動詞-ing", rule:"After try in this frame, use the -ing form.",
+ {id:"a4", skill:"You could try + V-ing", zh:"You could try + 動詞-ing", rule:"You could try + V-ing is the pattern practised here; try + to-infinitive is also correct when it means ‘attempt’.",
   qs:[
    {k:"gap", q:"You could try ___ in front of a mirror.",
-    good:"practising", bad:["practise","to practise"],
-    why:"You could try + V-ing."},
+    good:"practising", bad:["practise","to practising"],
+    why:"Try + V-ing is the pattern tested here; try + to-infinitive can also be correct."},
    {k:"pick", q:"Which sentence is correct?",
     good:"You could try recording yourself once a day.",
     bad:["You could try record yourself once a day.","You could try to recording yourself once a day."],
     why:"Try + V-ing."},
     {k:"gap", q:"You could try ___ a short walk before bed.",
      good:"taking",
-     bad:["take","to take"],
-     why:"You could try + V-ing."},
+     bad:["take","to taking"],
+     why:"Try + V-ing is the pattern tested here; try + to-infinitive can also be correct."},
     {k:"pick", q:"Your friend cannot sleep well. Which sentence gives the advice correctly?",
      good:"You could try drinking warm milk before bed.",
      bad:["You could try drink warm milk before bed.","You could try to drinking warm milk before bed."],
@@ -723,18 +724,18 @@ advice: {name:"Advice and strength", items:[
   ]},
  {id:"a6", skill:"Advice, then why", zh:"建議後說理由", rule:"Give the advice, then say why it helps the reader.",
   qs:[
-   {k:"pick", q:"Which sentence earns the mark?",
+   {k:"pick", q:"Which sentence gives more complete advice?",
     good:"You should record yourself, because it helps you hear your own mistakes.",
     bad:["You should record yourself.","Record yourself."],
-    why:"The reason is the extra mark."},
+    why:"The reason explains how the advice helps."},
    {k:"pick", q:"Which reason belongs to this advice: “You should silence your phone while revising”?",
     good:"because every buzz pulls your attention away",
     bad:["because phones are expensive","because revision is boring"],
     why:"The reason must explain the advice."},
-    {k:"pick", q:"Which sentence earns the mark for advice?",
+    {k:"pick", q:"Which sentence gives more complete advice?",
      good:"You should get enough sleep, because a tired brain cannot remember new words.",
      bad:["You should get enough sleep.","Get enough sleep."],
-     why:"The reason is the extra mark."},
+     why:"The reason explains how the advice helps."},
     {k:"pick", q:"Which reason belongs to this advice: 'You should write a revision timetable'?",
      good:"because it helps you see what to study each day",
      bad:["because timetables are made of paper","because exams are always difficult"],
@@ -748,15 +749,15 @@ redpen: {name:"Level 3 to Level 4", items:[
    {k:"fix", q:"A classmate wrote the subject line “Important Reminds”. Which is better?",
     good:"Changes to your article on plastic surgery holidays",
     bad:["Important Reminds","Important Reminders"],
-    why:"Name the topic, and spell it correctly."},
+    why:"Name the topic; ‘Important Reminds’ uses a verb where the noun ‘reminders’ is needed."},
    {k:"pick", q:"What is wrong with “Important Reminds”?",
-    good:"It is vague and it has a spelling error.",
+    good:"It is vague and uses a verb where a noun is needed.",
     bad:["It is too long.","It uses capital letters."],
-    why:"Vague, plus the wrong word."},
+    why:"Vague, plus ‘reminds’ should be the noun ‘reminders’."},
     {k:"fix", q:"A classmate wrote the subject line 'Menu's Needed'. Which is better?",
      good:"Menus needed for the food festival",
      bad:["Menu's Needed","Menus Needed"],
-     why:"Name the topic, and spell it correctly."},
+     why:"Name the event; ‘Menu's Needed’ has an unnecessary apostrophe, and ‘Menus Needed’ does not say which event the menus are for."},
     {k:"pick", q:"What is wrong with 'Menu's Needed' as a subject line?",
      good:"It is vague and has a punctuation error.",
      bad:["It is too long.","It uses too many capital letters."],
@@ -784,10 +785,10 @@ redpen: {name:"Level 3 to Level 4", items:[
  {id:"r3", skill:"Rule into request", zh:"把規則變成請求", rule:"Do not recite the rule. Tell the reader what to do.",
   qs:[
    {k:"fix", q:"A classmate wrote: “Titles must not be more than 80 characters long.” Which is better?",
-    good:"Could you add a title, and keep it under 80 characters?",
+    good:"Could you add a title and keep it to 80 characters or fewer?",
     bad:["Titles must not be more than 80 characters long.","The rule is 80 characters."],
-    why:"She needs a request, not a rule."},
-   {k:"pick", q:"What has the Level 3 answer done wrong?",
+    why:"She needs a request, not a rule, and 80 characters are allowed."},
+   {k:"pick", q:"What has the Level 3 answer “Titles must not be more than 80 characters long” done wrong?",
     good:"It recites the rule and never asks her to do anything.",
     bad:["It is too short.","It uses a long word."],
     why:"A request has an action in it."},
@@ -807,9 +808,9 @@ redpen: {name:"Level 3 to Level 4", items:[
     bad:["The magazine returns the rights to your article.","The magazine retains the rights."],
     why:"Own words, and the right meaning."},
    {k:"pick", q:"What is wrong with “returns the rights”?",
-    good:"It copies the Data File and changes the meaning.",
+    good:"It changes the meaning of the Data File.",
     bad:["It is too polite.","It is a question."],
-    why:"Copying loses marks, and the wrong word loses the meaning."},
+    why:"The Data File says ‘retains the rights’; ‘returns the rights’ changes the meaning."},
     {k:"fix", q:"A classmate wrote: 'The photographer gives us the copyright.' The Data File says the photographer 'retains the copyright'. Which is better?",
      good:"The photographer keeps the copyright to the photos.",
      bad:["The photographer gives us the copyright.","The photographer retains the copyright."],
@@ -823,8 +824,8 @@ redpen: {name:"Level 3 to Level 4", items:[
   qs:[
    {k:"fix", q:"A classmate wrote: “We are looking forwards to your reply.” Which is better?",
     good:"We look forward to your revised article.",
-    bad:["We are looking forwards to your reply.","We look forward to your reply."],
-    why:"No -s on forward, and name what you are waiting for."},
+    bad:["We are looking forwards to your reply.","We look forward to hear from you."],
+    why:"Use look forward to with no -s on forward; when a verb follows to, use the -ing form."},
    {k:"gap", q:"We look forward to ___ from you.",
     good:"hearing", bad:["hear","heard"],
     why:"Look forward to + V-ing."},
@@ -834,7 +835,7 @@ redpen: {name:"Level 3 to Level 4", items:[
     {k:"fix", q:"A classmate wrote: 'We are looking forward for your reply.' Which is better?",
      good:"We look forward to hearing from you soon.",
      bad:["We are looking forward for your reply.","We look forward to hear from you."],
-     why:"Use look forward to + V-ing, with no -s on forward."},
+     why:"Use look forward to + V-ing; ‘to’, not ‘for’, is the correct preposition."},
     {k:"gap", q:"We look forward to ___ the photos.",
      good:"receiving",
      bad:["receive","received"],
@@ -849,7 +850,7 @@ redpen: {name:"Level 3 to Level 4", items:[
     good:"Yours sincerely, Marty Poon, Assistant to the editor",
     bad:["Yours sincerely","Thanks"],
     why:"Sign-off, name and role."},
-   {k:"pick", q:"A classmate ended with “We look forward to your reply.” and nothing else. What is missing?",
+   {k:"pick", q:"A classmate ended with “We look forward to your reply” and nothing else. What is missing?",
     good:"The sign-off, the name and the role.",
     bad:["A longer sentence.","Another request."],
     why:"Finish properly."},
@@ -868,10 +869,10 @@ redpen: {name:"Level 3 to Level 4", items:[
 /* Extra wrong answers for the harder levels. They are filtered so that
    nothing here can repeat the correct answer of a question. */
 const POOL = {
-  inbox: ["Hello there","Thanks a lot","See you soon","Please do it","I am writing to you","ASAP","No way","Dear Reader"],
+  inbox: ["Hello there","Thanks a lot","See you soon","Please do it","I am writing to you","ASAP","No way","Dear Sir/Madam,"],
   tone: ["Can u fix it lol","You must do it now","Do it!!!","Whatever","Send it.","I do not care","Yo","Fix it pls"],
   notes: ["Write it all in one paragraph","Send it without checking","Copy the Data File word for word","Add a new point of your own","Leave the deadline out","Use 800 words","Write a very long email","Skip the fifth point"],
-  advice: ["Do it now","It is not my problem","Maybe you can try","Stop it","Never mind","You will","Whatever you like","No way"],
+  advice: ["Do it now","It is not my problem","I do not know","Stop it","Never mind","You will","That is fine","No way"],
   redpen: ["Important Reminds","I am writing to remind you","We are looking forwards to your reply","The magazine returns the rights","Titles must not be more than 80 characters long","Thanks","Hello","Send it back"]
 };
 /* ================= END TEACHER EDITING AREA ================= */

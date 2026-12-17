@@ -9,7 +9,7 @@
 <style>
 :root{
   --bg:#0f1433; --bg2:#1b2259; --card:#ffffff; --ink:#1a1d33; --muted:#6b7091;
-  --brand:#4c5bd4; --brand2:#7c5cf0; --ok:#18a06a; --bad:#e0483e; --gold:#f5b942;
+  --brand:#4c5bd4; --brand2:#7c5cf0; --ok:#18a06a; --bad:#c43a3a; --gold:#f5b942;
   --line:#e4e6f2; --chip:#eef0fb;
 }
 *{box-sizing:border-box}
@@ -34,12 +34,12 @@ p{margin:0 0 10px;line-height:1.55;font-size:16px}
 .scene .doodle svg{display:block;width:100%;height:auto}
 .scene .emo{font-size:40px;line-height:1}
 .scene .ttl{font-size:20px;font-weight:700;margin-top:6px}
-.scene .sub{font-size:14px;opacity:.92;margin-top:4px}
+.scene .sub{font-size:14px;opacity:1;margin-top:4px}
 .s1{background:linear-gradient(135deg,#4c5bd4,#2f3aa8)}
-.s2{background:linear-gradient(135deg,#f2994a,#eb5757)}
-.s3{background:linear-gradient(135deg,#18a06a,#0e7c9e)}
-.s4{background:linear-gradient(135deg,#7c5cf0,#4c5bd4)}
-.s5{background:linear-gradient(135deg,#f2c94c,#f2994a)}
+.s2{background:linear-gradient(135deg,#9a4a0b,#b91c1c)}
+.s3{background:linear-gradient(135deg,#0b7a55,#0a607d)}
+.s4{background:linear-gradient(135deg,#6a45e0,#4c5bd4)}
+.s5{background:linear-gradient(135deg,#8a5a00,#a34a00)}
 label{display:block;font-size:14px;font-weight:600;margin:10px 0 6px}
 input[type=text]{width:100%;padding:12px 14px;border:2px solid var(--line);border-radius:12px;font-size:16px;outline:none}
 input[type=text]:focus{border-color:var(--brand)}
@@ -54,7 +54,8 @@ button{font:inherit;cursor:pointer;border:0;border-radius:14px;padding:14px 16px
 .opt:hover{border-color:var(--brand)}
 .opt.right{background:#e8f7f0;border-color:var(--ok);color:#0d6b46}
 .opt.wrong{background:#fdeceb;border-color:var(--bad);color:#a3271f}
-.opt.dim{opacity:.55}
+.opt.dim{opacity:.65}
+.opt.wrong.dim{opacity:1}
 .qtext{font-size:18px;line-height:1.5;margin:6px 0 14px}
 .qsub{font-size:16px;line-height:1.5;margin:0 0 14px;color:var(--muted)}
 .blank{display:inline-block;min-width:74px;border-bottom:3px solid var(--brand);margin:0 4px;text-align:center;color:var(--brand);font-weight:700}
@@ -360,7 +361,7 @@ const GAME = {
   emo: "&#128218;",
   sub: "Five doors. Twenty minutes. Forty-eight words.",
   intro: "The school time capsule is sealed with five word doors. Each door hides one part of your vocabulary book.",
-  how: "The questions change with you: get them right and they get harder, get them wrong and they get easier. A word can come back, but it is always asked in a different way. Stuck? Open the word list under the question. When the bell rings you get your own stats chart."
+  how: "The questions change with you: right answers can make them harder, and wrong answers can make them easier. A word can come back, but it is always asked in a different way. Stuck? Open the word list under the question. When the bell rings you get your own stats chart."
 };
 
 /* The five stats on the chart. Each one covers one or two word lists. */
@@ -398,7 +399,7 @@ cope: {unit:"Unit 1", name:"Ways to cope with stress and unhappiness", items:[
   {id:"c4", w:"engage in physical activities", zh:"多做運動", d:"do exercise such as dancing or playing basketball", s:"When you feel stressed, ___ such as dancing or playing basketball."},
   {id:"c5", w:"have a good laugh", zh:"開懷大笑", d:"laugh with friends and forget your problems", s:"Tell a friend what happened and ___; you will feel better."},
   {id:"c6", w:"meditate", zh:"冥想", d:"sit quietly, close your eyes and focus on your breathing", s:"Find a quiet place, close your eyes and ___."},
-  {id:"c7", w:"spend time in nature", zh:"親近大自然", d:"go outside, for example walk in a country park", s:"When I feel stressed, I ___ such as walking in a country park."},
+  {id:"c7", w:"spend time in nature", zh:"親近大自然", d:"go outside, for example by walking in a country park", s:"When I feel stressed, I ___, for example by walking in a country park."},
   {id:"c8", w:"stop comparing yourself with others", zh:"不要與別人比較", d:"focus on what you do well, not on what others do", s:"Focus on your own strengths and ___."}
 ]},
 biz: {unit:"Unit 2", name:"Phrases related to setting up a business", items:[
@@ -409,21 +410,21 @@ biz: {unit:"Unit 2", name:"Phrases related to setting up a business", items:[
   {id:"b5", w:"promote an event", zh:"宣傳活動", d:"tell more people about an event so that they come", s:"We put posters everywhere to ___."},
   {id:"b6", w:"recruit employees", zh:"招聘員工", d:"hire new people to work for you", s:"The shop is growing, so the owner needs to ___."},
   {id:"b7", w:"set up a stall", zh:"設置攤位", d:"start a small shop with an open front", s:"Our class will ___ at the Christmas fair to sell handmade gifts."},
-  {id:"b8", w:"source products", zh:"採購貨源", d:"get products from a particular place", s:"We must ___ from a reliable supplier."}
+  {id:"b8", w:"source products", zh:"採購產品", d:"get products from a particular place", s:"We must ___ from a reliable supplier."}
 ]},
 mkt: {unit:"Unit 2", name:"Words and phrases related to marketing", items:[
   {id:"m1", w:"campaign", zh:"宣傳活動", d:"a series of activities to promote a business or a product", s:"The company started a new advertising ___ on social media.", nx:["m6"]},
   {id:"m2", w:"discount", zh:"折扣", d:"a lower price", s:"The shop offers a 10% ___ on all school bags this week."},
-  {id:"m3", w:"flash sale", zh:"限時特賣", d:"a very short sale with low prices", s:"Everything is half price, but only for three hours. It is a ___."},
+  {id:"m3", w:"flash sale", zh:"限時特賣", d:"a very short sale with low prices", s:"Everything is half price, but only for three hours. It is a ___.", nx:["m6"]},
   {id:"m4", w:"logo", zh:"標誌", d:"a symbol that represents a business", s:"The brand's ___ should be redesigned to look younger."},
   {id:"m5", w:"loyalty points", zh:"積分獎賞", d:"points that regular customers collect and exchange for products", s:"Regular customers can collect ___ and exchange them for free drinks."},
-  {id:"m6", w:"promotion", zh:"促銷", d:"an activity that advertises a product or service", s:"The company holds a ___ to advertise its new trainers.", nx:["m1"]},
+  {id:"m6", w:"promotion", zh:"促銷", d:"an activity that advertises a product or service", s:"The company holds a ___ to advertise its new trainers.", nx:["m1","m3"]},
   {id:"m7", w:"sales strategy", zh:"銷售策略", d:"a detailed plan for selling products", s:"The team is working on a ___ to increase sales by 20%."},
   {id:"m8", w:"slogan", zh:"口號", d:"a short phrase used to advertise a product", s:"The new ___ should be shortened to make it easier to remember."}
 ]},
 invadj: {unit:"Unit 3", name:"Adjectives to describe inventions", items:[
   {id:"i1", w:"built-in", zh:"內置的", d:"part of the thing and cannot be removed", s:"The pod has a ___ sensor that records the user's heart rate."},
-  {id:"i2", w:"energy-efficient", zh:"節能的", d:"uses very little electricity", s:"This air conditioner is ___; it does not use a lot of electricity."},
+  {id:"i2", w:"energy-efficient", zh:"節能的", d:"uses less energy than similar products", s:"This air conditioner is ___; it does not use a lot of electricity."},
   {id:"i3", w:"futuristic", zh:"未來感十足的", d:"looks like it comes from the future", s:"The teleporting machine looks ___, as if it comes from the year 3000."},
   {id:"i4", w:"interchangeable", zh:"可互換的", d:"can be swapped for another one", s:"The robot has ___ heads, so you can put on a different one for each job."},
   {id:"i5", w:"low-cost", zh:"低成本的", d:"cheap", s:"The invention is ___; almost every family can afford it."},
@@ -437,7 +438,7 @@ invproc: {unit:"Unit 3", name:"Describing the invention process", items:[
   {id:"i11", w:"feature", zh:"特點", d:"a special part or quality of a product", s:"The best ___ of this study pod is that it is soundproof."},
   {id:"i12", w:"function", zh:"功能", d:"what something does; its purpose", s:"The ___ of the sensor is to check whether the user is falling asleep."},
   {id:"i13", w:"inspired by", zh:"靈感來自", d:"based on an idea from something else", s:"The snack was ___ the TV show LEGO Masters."},
-  {id:"i14", w:"launch", zh:"推出（上市）", d:"the start of selling a new product", s:"The company will hold the ___ of its new phone next month."},
+  {id:"i14", w:"launch", zh:"推出；上市；新產品發布會", d:"the start of selling a new product", s:"The company will hold the ___ of its new phone next month."},
   {id:"i15", w:"prototype", zh:"原型", d:"the first model of an invention", s:"When users tried the first ___, they said it was too noisy."},
   {id:"i16", w:"solution to", zh:"……的解決方法", d:"a way to solve a problem", s:"The meal-in-a-drink is a ___ the problem of not having time to cook."}
 ]}

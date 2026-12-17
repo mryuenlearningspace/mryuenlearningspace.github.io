@@ -9,7 +9,7 @@
 <style>
 :root{
   --bg:#0f1433; --bg2:#1b2259; --card:#ffffff; --ink:#1a1d33; --muted:#6b7091;
-  --brand:#4c5bd4; --brand2:#7c5cf0; --ok:#18a06a; --bad:#e0483e; --gold:#f5b942;
+  --brand:#4c5bd4; --brand2:#7c5cf0; --ok:#18a06a; --bad:#c43a3a; --gold:#f5b942;
   --line:#e4e6f2; --chip:#eef0fb;
 }
 *{box-sizing:border-box}
@@ -34,12 +34,12 @@ p{margin:0 0 10px;line-height:1.55;font-size:16px}
 .scene .doodle svg{display:block;width:100%;height:auto}
 .scene .emo{font-size:40px;line-height:1}
 .scene .ttl{font-size:20px;font-weight:700;margin-top:6px}
-.scene .sub{font-size:14px;opacity:.92;margin-top:4px}
+.scene .sub{font-size:14px;opacity:1;margin-top:4px}
 .s1{background:linear-gradient(135deg,#4c5bd4,#2f3aa8)}
-.s2{background:linear-gradient(135deg,#f2994a,#eb5757)}
-.s3{background:linear-gradient(135deg,#18a06a,#0e7c9e)}
-.s4{background:linear-gradient(135deg,#7c5cf0,#4c5bd4)}
-.s5{background:linear-gradient(135deg,#f2c94c,#f2994a)}
+.s2{background:linear-gradient(135deg,#9a4a0b,#b91c1c)}
+.s3{background:linear-gradient(135deg,#0b7a55,#0a607d)}
+.s4{background:linear-gradient(135deg,#6a45e0,#4c5bd4)}
+.s5{background:linear-gradient(135deg,#8a5a00,#a34a00)}
 label{display:block;font-size:14px;font-weight:600;margin:10px 0 6px}
 input[type=text]{width:100%;padding:12px 14px;border:2px solid var(--line);border-radius:12px;font-size:16px;outline:none}
 input[type=text]:focus{border-color:var(--brand)}
@@ -54,7 +54,8 @@ button{font:inherit;cursor:pointer;border:0;border-radius:14px;padding:14px 16px
 .opt:hover{border-color:var(--brand)}
 .opt.right{background:#e8f7f0;border-color:var(--ok);color:#0d6b46}
 .opt.wrong{background:#fdeceb;border-color:var(--bad);color:#a3271f}
-.opt.dim{opacity:.55}
+.opt.dim{opacity:.65}
+.opt.wrong.dim{opacity:1}
 .qtext{font-size:18px;line-height:1.5;margin:6px 0 14px}
 .blank{display:inline-block;min-width:74px;border-bottom:3px solid var(--brand);margin:0 4px;text-align:center;color:var(--brand);font-weight:700}
 .badge{display:inline-block;background:var(--chip);color:var(--brand);border-radius:999px;padding:4px 10px;font-size:12px;font-weight:700;letter-spacing:.02em}
@@ -253,8 +254,8 @@ const UNITS = {
     "must = strong obligation (a rule or a law); have to = an obligation from outside.",
     "mustn't = it is forbidden; don't have to = it is not necessary.",
     "should / ought to = advice.",
-    "must = I am sure; may / might / could = maybe (might and could are less sure).",
-    "A modal is followed by the base verb, with no to."
+    "must = I am sure; may / might / could = maybe or possibly.",
+    "Most modals are followed by the base verb with no to; “ought to” is followed by to + base verb."
   ]},
   u10: {name:"Unit 10", title:"Imperatives", rules:[
     "An imperative uses the base verb: Close the door.",
@@ -280,14 +281,14 @@ const UNITS = {
   u13: {name:"Unit 13", title:"Conditionals (Type 2)", rules:[
     "Type 2 (imaginary now): If + past simple, would + base verb.",
     "The result can also use could or might: she might play in the school team.",
-    "With I, use were: If I were you.",
+    "In Type 2, were is normally used with I in standard school grammar: If I were you.",
     "The if-clause can come second: I would help you if I had time.",
-    "Never use would in the if-clause: If I had time (not If I would have time)."
+    "In a standard Type 2 conditional, do not use would in the if-clause: If I had time (not If I would have time)."
   ]},
   u14: {name:"Unit 14", title:"Gerunds and to-infinitives", rules:[
     "Verb + to-infinitive: want, decide, promise, hope, learn, agree.",
     "Verb + -ing: enjoy, finish, avoid, suggest, mind, keep, practise.",
-    "remember / forget / stop / try + to do (the purpose) or + doing (the past action).",
+    "remember + to do = remember something you need to do; remember + doing = remember a past action; forget + to do = fail to remember to do something; forget + doing = have no memory of a past action; stop + to do = stop in order to do something else; stop + doing = give up an activity; try + to do = attempt something; try + doing = test something to see if it works.",
     "Preposition + -ing; be used to + -ing; look forward to + -ing.",
     "tell / ask / remind + person + to + base verb."
   ]}
@@ -353,28 +354,28 @@ const Q = [
 {u:"u9",l:1,q:"You ___ wear a seat belt. It is the law.",o:["must","might","could","would"],a:0,e:"“Must” shows a strong obligation, such as a law."},
 {u:"u9",l:1,q:"I think you ___ talk to your teacher about the problem.",o:["should","mustn't","can't","may not"],a:0,e:"“Should” gives advice."},
 {u:"u9",l:1,q:"Students ___ run in the corridor. It is dangerous.",o:["mustn't","don't have to","might","should"],a:0,e:"“Mustn't” means it is forbidden."},
-{u:"u9",l:1,q:"It is Saturday tomorrow, so we ___ get up early.",o:["don't have to","mustn't","shouldn't","can't"],a:0,e:"“Don't have to” means it is not necessary."},
+{u:"u9",l:1,q:"It is Saturday tomorrow, so we ___ get up early.",o:["don't have to","mustn't","must","need to"],a:0,e:"“Don't have to” means it is not necessary."},
 {u:"u9",l:1,q:"___ you help me carry this box, please?",o:["Could","Must","Should","Ought"],a:0,e:"“Could” is a polite way to ask for help."},
 {u:"u9",l:1,q:"She is not in the classroom. She ___ be in the library.",o:["might","mustn't","should","has to"],a:0,e:"“Might” shows a possibility, not a certainty."},
-{u:"u9",l:2,q:"You ___ pay to enter the museum. It is free.",o:["don't have to","mustn't","shouldn't","can't"],a:0,e:"Free entry means it is not necessary to pay: don't have to."},
+{u:"u9",l:2,q:"You ___ pay to enter the museum. It is free.",o:["don't have to","mustn't","must","need to"],a:0,e:"Free entry means it is not necessary to pay: don't have to."},
 {u:"u9",l:2,q:"You ___ bring your own pen. The school provides one.",o:["don't have to","mustn't","may not","could not"],a:0,e:"Not necessary, not forbidden: don't have to."},
-{u:"u9",l:2,q:"He has been working for ten hours. He ___ be exhausted.",o:["must","might","could","may"],a:0,e:"“Must” shows a strong guess: I am sure."},
+{u:"u9",l:2,q:"He has been working for ten hours. He ___ be exhausted; I am certain of it.",o:["must","might","could","may"],a:0,e:"“Must” shows a strong guess when I am certain."},
 {u:"u9",l:2,q:"You ___ eat in the library. The rule says no food.",o:["mustn't","don't have to","needn't","might not"],a:0,e:"A rule says no, so it is forbidden: mustn't."},
 {u:"u9",l:2,q:"It is raining heavily. You ___ take an umbrella.",o:["ought to","mustn't","may not","couldn't"],a:0,e:"“Ought to” gives advice, the same as “should”."},
 {u:"u9",l:2,q:"I ___ be wrong, but I think the answer is B.",o:["could","must","should","have to"],a:0,e:"“Could” shows a weak possibility: maybe."},
-{u:"u9",l:3,q:"Which sentence is correct?",o:["You mustn't to run in the corridor.","You don't have to run in the corridor.","You mustn't run in the corridor.","You must not to run in the corridor."],a:2,e:"A modal is followed by the base verb, with no to: mustn't run."},
+{u:"u9",l:3,q:"Which sentence is correct?",o:["You mustn't to run in the corridor.","You don't have to running in the corridor.","You mustn't run in the corridor.","You must not to run in the corridor."],a:2,e:"“Mustn't” is followed by the base verb, with no to: mustn't run."},
 {u:"u9",l:3,q:"You ___ be quiet in the exam hall. The rule is on the wall.",o:["have to","might","could","would"],a:0,e:"“Have to” shows an obligation that comes from outside, such as a school rule."},
-{u:"u9",l:3,q:"She is the best player in the school. She ___ practise very hard.",o:["must","may","might","could"],a:0,e:"“Must” shows a strong guess based on the facts."},
+{u:"u9",l:3,q:"She is the best player in the school. She ___ practise very hard; I am certain of it.",o:["must","may","might","could"],a:0,e:"“Must” shows a strong guess when I am certain."},
 {u:"u9",l:3,q:"I am not sure where Tom is. He ___ be at the basketball court.",o:["might","must","should","ought to"],a:0,e:"“Might” is a weak possibility: I am not sure."},
-{u:"u9",l:3,q:"The sky is very dark. It ___ rain later.",o:["may","must","should","has to"],a:0,e:"“May” shows a real possibility."},
+{u:"u9",l:3,q:"The sky is very dark. It ___ rain later.",o:["may","mustn't","wouldn't","need to"],a:0,e:"“May” shows a real possibility."},
 {u:"u9",l:3,q:"You ___ tell anyone about this. It is a secret.",o:["mustn't","don't have to","might","could"],a:0,e:"A secret means it is forbidden to tell: mustn't."},
 {u:"u9",l:1,q:"Students ___ arrive at school before 8 a.m. It is a school rule.",o:["must","mustn't","needn't","couldn't"],a:0,e:"“Must” shows a strong obligation or rule."},
 {u:"u9",l:1,q:"You look tired. You ___ take a rest.",o:["should","mustn't","can't","may not"],a:0,e:"“Should” gives advice."},
 {u:"u9",l:1,q:"Students ___ use their mobile phones during the exam. Anyone who does will lose marks.",o:["mustn't","don't have to","needn't","may"],a:0,e:"“Mustn't” means it is forbidden."},
-{u:"u9",l:1,q:"There is plenty of food at home, so we ___ go shopping today.",o:["don't have to","mustn't","shouldn't","can't"],a:0,e:"“Don't have to” means it is not necessary."},
+{u:"u9",l:1,q:"There is plenty of food at home, so we ___ go shopping today.",o:["don't have to","mustn't","must","need to"],a:0,e:"“Don't have to” means it is not necessary."},
 {u:"u9",l:1,q:"___ you pass me the dictionary, please?",o:["Could","Must","Should","Ought"],a:0,e:"“Could” is a polite way to ask for help."},
 {u:"u9",l:1,q:"I am not sure where my keys are. They ___ be in my school bag.",o:["might","must","should","have to"],a:0,e:"“Might” shows a possibility when you are not sure."},
-{u:"u9",l:2,q:"You ___ finish the whole worksheet today; you can hand it in on Monday.",o:["don't have to","mustn't","shouldn't","can't"],a:0,e:"Not necessary, not forbidden: don't have to."},
+{u:"u9",l:2,q:"You ___ finish the whole worksheet today; you can hand it in on Monday.",o:["don't have to","mustn't","must","need to"],a:0,e:"Not necessary, not forbidden: don't have to."},
 {u:"u9",l:2,q:"I am sure my parents ___ be at home because the lights are on and I can hear music.",o:["must","might","could","may"],a:0,e:"“Must” shows a strong guess: I am sure."},
 {u:"u9",l:2,q:"Visitors ___ take photos inside the museum. The sign says no photography.",o:["mustn't","don't have to","needn't","might not"],a:0,e:"A sign that says no means it is forbidden: mustn't."},
 {u:"u9",l:2,q:"It is very hot in the classroom. You ___ open the windows.",o:["ought to","mustn't","may not","couldn't"],a:0,e:"“Ought to” gives advice, the same as “should”."},
@@ -382,7 +383,7 @@ const Q = [
 {u:"u9",l:2,q:"The train leaves at six, so we ___ get up at four.",o:["have to","mustn't","might","could"],a:0,e:"“Have to” shows a necessity that comes from outside."},
 {u:"u9",l:3,q:"Which sentence uses the modal correctly?",o:["She can to swim very fast.","She can swims very fast.","She can swim very fast.","She can swimming very fast."],a:2,e:"A modal is followed by the base verb: can swim."},
 {u:"u9",l:3,q:"All students ___ wear their student cards in school. It is a school rule.",o:["have to","might","could","would"],a:0,e:"“Have to” shows an obligation that comes from outside, such as a school rule."},
-{u:"u9",l:3,q:"Tom has not studied at all, but he passed the test. He ___ be very clever.",o:["must","may","might","could"],a:0,e:"“Must” shows a strong guess based on the facts."},
+{u:"u9",l:3,q:"Tom has not studied at all, but he passed the test. He ___ be very clever; I am certain of it.",o:["must","may","might","could"],a:0,e:"“Must” shows a strong guess when I am certain."},
 {u:"u9",l:3,q:"I have not seen my umbrella this morning. It ___ be in the car, but I am not sure.",o:["might","must","should","ought to"],a:0,e:"“Might” is a weak possibility: I am not sure."},
 {u:"u9",l:3,q:"I am not sure, but it ___ rain later, so take an umbrella.",o:["may","must","has to","need to"],a:0,e:"“May” shows a real possibility."},
 {u:"u9",l:3,q:"Drivers ___ park their cars in front of the school gate. The sign says No Parking.",o:["mustn't","don't have to","needn't","might not"],a:0,e:"A No Parking sign means it is forbidden: mustn't."},
@@ -434,29 +435,29 @@ const Q = [
 {u:"u11",l:1,q:"“I will call you,” he said. He said that he ___ call me.",o:["will","would","can","may"],a:1,e:"“Will” moves back to “would”."},
 {u:"u11",l:2,q:"“I have finished the work,” said Ann. Ann said that she ___ finished the work.",o:["has","had","have","having"],a:1,e:"Present perfect moves back to past perfect: had finished."},
 {u:"u11",l:2,q:"“Did you see the film?” he asked me. He asked me ___ I had seen the film.",o:["that","whether","what","how"],a:1,e:"A yes/no question is reported with “whether” or “if”."},
-{u:"u11",l:2,q:"“Don't be late,” Mum told me. Mum told me ___ be late.",o:["not to","to not","not","don't"],a:0,e:"Negative orders use tell + person + not to + base verb."},
+{u:"u11",l:2,q:"“Don't be late,” Mum told me. Mum told me ___ be late.",o:["not to","to","not","don't"],a:0,e:"Negative orders use tell + person + not to + base verb."},
 {u:"u11",l:2,q:"“What time does the train leave?” I asked. I asked what time the train ___.",o:["leaves","left","leave","leaving"],a:1,e:"No “does” in a reported question, and the tense moves back: left."},
 {u:"u11",l:2,q:"“We are going to the beach,” they said. They said that they ___ going to the beach.",o:["are","were","is","will be"],a:1,e:"Present continuous moves back to past continuous: were going."},
 {u:"u11",l:2,q:"“Please help me,” she said to me. She asked me ___ her.",o:["help","to help","helps","helping"],a:1,e:"Requests use ask + person + to + base verb."},
 {u:"u11",l:3,q:"“I saw him yesterday,” said Peter. Peter said that he had seen him ___.",o:["yesterday","the day before","tomorrow","that day"],a:1,e:"Time words change too: yesterday > the day before."},
 {u:"u11",l:3,q:"“Can you swim?” I asked her. I asked her ___ she could swim.",o:["that","if","what","which"],a:1,e:"A yes/no question is reported with “if”."},
-{u:"u11",l:3,q:"“You must wear a helmet,” the coach told us. The coach told us that we ___ wear a helmet.",o:["must","had to","have to","mustn't"],a:1,e:"“Must” for obligation usually becomes “had to” in reported speech."},
+{u:"u11",l:3,q:"“You must wear a helmet,” the coach told us. The coach told us that we ___ wear a helmet.",o:["would","had to","has to","mustn't"],a:1,e:"“Must” for obligation usually becomes “had to” in reported speech."},
 {u:"u11",l:3,q:"“I am here now,” said John. John said that he was ___ then.",o:["here","there","now","tomorrow"],a:1,e:"Place words change too: here > there."},
 {u:"u11",l:3,q:"“Where did you go?” she asked him. She asked him where he ___ gone.",o:["has","had","have","was"],a:1,e:"“Did you go” becomes “he had gone” (past perfect)."},
-{u:"u11",l:3,q:"“Do not touch the exhibit,” the guard said to us. The guard told us ___ touch the exhibit.",o:["not to","to not","don't","not"],a:0,e:"Negative orders: tell + person + not to + base verb."},
+{u:"u11",l:3,q:"“Do not touch the exhibit,” the guard said to us. The guard told us ___ touch the exhibit.",o:["not to","to","don't","not"],a:0,e:"Negative orders: tell + person + not to + base verb."},
 {u:"u11",l:1,q:"“I have a new bike,” said Ben. Ben said that he ___ a new bike.",o:["has","had","have","having"],a:1,e:"The reporting verb is past, so the tense moves back: have > had."},
 {u:"u11",l:1,q:"“I can play the drums,” said Cathy. Cathy said that she ___ play the drums.",o:["can","could","would","may"],a:1,e:"“Can” moves back to “could” in reported speech."},
 {u:"u11",l:1,q:"“We are cleaning the classroom,” the students said. The students said that they ___ the classroom.",o:["are cleaning","were cleaning","was cleaning","cleaned"],a:1,e:"Present continuous moves back to past continuous: were cleaning."},
 {u:"u11",l:1,q:"“Where is the library?” asked Tom. Tom asked where the library ___.",o:["is","was","were","has been"],a:1,e:"A reported question uses a past tense: where the library was."},
 {u:"u11",l:1,q:"“Open your books,” the teacher told us. The teacher told us ___ our books.",o:["open","to open","opening","opens"],a:1,e:"Orders are reported with tell + person + to + base verb."},
 {u:"u11",l:1,q:"“Have you seen my keys?” he asked. He asked me ___ I had seen his keys.",o:["that","whether","what","which"],a:1,e:"A yes/no question is reported with “whether” or “if”."},
-{u:"u11",l:2,q:"“Don't forget your homework,” Miss Lee told us. Miss Lee told us ___ forget our homework.",o:["not to","to not","not","don't"],a:0,e:"Negative orders use tell + person + not to + base verb."},
+{u:"u11",l:2,q:"“Don't forget your homework,” Miss Lee told us. Miss Lee told us ___ forget our homework.",o:["not to","to","not","don't"],a:0,e:"Negative orders use tell + person + not to + base verb."},
 {u:"u11",l:2,q:"“I will bring the map tomorrow,” Peter said. Peter said that he would bring the map ___.",o:["tomorrow","the next day","that day","yesterday"],a:1,e:"“Tomorrow” changes to “the next day” in reported speech."},
 {u:"u11",l:2,q:"“I have lost my key,” said Sam. Sam said that he ___ lost his key.",o:["has","had","have","having"],a:1,e:"Present perfect moves back to past perfect: had lost."},
 {u:"u11",l:2,q:"“What are you doing?” she asked me. She asked me what I ___.",o:["am doing","was doing","were doing","did"],a:1,e:"A reported question uses statement word order and a past tense: what I was doing."},
 {u:"u11",l:2,q:"“Could you lend me your dictionary?” she said to me. She asked me ___ her my dictionary.",o:["lend","to lend","lending","lends"],a:1,e:"Requests use ask + person + to + base verb."},
 {u:"u11",l:2,q:"“I can't come to the party,” said Mary. Mary said that she ___ come to the party.",o:["can't","couldn't","wouldn't","shouldn't"],a:1,e:"“Can't” moves back to “couldn't”."},
-{u:"u11",l:3,q:"“Don't play near the river,” the lifeguard said to the children. The lifeguard told the children ___ near the river.",o:["not to play","to not play","not play","don't play"],a:0,e:"Negative orders: tell + person + not to + base verb."},
+{u:"u11",l:3,q:"“Don't play near the river,” the lifeguard said to the children. The lifeguard told the children ___ near the river.",o:["not to play","to play","not play","don't play"],a:0,e:"Negative orders: tell + person + not to + base verb."},
 {u:"u11",l:3,q:"“Where did you buy that jacket?” she asked me. She asked me where I ___ bought that jacket.",o:["have","had","has","was"],a:1,e:"“Where did you buy” becomes “where I had bought” in reported speech."},
 {u:"u11",l:3,q:"“I must finish this report today,” said Ken. Ken said that he ___ finish that report that day.",o:["will have to","had to","has to","have to"],a:1,e:"“Must” for obligation usually becomes “had to” in reported speech."},
 {u:"u11",l:3,q:"“We will visit you next week,” they said. They said that they would visit us ___.",o:["next week","the following week","that week","last week"],a:1,e:"“Next week” changes to “the following week”."},
@@ -477,7 +478,7 @@ const Q = [
 {u:"u12",l:2,q:"The rules ___ followed by everyone.",o:["must be","must","are being","have"],a:0,e:"After a modal: modal + be + past participle."},
 {u:"u12",l:2,q:"The bridge ___ in 1998.",o:["built","was built","is built","has built"],a:1,e:"Past simple passive with a past time: was built."},
 {u:"u12",l:3,q:"The project ___ by the class at the moment.",o:["is being done","is doing","has done","was done"],a:0,e:"“At the moment” signals the present continuous passive: is being done."},
-{u:"u12",l:3,q:"A new sports hall ___ since last year.",o:["has been built","has built","is building","was building"],a:0,e:"“Since” goes with the present perfect passive: has been built."},
+{u:"u12",l:3,q:"A new sports hall ___ in our district recently.",o:["has been built","has built","is building","was building"],a:0,e:"Present perfect passive: has been + past participle."},
 {u:"u12",l:3,q:"The winners ___ by the principal at the ceremony.",o:["will announce","will be announced","are announcing","announce"],a:1,e:"The winners receive the news: will be announced."},
 {u:"u12",l:3,q:"The story ___ by millions of people around the world.",o:["has read","has been read","is reading","read"],a:1,e:"Present perfect passive: has been read."},
 {u:"u12",l:3,q:"Which sentence is correct?",o:["The cake was ate by the children.","The cake was eaten by the children.","The cake were eaten by the children.","The cake is ate by the children."],a:1,e:"The passive needs be + past participle: was eaten."},
@@ -490,7 +491,7 @@ const Q = [
 {u:"u12",l:1,q:"The new sports centre ___ by the mayor next month.",o:["will be opened","will open","opens","opened"],a:0,e:"Future passive: will be + past participle."},
 {u:"u12",l:2,q:"The results ___ on the school website tomorrow.",o:["will announce","will be announced","will be announcing","announce"],a:1,e:"Future passive: will be + past participle."},
 {u:"u12",l:2,q:"The new song ___ by the choir at the moment.",o:["is practising","is being practised","is practised","practises"],a:1,e:"Present continuous passive: is / are being + past participle."},
-{u:"u12",l:2,q:"My homework ___ already. Can I go out now?",o:["has finished","has been finished","have been finished","is finishing"],a:1,e:"Present perfect passive: has been + past participle."},
+{u:"u12",l:2,q:"The work ___ already. Can we go home now?",o:["has completed","has been completed","have been completed","is completing"],a:1,e:"Present perfect passive: has been + past participle."},
 {u:"u12",l:2,q:"All mobile phones ___ off during the exam.",o:["must switch","must be switched","must switched","must be switching"],a:1,e:"After a modal: modal + be + past participle."},
 {u:"u12",l:2,q:"The old bridge ___ two years ago.",o:["was demolished","demolished","is demolished","was demolishing"],a:0,e:"Past simple passive: was + past participle."},
 {u:"u12",l:2,q:"The winning photos ___ in the school hall next week.",o:["will be displayed","will display","are displaying","display"],a:0,e:"Future passive: will be + past participle."},
@@ -505,12 +506,12 @@ const Q = [
 {u:"u13",l:1,q:"If I ___ more time, I would learn another language.",o:["have","had","have had","will have"],a:1,e:"Type 2: If + past simple, would + base verb."},
 {u:"u13",l:1,q:"If she were rich, she ___ travel around the world.",o:["will","would","can","may"],a:1,e:"Type 2 result: would + base verb."},
 {u:"u13",l:1,q:"If they lived near the school, they ___ walk to school.",o:["would","will","can","are"],a:0,e:"Type 2 result: would + base verb."},
-{u:"u13",l:1,q:"If I ___ you, I would apologise.",o:["am","was","were","be"],a:2,e:"In Type 2, “I” takes “were”: If I were you."},
+{u:"u13",l:1,q:"If I ___ you, I would apologise.",o:["am","will be","were","be"],a:2,e:"In standard Type 2, use “were” in “If I were you”."},
 {u:"u13",l:1,q:"He would play football if he ___ free time.",o:["has","had","have","will have"],a:1,e:"Type 2 condition: past simple (had)."},
 {u:"u13",l:1,q:"If it ___ tomorrow, we would stay at home.",o:["rains","rained","will rain","raining"],a:1,e:"Type 2 condition: past simple (rained)."},
 {u:"u13",l:2,q:"If I ___ a car, I would drive to school.",o:["have","had","will have","having"],a:1,e:"Type 2 condition: past simple (had)."},
 {u:"u13",l:2,q:"If she were taller, she ___ play in the school team.",o:["might","will","can","is"],a:0,e:"The result can use might or could instead of would."},
-{u:"u13",l:2,q:"Which sentence is correct?",o:["If I would have time, I would help you.","If I had time, I would help you.","If I have time, I would help you.","If I had time, I will help you."],a:1,e:"Type 2: If + past simple, would + base verb. Never use would in the if-clause."},
+{u:"u13",l:2,q:"Which sentence is correct?",o:["If I would have time, I would help you.","If I had time, I would help you.","If I have time, I would help you.","If I had time, I will help you."],a:1,e:"Type 2: If + past simple, would + base verb; in this standard pattern, do not use would in the if-clause."},
 {u:"u13",l:2,q:"We would go to the beach if the weather ___ fine.",o:["is","were","will be","be"],a:1,e:"Type 2 condition: past simple (were)."},
 {u:"u13",l:2,q:"If my brother ___ here, he would help us.",o:["is","were","will be","being"],a:1,e:"Type 2 condition: past simple (were)."},
 {u:"u13",l:2,q:"If you ___ harder, you would get better marks.",o:["study","studied","will study","studying"],a:1,e:"Type 2 condition: past simple (studied)."},
@@ -530,10 +531,10 @@ const Q = [
 {u:"u13",l:2,q:"If the weather ___ warmer, we would have a picnic in the park.",o:["is","were","will be","being"],a:1,e:"Type 2 condition: past simple (were)."},
 {u:"u13",l:2,q:"If she practised every day, she ___ play the violin beautifully.",o:["could","can","will","is"],a:0,e:"The result can use could instead of would."},
 {u:"u13",l:2,q:"If my parents ___ me to go, I would join the school trip.",o:["allow","allowed","will allow","allowing"],a:1,e:"Type 2 condition: past simple (allowed)."},
-{u:"u13",l:2,q:"Which sentence is a correct Type 2 conditional?",o:["If she would study harder, she would pass the test.","If she studied harder, she would pass the test.","If she studies harder, she would pass the test.","If she studied harder, she will pass the test."],a:1,e:"Type 2: If + past simple, would + base verb. Never use would in the if-clause."},
+{u:"u13",l:2,q:"Which sentence is a correct Type 2 conditional?",o:["If she would study harder, she would pass the test.","If she studied harder, she would pass the test.","If she studies harder, she would pass the test.","If she studied harder, she will pass the test."],a:1,e:"Type 2: If + past simple, would + base verb; in this standard pattern, do not use would in the if-clause."},
 {u:"u13",l:2,q:"If our team ___ more goals, we would win the match.",o:["scores","scored","will score","scoring"],a:1,e:"Type 2 condition: past simple (scored)."},
 {u:"u13",l:3,q:"If he had more time, he ___ take up a new hobby.",o:["would","will","can","had"],a:0,e:"Type 2 (imaginary now): would + base verb."},
-{u:"u13",l:3,q:"Which sentence correctly uses a Type 2 conditional?",o:["If it rained tomorrow, we would stay at home.","If it would rain tomorrow, we would stay at home.","If it rains tomorrow, we would stay at home.","If it rained tomorrow, we will stay at home."],a:0,e:"Type 2: If + past simple, would + base verb. Never use would in the if-clause."},
+{u:"u13",l:3,q:"Which sentence correctly uses a Type 2 conditional?",o:["If it rained tomorrow, we would stay at home.","If it would rain tomorrow, we would stay at home.","If it rains tomorrow, we would stay at home.","If it rained tomorrow, we will stay at home."],a:0,e:"Type 2: If + past simple, would + base verb; in this standard pattern, do not use would in the if-clause."},
 {u:"u13",l:3,q:"I would visit the Space Museum if I ___ in Hong Kong this week.",o:["am","were","will be","be"],a:1,e:"The if-clause can come second, and it still uses the past simple: if I were."},
 {u:"u13",l:3,q:"If my uncle ___ in Hong Kong, he would come to my birthday party.",o:["is","were","will be","being"],a:1,e:"Type 2 condition: past simple (were)."},
 {u:"u13",l:3,q:"If you ___ the instructions, you would not make that mistake.",o:["follow","followed","will follow","following"],a:1,e:"Type 2 condition: past simple (followed)."},
@@ -546,12 +547,12 @@ const Q = [
 {u:"u14",l:1,q:"My mother told me ___ my homework first.",o:["do","to do","doing","does"],a:1,e:"tell + person + to + base verb."},
 {u:"u14",l:1,q:"I am looking forward to ___ you again.",o:["see","seeing","saw","be seen"],a:1,e:"“Look forward to” is followed by a verb in -ing form."},
 {u:"u14",l:2,q:"Remember ___ the lights when you leave.",o:["turn off","to turn off","turning off","turns off"],a:1,e:"“Remember to do” means do not forget to do it."},
-{u:"u14",l:2,q:"I remember ___ the door, but I am not sure.",o:["to lock","locking","lock","locks"],a:1,e:"“Remember doing” is a memory of a past action."},
+{u:"u14",l:2,q:"I clearly remember ___ the door before I left.",o:["to lock","locking","lock","locks"],a:1,e:"“Remember doing” is a memory of a past action."},
 {u:"u14",l:2,q:"She stopped ___ a rest because she was tired.",o:["to take","taking","take","takes"],a:0,e:"“Stop to do” means stop in order to do something."},
 {u:"u14",l:2,q:"He stopped ___ junk food last year.",o:["to eat","eating","eat","eats"],a:1,e:"“Stop doing” means give up the activity."},
 {u:"u14",l:2,q:"I am used to ___ up early now.",o:["get","getting","got","be got"],a:1,e:"“Be used to” is followed by a verb in -ing form."},
 {u:"u14",l:2,q:"Would you mind ___ the window?",o:["open","opening","to open","opens"],a:1,e:"“Mind” is followed by a verb in -ing form."},
-{u:"u14",l:3,q:"I tried ___ the door with a key, but it did not work.",o:["open","to open","opening","opens"],a:1,e:"“Try to do” means attempt to do it."},
+{u:"u14",l:3,q:"I tried ___ the door with a different key, but that did not work either.",o:["open","opened","opening","opens"],a:2,e:"“Try doing” means test something to see if it works."},
 {u:"u14",l:3,q:"She suggested ___ a taxi.",o:["take","to take","taking","takes"],a:2,e:"“Suggest” is followed by a verb in -ing form."},
 {u:"u14",l:3,q:"The teacher reminded us ___ the forms.",o:["hand in","to hand in","handing in","hands in"],a:1,e:"remind + person + to + base verb."},
 {u:"u14",l:3,q:"I am not used to ___ in such a noisy place.",o:["study","studying","studied","be studying"],a:1,e:"“Be used to” is followed by a verb in -ing form."},
@@ -565,7 +566,7 @@ const Q = [
 {u:"u14",l:1,q:"The coach asked the players ___ ten laps around the field.",o:["run","to run","running","runs"],a:1,e:"ask + person + to + base verb: asked the players to run."},
 {u:"u14",l:2,q:"On his way home, Ken stopped ___ some bread from the bakery.",o:["to buy","buying","buy","buys"],a:0,e:"“Stop to do” means stop in order to do something."},
 {u:"u14",l:2,q:"Remember ___ your homework to school tomorrow.",o:["bringing","to bring","bring","brings"],a:1,e:"“Remember to do” means do not forget to do it."},
-{u:"u14",l:2,q:"I will never forget ___ the Great Wall for the first time.",o:["to see","seeing","see","sees"],a:1,e:"“Forget doing” means you cannot remember a past action."},
+{u:"u14",l:2,q:"I will never forget ___ the Great Wall for the first time.",o:["to see","seeing","see","sees"],a:1,e:"“Never forget doing” means you will always remember a past experience."},
 {u:"u14",l:2,q:"The children are looking forward to ___ the pandas at the zoo.",o:["see","seeing","saw","sees"],a:1,e:"“Look forward to” is followed by a verb in -ing form."},
 {u:"u14",l:2,q:"I don't mind ___ the dishes after dinner.",o:["wash","washing","to wash","washes"],a:1,e:"“Mind” is followed by a verb in -ing form."},
 {u:"u14",l:2,q:"My father gave up ___ last year to become healthier.",o:["smoke","smoking","to smoke","smokes"],a:1,e:"“Give up” is followed by a verb in -ing form."},

@@ -113,6 +113,8 @@
   });
 
   document.addEventListener("keydown", function (e) {
+    var t = e.target, a = document.activeElement;
+    if ([t, a].some(function (el) { return el && el.nodeType === 1 && (el.tagName === "INPUT" || el.tagName === "TEXTAREA" || el.tagName === "SELECT" || el.isContentEditable === true); })) return;
     if (e.key === "Escape") closeMenu();
   });
 

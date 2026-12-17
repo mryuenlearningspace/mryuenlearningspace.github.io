@@ -12,7 +12,7 @@
   var NAME = "Ding";
 
   var LINES = {
-    greetStart: ["Hi, I'm " + NAME + "! Type your name and let's go.", "Ready? Ding ding, here we go!", "Hello! I'm " + NAME + ". Your 10 minutes start when you press Start."],
+    greetStart: ["Hi, I'm " + NAME + "! Type your name and let's go.", "Ready? Ding ding, here we go!", "Hello! I'm " + NAME + ". The clock starts when you press Start."],
     greetPick: ["Hi, I'm " + NAME + "! Pick a card to start.", "Ding ding! Which one shall we do?", "Hello! Tap a card. I'll be here."],
     greetPlain: ["Hi, I'm " + NAME + "!", "Ding! Welcome back."],
     right1: ["Ding! Correct.", "Nice one!", "That's the one.", "Spot on!"],
@@ -21,16 +21,16 @@
     right5: ["Five in a row! Unstoppable.", "The bell won't stop ringing for you."],
     right8: ["Eight in a row. Someone stop this student!", "Ding ding ding! Legendary."],
     right12: ["Twelve in a row. Are you a dictionary?", "I am out of bells. Keep going!"],
-    wrong1: ["Almost! Read the rule below.", "Not quite. Mistakes are how the brain learns.", "Close! The next one is yours."],
-    wrong2: ["Two in a row. Breathe, then open the rules under the question.", "Tricky one. Tap me if you want the rules."],
-    wrong3: ["Three misses. No panic: open the rules under the question.", "Let's slow down. The next question is easier."],
-    wrong5: ["Still stuck? Tap me and I'll open the rules.", "You are not failing, you are collecting data. One more try."],
+    wrong1: ["Almost! Read the feedback below.", "Not quite. Mistakes are how the brain learns.", "Close! The next one is yours."],
+    wrong2: ["Two in a row. Breathe, then open the help.", "Tricky one. Tap me if you want the rules."],
+    wrong3: ["Three misses. No panic: open the help.", "Let's slow down. Take your time with the next question."],
+    wrong5: ["Still stuck? Tap me and I'll open the help.", "You are not failing, you are collecting data. One more try."],
     timeLow: ["One minute left! Go go go.", "The bell is about to ring!", "Last minute. Finish strong!"],
     endHigh: ["Legend! Ding ding ding!", "Outstanding. Take a bow!"],
     endGood: ["Sharp work today!", "Nice! That is a solid score."],
     endMid: ["Steady climb. Play again to beat it!", "Good effort. One more round?"],
     endLow: ["Fresh start! Every expert was once a beginner.", "Rough round, but you finished. That counts."],
-    tapRules: ["Rules open. Take a look!", "Here are the rules. No rush."],
+    tapRules: ["Help is open. Take a look!", "Here is some help. No rush."],
     tapIdle: ["Need a hint? I am a bell, not a magician.", "You are doing great. Keep going!", "Ding ding! Still here.", "Tip: read the question twice."]
   };
 
@@ -61,7 +61,7 @@
     "@keyframes ding-wobble{0%,100%{transform:rotate(0)}25%{transform:rotate(-7deg)}75%{transform:rotate(7deg)}}",
     "@keyframes ding-blink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.12)}}",
     "@keyframes ding-pop{0%{transform:scale(0) rotate(0)}60%{transform:scale(1.25) rotate(25deg)}100%{transform:scale(1) rotate(0)}}",
-    "@app{padding-bottom:124px!important}",
+    "#app{padding-bottom:124px!important}",
     ".wrap{padding-bottom:132px!important}",
     ".overlay{padding-bottom:132px!important}",
     "@media (max-width:640px){#btn-next,#bNext{width:calc(100% - 76px)}}",
@@ -618,6 +618,8 @@
       if (bellBtn) bellBtn.focus();
     });
     document.addEventListener("keydown", function (e) {
+      var t = e.target, a = document.activeElement;
+      if ([t, a].some(function (el) { return el && el.nodeType === 1 && (el.tagName === "INPUT" || el.tagName === "TEXTAREA" || el.tagName === "SELECT" || el.isContentEditable === true); })) return;
       if ((e.key === "Escape" || e.key === "Esc") && cardOn) hideCard();
     });
 

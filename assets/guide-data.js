@@ -53,14 +53,14 @@ window.DING_GUIDE = {
         check: {
           q: "Which sign catches you most?",
           options: [
-            { label: "Changed words", reply: "Look for a word that was swapped: the file says kids, the question says teenagers. That swap is the answer." },
-            { label: "Numbers and time", reply: "Say the number in words the file does not use: 40 to 50% becomes nearly half." },
-            { label: "Punctuation", reply: "Brackets or a dash usually hide the extra detail the question wants." }
+            { label: "Changed words", reply: "A changed word is a clue to recheck the meaning, not automatically the answer; kids normally means children and does not necessarily mean teenagers." },
+            { label: "Numbers and time", reply: "Use an accurate equivalent: 40-50% is about two-fifths to one-half; 30% is nearly a third, not exactly a third." },
+            { label: "Punctuation", reply: "Brackets or a dash may highlight extra detail; check whether that detail answers the question." }
           ]
         }
       },
       s2: {
-        say: "Say the chart out loud in 20 seconds: the change, the trend, then the biggest.",
+        say: "Say the chart out loud in 20 seconds: the change, the trend, then the highest and lowest.",
         actions: [
           { label: "Start 20s", timer: 20, done: "Time. Now say it again without looking at the table." }
         ],
@@ -84,13 +84,13 @@ window.DING_GUIDE = {
         }
       },
       s6: {
-        say: "Data file in the past, your answer in the present. Say one sentence each way."
+        say: "Keep a specific past event in the past and use the present for a current fact or generalisation. Say one sentence of each kind."
       },
       s7: {
-        say: "Stuck? Draw the six boxes and fill only what you know. Two full boxes beat a blank page."
+        say: "Stuck? Draw the six boxes and fill only what is relevant and supported; two relevant boxes are more useful than a blank page."
       },
       s10: {
-        say: "An old format, still good practice. Write your answers before you read the notes."
+        say: "An old format, still useful for practice. Try the page's practice tasks before reading the suggested answers; these are not the original task or official marking scheme."
       }
     }
   },
@@ -103,42 +103,42 @@ window.DING_GUIDE = {
         check: {
           q: "An option says all students must... What is it?",
           options: [
-            { label: "Extreme wording", reply: "Yes. all, none, must and 100% are almost always wrong." },
-            { label: "A careful answer", reply: "Look again: all and must are the warning words." }
+            { label: "Extreme wording", reply: "All, none, must and 100% are warning words, not automatic wrong answers; choose an absolute option only if the passage explicitly supports it." },
+            { label: "A careful answer", reply: "All and must are warning words, but check the passage before rejecting the option." }
           ]
         }
       },
       s3: {
         say: "Find the writer's stance before you read the options.",
         check: {
-          q: "In theory, the plan works. Does the writer agree?",
+          q: "In theory, the plan works. Does this sentence alone show unqualified support?",
           options: [
-            { label: "No, that is not a stance", reply: "Right. In theory and allegedly are not the writer's view." },
-            { label: "Yes, he supports it", reply: "In theory signals doubt. The writer has not agreed." }
+            { label: "No, it does not show unqualified support", reply: "Right. In theory and allegedly do not show unqualified endorsement, but the wider context determines the writer's stance." },
+            { label: "Yes, he supports it", reply: "In theory limits the claim and may signal doubt; it does not demonstrate unqualified agreement, so check the wider context." }
           ]
         }
       },
       s4: {
-        say: "Score the options before you choose. +3 is the writer's own main point.",
+        say: "Check the options before you choose: strong support matches the writer's own main point and the passage as a whole.",
         check: {
-          q: "An option that only repeats what other people think scores:",
+          q: "When the question asks for the writer's view, an option that only repeats what other people think is:",
           options: [
-            { label: "Below zero", reply: "Yes. Other people's opinion is the common trap." },
-            { label: "+1", reply: "Other people's opinion is the trap, not a mild signal." }
+            { label: "A likely trap", reply: "Yes. It does not answer a question about the writer's own view unless the passage explicitly identifies that opinion as the writer's." },
+            { label: "Strong evidence", reply: "Attributed opinion alone is not strong evidence of the writer's stance; check the surrounding context." }
           ]
         }
       },
       s5: {
-        say: "The answer sits beside the word nine times out of ten. Read one sentence before and one after."
+        say: "Start with one sentence before and one after the word, then search further until the reference is clear and supported."
       },
       s6: {
-        say: "Most of the marks are the part of speech. Decide that first, then the meaning.",
+        say: "Grammar and meaning both matter: identify the required grammatical form, then check that the word fits the passage's meaning.",
         actions: [
           { label: "Start 30s", timer: 30, done: "Time. Part of speech first, then meaning." }
         ]
       },
       s8: {
-        say: "Same part of speech, same meaning, none of the same words."
+        say: "Fit the same grammatical slot and meaning; use a different expression from the passage when required, rather than merely repeating the target word."
       }
     }
   },
@@ -147,15 +147,15 @@ window.DING_GUIDE = {
     intro: "Find the words that name the text type, then open that card.",
     sections: {
       s1: {
-        say: "Name the text type first. Format, tone and reader all follow from it."
+        say: "Identify the text type, reader and purpose from the question; genre conventions guide format and tone, but the specific instructions take priority."
       },
       s2: {
         say: "Eleven types in one table. Find yours, then read its tone and what it must have.",
         check: {
-          q: "The question says write a speech. Who is the reader?",
+          q: "The question says write a speech. Who is the audience?",
           options: [
-            { label: "The people in the room", reply: "Yes, so write to be heard: short sentences, you and we." },
-            { label: "A newspaper editor", reply: "That is a letter to the editor. A speech is for the room." }
+            { label: "The listeners named in the question", reply: "Yes, so write to be heard: clear sentences and audience-focused language, using you and we when appropriate." },
+            { label: "A newspaper editor", reply: "That is a letter to the editor. A speech addresses the listeners specified in the task, whether in a room, online or in a recording." }
           ]
         }
       },
@@ -186,14 +186,14 @@ window.DING_GUIDE = {
   /* ---------- Learning methods ---------- */
 
   "methods/brainstorming": {
-    intro: "Ten minutes, six steps. Press Start when you have your question.",
+    intro: "Use the ten-minute, six-step plan in section 2; press Start there when you have your question.",
     sections: {
       s2: {
         say: "Read the question twice. Circle what to write about and who you are writing for.",
         check: {
           q: "Step 1 asks you to circle two things. Which two?",
           options: [
-            { label: "What to write about and who for", reply: "Yes. Those two words decide the rest of the plan." },
+            { label: "What to write about and who for", reply: "Yes. Those two details guide the rest of the plan." },
             { label: "The hardest words", reply: "Not the hard words. Circle the words that give you the topic and the reader." }
           ]
         },
@@ -202,18 +202,18 @@ window.DING_GUIDE = {
         ]
       },
       s3: {
-        say: "Topic sentence: simple, directional, general. No detail yet."
+        say: "For this method, keep the topic sentence simple and general, and let it show the paragraph's direction; save the detail for the support."
       },
       s6: {
-        say: "C, L, O. Your plan is where C is won."
+        say: "C, L, O. Use your plan to strengthen Content: relevancy, logic and ideas."
       },
       s8: {
-        say: "Check your plan against these numbers before you write.",
+        say: "Use these numbers as Mr Yuen's practice targets, then adjust them to the question.",
         check: {
-          q: "Three points and one counter-argument give a paragraph of about:",
+          q: "In Mr Yuen's practice method, three points and one counter-argument come with a rough target of how many words per body paragraph?",
           options: [
-            { label: "120 words", reply: "Yes, about 120." },
-            { label: "200 words", reply: "Too long for one paragraph. About 120." }
+            { label: "120 words", reply: "Yes, about 120 words is the practice target, not a fixed marking rule." },
+            { label: "200 words", reply: "For this practice method, the suggested target is about 120 words per body paragraph, not 200." }
           ]
         }
       }
@@ -238,5 +238,5 @@ window.DING_GUIDE = {
 
 /* Ding's two guide notices. Edit the wording here; assets/mascot.js reads these lines. */
 window.DING_NOTICE = "This page stays in English on purpose. Read it in English first, and look up single words when you need to.";
-window.DING_TRANSLATED = "Looks like a translator is on. Switch it off and try the English: you learn more from the sentence than from the translation. Stuck on a word? Look it up, then read the sentence again.";
+window.DING_TRANSLATED = "Looks like a translator is on. There is not much point translating these pages: the English sentences are the practice, and they are what you will need in the exam. Stuck on a word? Look it up, then read the sentence again.";
 

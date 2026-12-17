@@ -2,22 +2,23 @@
 <html lang="en" translate="no">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="google" content="notranslate">
 <meta name="theme-color" content="#2f6fed">
 <title>The Golden Bell: Word Quest (Form 1)</title>
 <style>
-:root{--ink:#1b2433;--paper:#fffdf8;--accent:#ff8a3d;--good:#1f9d55;--bad:#d64545;--blue:#2f6fed;--gold:#f5b942;--muted:#6b7280;--line:#e6e1d6;--chip:#eef2ff;--shadow:0 12px 34px rgba(15,25,45,.28)}
+:root{--ink:#1b2433;--paper:#fffdf8;--accent:#ff8a3d;--good:#1f9d55;--bad:#c43a3a;--blue:#244fd0;--gold:#f5b942;--muted:#6b7280;--line:#e6e1d6;--chip:#eef2ff;--shadow:0 12px 34px rgba(15,25,45,.28)}
 *{box-sizing:border-box}
 html,body{margin:0;height:100%;overflow:hidden;font-family:"Segoe UI",system-ui,-apple-system,"Noto Sans",Arial,"Noto Sans TC","PingFang HK","Microsoft JhengHei",sans-serif;background:#9fd8ff;color:var(--ink);-webkit-user-select:none;user-select:none;-webkit-text-size-adjust:100%}
-#c{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none}
+#c{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:pinch-zoom}
 .pill{background:rgba(255,253,248,.94);border-radius:999px;box-shadow:var(--shadow);padding:8px 16px;font-weight:700}
 #hud{position:fixed;top:8px;left:8px;right:8px;display:flex;flex-direction:column;gap:6px;pointer-events:none;z-index:5}
 #hudRow{display:flex;gap:8px;align-items:center;justify-content:space-between}
 #hudRow .pill{font-size:16px;white-space:nowrap;padding:7px 14px}
 #pTime{font-variant-numeric:tabular-nums}
 #pTime.low{background:var(--bad);color:#fff}
-#btns{display:flex;gap:8px;justify-content:flex-end}
+#btns{display:flex;gap:8px;justify-content:flex-end;pointer-events:auto}
+.qtools{display:flex;gap:8px;justify-content:flex-end;margin-bottom:8px}
 .ib{width:42px;height:42px;border-radius:50%;border:0;background:rgba(255,253,248,.94);box-shadow:var(--shadow);font-size:18px;font-weight:800;cursor:pointer;color:var(--ink)}
 .ib:hover{background:#fff}
 #hint{position:fixed;bottom:14px;left:50%;transform:translateX(-50%);z-index:5;text-align:center;font-size:15px;max-width:92vw}
@@ -38,7 +39,7 @@ p{margin:0 0 10px;line-height:1.55;font-size:16px}
 .btn{border:0;border-radius:14px;padding:14px 20px;font-size:17px;font-weight:800;cursor:pointer;background:var(--blue);color:#fff;box-shadow:0 6px 0 #1f4fb8;width:100%;font-family:inherit}
 .btn:active{transform:translateY(3px);box-shadow:0 3px 0 #1f4fb8}
 .btn.alt{background:#efe9dc;color:var(--ink);box-shadow:0 6px 0 #d5cdbb}
-.btn.go{background:var(--accent);box-shadow:0 6px 0 #c9641f}
+.btn.go{background:#c2410c;box-shadow:0 6px 0 #8f2f08}
 .btn.ghost{background:transparent;color:var(--blue);box-shadow:none;border:2px solid var(--line)}
 .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
 .row>*{flex:1}
@@ -50,12 +51,12 @@ input[type=text]:focus{border-color:var(--blue)}
 .small{font-size:13px;color:var(--muted);line-height:1.45}
 .center{text-align:center}
 .hide{display:none!important}
-.scene{border-radius:16px;padding:14px 92px 14px 16px;color:#fff;margin-bottom:12px;position:relative;overflow:hidden;background:linear-gradient(135deg,#2f6fed,#1f4fb8)}
+.scene{border-radius:16px;padding:14px 92px 14px 16px;color:#fff;margin-bottom:12px;position:relative;overflow:hidden;background:linear-gradient(135deg,#2456d8,#1f4fb8)}
 .scene .doodle{position:absolute;right:10px;top:8px;width:68px;background:#fffdf8;border-radius:14px;padding:3px 3px 0}
 .scene .doodle svg{display:block;width:100%;height:auto}
 .scene .emo{font-size:34px;line-height:1}
 .scene .ttl{font-size:20px;font-weight:800;margin-top:4px}
-.scene .sub2{font-size:14px;opacity:.94;margin-top:3px;font-weight:600}
+.scene .sub2{font-size:14px;opacity:1;margin-top:3px;font-weight:600}
 .badge{display:inline-block;background:var(--chip);color:var(--blue);border-radius:999px;padding:4px 10px;font-size:12px;font-weight:800}
 .badge.l1{background:#e8f7f0;color:#0d6b46}
 .badge.l2{background:#eef2ff;color:var(--blue)}
@@ -64,12 +65,12 @@ input[type=text]:focus{border-color:var(--blue)}
 #qstation{font-weight:800;font-size:16px}
 #qcount{color:var(--muted);font-weight:700;font-size:14px}
 #qtext{font-size:21px;line-height:1.45;margin:10px 0 14px;font-weight:600}
-.blank{display:inline-block;min-width:70px;border-bottom:4px solid var(--accent);text-align:center;color:var(--accent);padding:0 6px;font-weight:800}
+.blank{display:inline-block;min-width:70px;border-bottom:4px solid var(--accent);text-align:center;color:#b93f08;padding:0 6px;font-weight:800}
 .opt{display:block;width:100%;text-align:left;border:2px solid var(--line);border-radius:14px;padding:13px 14px;font-size:17px;font-weight:700;background:#fff;color:var(--ink);cursor:pointer;margin-bottom:9px;line-height:1.35;font-family:inherit}
 .opt:hover{border-color:var(--blue)}
 .opt.right{background:#e8f7f0;border-color:var(--good);color:#0d6b46}
 .opt.wrong{background:#fdeceb;border-color:var(--bad);color:#a3271f}
-.opt.dim{opacity:.55}
+.opt.dim{opacity:.65}
 #fb{border-radius:14px;padding:12px 14px;margin:4px 0 12px;font-size:15px;line-height:1.5;display:none}
 #fb.show{display:block}
 #fb.ok{background:#e8f7f0;color:#0d6b46}
@@ -210,7 +211,7 @@ why: [
   {id:"r3", w:"feel relaxed", zh:"感到放鬆", d:"stop worrying about your problems", s:"Gardening helps me ___. I forget about my problems."},
   {id:"r4", w:"gain more confidence", zh:"增強自信", d:"believe in yourself and what you can do", s:"Doing martial arts helped Eddie ___. He is much more sociable now."},
   {id:"r5", w:"have fun with friends", zh:"與朋友玩得開心", d:"enjoy spending time with people you know and like", s:"I play basketball with my classmates because I want to ___."},
-  {id:"r6", w:"keep fit", zh:"保持健康", d:"get to exercise regularly", s:"I go swimming three times a week because I want to ___."},
+  {id:"r6", w:"keep fit", zh:"保持健康", d:"exercise regularly to stay healthy", s:"I go swimming three times a week because I want to ___."},
   {id:"r7", w:"learn about the world", zh:"認識世界", d:"find out about people, places and things far from home", s:"I collect postcards because I can ___."},
   {id:"r8", w:"make new friends", zh:"結識新朋友", d:"meet new people and get to know them", s:"Ricky and Emma took up calligraphy together. It gave them the chance to ___."}
 ],
@@ -334,7 +335,7 @@ Object.keys(WORDS).forEach(function (k) {
     <ol class="steps" style="margin-top:0">
       <li>Walk with the <b>arrow buttons</b> on the screen (or <b>W A S D</b> and the arrow keys on a computer).</li>
       <li>Walk into a <b>glowing beacon</b> to open that place's door.</li>
-      <li>Answer <b>12 questions</b>. Right answers make the next one harder, wrong answers make it easier.</li>
+      <li>Answer <b>12 questions</b>. Right answers can make the next one harder, and wrong answers can make it easier.</li>
       <li>Open all five doors, then go to the <b>Golden Bell</b> in the middle for the final round.</li>
       <li>When the bell rings you get your own <b>stats chart</b>.</li>
     </ol>
@@ -344,6 +345,11 @@ Object.keys(WORDS).forEach(function (k) {
 
 <div id="lock" class="overlay">
   <div class="card">
+    <div class="qtools">
+      <button class="ib" id="bLockHelp" title="Word list" aria-label="Word list">?</button>
+      <button class="ib" id="bLockSound" title="Sound on or off" aria-label="Sound on or off">&#128266;</button>
+      <button class="ib" id="bLockFinish" title="Finish now" aria-label="Finish now">&#9209;</button>
+    </div>
     <div class="scene">
       <div class="emo" id="lEmo"></div>
       <div class="ttl" id="lTitle"></div>
@@ -357,6 +363,11 @@ Object.keys(WORDS).forEach(function (k) {
 
 <div id="quiz" class="overlay">
   <div class="card">
+    <div class="qtools">
+      <button class="ib" id="bQuizHelp" title="Word list" aria-label="Word list">?</button>
+      <button class="ib" id="bQuizSound" title="Sound on or off" aria-label="Sound on or off">&#128266;</button>
+      <button class="ib" id="bQuizFinish" title="Finish now" aria-label="Finish now">&#9209;</button>
+    </div>
     <div id="qhead"><div id="qstation"></div><div id="qcount"></div></div>
     <div class="progress"><i id="qbar"></i></div>
     <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:2px">
@@ -777,11 +788,17 @@ var KEYMAP = {
 };
 var mode = "title";
 var S = null, timerId = null;
+function isTextField(el) {
+  if (!el || el.nodeType !== 1) return false;
+  var tag = el.tagName;
+  return tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT" || el.isContentEditable === true;
+}
 window.addEventListener("keydown", function (e) {
   if (document.activeElement === $("nameIn") || document.activeElement === $("clsIn")) {
     if (e.key === "Enter") startGame();
     return;
   }
+  if (isTextField(e.target) || isTextField(document.activeElement)) return;
   var k = KEYMAP[e.code];
   if (k) { input[k] = true; e.preventDefault(); return; }
   if (mode === "quiz") {
@@ -1293,7 +1310,7 @@ function drawRadar(scores) {
     var a = -Math.PI / 2 + i * 2 * Math.PI / n;
     return [cx + r * Math.cos(a), cy + r * Math.sin(a)];
   };
-  var svg = '<svg class="radar" viewBox="0 0 ' + size + ' ' + size + '" role="img" aria-label="Your grammar stats">';
+  var svg = '<svg class="radar" viewBox="0 0 ' + size + ' ' + size + '" role="img" aria-label="Your vocabulary stats">';
   [0.25, 0.5, 0.75, 1].forEach(function (k) {
     svg += '<polygon points="' + STATS.map(function (_, i) { return pt(i, R * k).join(","); }).join(" ") + '" fill="none" stroke="#e6e1d6" stroke-width="1"/>';
   });
@@ -1364,7 +1381,7 @@ async function sendResult() {
 function saveFile() {
   var p = buildPayload();
   var lines = [
-    "The Golden Bell: Grammar Quest (Form 1)",
+    "The Golden Bell: Word Quest (Form 1)",
     "Name: " + p.name,
     "Class: " + p.cls,
     "Date: " + p.time,
@@ -1417,7 +1434,8 @@ function toggleHelp(on) {
 }
 function toggleSound() {
   muted = !muted;
-  $("bSound").innerHTML = muted ? "&#128263;" : "&#128266;";
+  var icon = muted ? "&#128263;" : "&#128266;";
+  ["bSound", "bLockSound", "bQuizSound"].forEach(function (id) { $(id).innerHTML = icon; });
 }
 
 /* ---------- buttons ---------- */
@@ -1444,6 +1462,9 @@ $("bFinish").onclick = function () {
   if (!S || S.finished) return;
   if (window.confirm("Finish the game now and see your stats?")) finish(false);
 };
+$("bLockHelp").onclick = $("bQuizHelp").onclick = function () { toggleHelp(); };
+$("bLockSound").onclick = $("bQuizSound").onclick = toggleSound;
+$("bLockFinish").onclick = $("bQuizFinish").onclick = $("bFinish").onclick;
 
 /* ---------- particles ---------- */
 var bits = [];

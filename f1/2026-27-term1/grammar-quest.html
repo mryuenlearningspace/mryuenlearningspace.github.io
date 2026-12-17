@@ -2,22 +2,23 @@
 <html lang="en" translate="no">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="google" content="notranslate">
 <meta name="theme-color" content="#2f6fed">
 <title>The Golden Bell: Grammar Quest (Form 1)</title>
 <style>
-:root{--ink:#1b2433;--paper:#fffdf8;--accent:#ff8a3d;--good:#1f9d55;--bad:#d64545;--blue:#2f6fed;--gold:#f5b942;--muted:#6b7280;--line:#e6e1d6;--chip:#eef2ff;--shadow:0 12px 34px rgba(15,25,45,.28)}
+:root{--ink:#1b2433;--paper:#fffdf8;--accent:#ff8a3d;--good:#1f9d55;--bad:#c43a3a;--blue:#244fd0;--gold:#f5b942;--muted:#6b7280;--line:#e6e1d6;--chip:#eef2ff;--shadow:0 12px 34px rgba(15,25,45,.28)}
 *{box-sizing:border-box}
 html,body{margin:0;height:100%;overflow:hidden;font-family:"Segoe UI",system-ui,-apple-system,"Noto Sans",Arial,"Noto Sans TC","PingFang HK","Microsoft JhengHei",sans-serif;background:#9fd8ff;color:var(--ink);-webkit-user-select:none;user-select:none;-webkit-text-size-adjust:100%}
-#c{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none}
+#c{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:pinch-zoom}
 .pill{background:rgba(255,253,248,.94);border-radius:999px;box-shadow:var(--shadow);padding:8px 16px;font-weight:700}
 #hud{position:fixed;top:8px;left:8px;right:8px;display:flex;flex-direction:column;gap:6px;pointer-events:none;z-index:5}
 #hudRow{display:flex;gap:8px;align-items:center;justify-content:space-between}
 #hudRow .pill{font-size:16px;white-space:nowrap;padding:7px 14px}
 #pTime{font-variant-numeric:tabular-nums}
 #pTime.low{background:var(--bad);color:#fff}
-#btns{display:flex;gap:8px;justify-content:flex-end}
+#btns{display:flex;gap:8px;justify-content:flex-end;pointer-events:auto}
+.qtools{display:flex;gap:8px;justify-content:flex-end;margin-bottom:8px}
 .ib{width:42px;height:42px;border-radius:50%;border:0;background:rgba(255,253,248,.94);box-shadow:var(--shadow);font-size:18px;font-weight:800;cursor:pointer;color:var(--ink)}
 .ib:hover{background:#fff}
 #hint{position:fixed;bottom:14px;left:50%;transform:translateX(-50%);z-index:5;text-align:center;font-size:15px;max-width:92vw}
@@ -38,7 +39,7 @@ p{margin:0 0 10px;line-height:1.55;font-size:16px}
 .btn{border:0;border-radius:14px;padding:14px 20px;font-size:17px;font-weight:800;cursor:pointer;background:var(--blue);color:#fff;box-shadow:0 6px 0 #1f4fb8;width:100%;font-family:inherit}
 .btn:active{transform:translateY(3px);box-shadow:0 3px 0 #1f4fb8}
 .btn.alt{background:#efe9dc;color:var(--ink);box-shadow:0 6px 0 #d5cdbb}
-.btn.go{background:var(--accent);box-shadow:0 6px 0 #c9641f}
+.btn.go{background:#c2410c;box-shadow:0 6px 0 #8f2f08}
 .btn.ghost{background:transparent;color:var(--blue);box-shadow:none;border:2px solid var(--line)}
 .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
 .row>*{flex:1}
@@ -50,12 +51,12 @@ input[type=text]:focus{border-color:var(--blue)}
 .small{font-size:13px;color:var(--muted);line-height:1.45}
 .center{text-align:center}
 .hide{display:none!important}
-.scene{border-radius:16px;padding:14px 92px 14px 16px;color:#fff;margin-bottom:12px;position:relative;overflow:hidden;background:linear-gradient(135deg,#2f6fed,#1f4fb8)}
+.scene{border-radius:16px;padding:14px 92px 14px 16px;color:#fff;margin-bottom:12px;position:relative;overflow:hidden;background:linear-gradient(135deg,#2456d8,#1f4fb8)}
 .scene .doodle{position:absolute;right:10px;top:8px;width:68px;background:#fffdf8;border-radius:14px;padding:3px 3px 0}
 .scene .doodle svg{display:block;width:100%;height:auto}
 .scene .emo{font-size:34px;line-height:1}
 .scene .ttl{font-size:20px;font-weight:800;margin-top:4px}
-.scene .sub2{font-size:14px;opacity:.94;margin-top:3px;font-weight:600}
+.scene .sub2{font-size:14px;opacity:1;margin-top:3px;font-weight:600}
 .badge{display:inline-block;background:var(--chip);color:var(--blue);border-radius:999px;padding:4px 10px;font-size:12px;font-weight:800}
 .badge.l1{background:#e8f7f0;color:#0d6b46}
 .badge.l2{background:#eef2ff;color:var(--blue)}
@@ -64,12 +65,13 @@ input[type=text]:focus{border-color:var(--blue)}
 #qstation{font-weight:800;font-size:16px}
 #qcount{color:var(--muted);font-weight:700;font-size:14px}
 #qtext{font-size:21px;line-height:1.45;margin:10px 0 14px;font-weight:600}
-.blank{display:inline-block;min-width:70px;border-bottom:4px solid var(--accent);text-align:center;color:var(--accent);padding:0 6px;font-weight:800}
+.blank{display:inline-block;min-width:70px;border-bottom:4px solid var(--accent);text-align:center;color:#b93f08;padding:0 6px;font-weight:800}
 .opt{display:block;width:100%;text-align:left;border:2px solid var(--line);border-radius:14px;padding:13px 14px;font-size:17px;font-weight:700;background:#fff;color:var(--ink);cursor:pointer;margin-bottom:9px;line-height:1.35;font-family:inherit}
 .opt:hover{border-color:var(--blue)}
 .opt.right{background:#e8f7f0;border-color:var(--good);color:#0d6b46}
 .opt.wrong{background:#fdeceb;border-color:var(--bad);color:#a3271f}
-.opt.dim{opacity:.55}
+.opt.dim{opacity:.65}
+.opt.wrong.dim{opacity:1}
 #fb{border-radius:14px;padding:12px 14px;margin:4px 0 12px;font-size:15px;line-height:1.5;display:none}
 #fb.show{display:block}
 #fb.ok{background:#e8f7f0;color:#0d6b46}
@@ -142,13 +144,13 @@ const UNITS = {
   u5:  {name:"Unit 5",  title:"Articles", rules:[
     "Use a before a consonant sound and an before a vowel sound: a cat, an apple, a UFO, an hour.",
     "Use a / an with a singular countable noun that we mention for the first time, and with jobs: a doctor.",
-    "Use the for something specific or unique: the sun, the best student, the first time, the guitar.",
+    "Use the for something specific or unique: the sun, the best student, the first time. Use the with musical instruments: play the guitar.",
     "Use the when we talk about the same thing again: There is a new library. The library is very big.",
     "Use no article with plural and uncountable nouns in general, and before meals: Lions are dangerous. We eat lunch."
   ]},
   u7:  {name:"Unit 7",  title:"Prepositions of place and movement", rules:[
     "Place: in (inside), on (touching a surface), at (a point), under, above, behind, in front of, next to, near.",
-    "Use between for two things and among for three or more.",
+    "Use between for two or more clearly separate people or things, and among for someone or something inside a group.",
     "Movement: into / out of, onto / off, up / down, over, under, through, across, along, past.",
     "Use through when you go inside something and come out the other side: through the tunnel.",
     "Use across to go from one side to the other: across the road."
@@ -178,7 +180,7 @@ const UNITS = {
   u13: {name:"Unit 13", title:"The simple past", rules:[
     "Use the simple past for actions that finished in the past: We went to the fun fair last Saturday.",
     "Regular verbs add -ed: visited, cleaned. Many verbs are irregular: go went, have had, take took, come came, lose lost.",
-    "The past of be is was (singular) and were (plural): The weather was hot. The children were happy.",
+    "The past of be is was (I / he / she / it) and were (you / we / they): The weather was hot. The children were happy.",
     "Questions: Did + subject + base verb: Did you enjoy the film?",
     "Negatives: didn't + base verb: I didn't see him yesterday."
   ]},
@@ -186,7 +188,7 @@ const UNITS = {
     "Use the present continuous for something happening now: I am watching TV now.",
     "Form: am / is / are + verb-ing: is listening, are playing.",
     "Questions start with am / is / are: Are you eating lunch now? Is your teacher writing?",
-    "Spelling: drop the e (make making), double the consonant (swim swimming, run running).",
+    "Spelling: for most verbs ending in a silent -e, drop the e (make → making); for one-syllable verbs ending in a short vowel and one consonant, double the final consonant (swim → swimming, run → running).",
     "Use it with now, at the moment, Look! and Listen!"
   ]},
   u16: {name:"Unit 16", title:"The future forms", rules:[
@@ -206,7 +208,7 @@ const UNITS = {
   u19: {name:"Unit 19", title:"Modals", rules:[
     "can = ability and possibility; could = a polite request.",
     "may = asking for permission politely, or a possibility: May I use your pen?",
-    "must = a strong rule or law; have to / need to = something necessary, often a rule from outside.",
+    "must = a strong rule or law, or something you are sure about (She must be at home); have to / need to = something necessary, often a rule from outside.",
     "mustn't = forbidden; don't have to = not necessary.",
     "would: Would you like some juice? Would you like to come?",
     "A modal is followed by the base verb, with no to: I can swim. You mustn't run."
@@ -279,14 +281,14 @@ const Q = [
 {u:"u7",l:1,q:"There is a big clock ___ the wall of our classroom.",o:["on","in","under","between"],a:0,e:"Use “on” for something touching a surface: on the wall."},
 {u:"u7",l:1,q:"The children are running ___ the stairs to the ground floor.",o:["down","up","over","through"],a:0,e:"Use “down” for movement from a higher place to a lower one."},
 {u:"u7",l:1,q:"We walked ___ the road carefully to the other side.",o:["across","along","through","into"],a:0,e:"Use “across” to go from one side to the other."},
-{u:"u7",l:2,q:"The teacher is standing ___ the class, so we can all see her.",o:["in front of","behind","between","among"],a:0,e:"“In front of” means on the near side, facing the class."},
+{u:"u7",l:2,q:"The teacher is standing ___ the class, so we can all see her.",o:["in front of","behind","between","among"],a:0,e:"“In front of the class” means at the front of the classroom, facing the students."},
 {u:"u7",l:2,q:"The bus goes ___ the tunnel under the sea.",o:["through","across","along","over"],a:0,e:"Use “through” when you go inside something and come out the other side."},
 {u:"u7",l:2,q:"A big plane flew ___ our school. It was very high.",o:["above","under","into","between"],a:0,e:"“Above” means higher than something."},
 {u:"u7",l:2,q:"The cat jumped ___ the wall to the other side.",o:["over","into","off","down"],a:0,e:"Use “over” to go up and across something to the other side."},
 {u:"u7",l:2,q:"My uncle lives in a flat ___ the third floor.",o:["on","in","at","under"],a:0,e:"We say “on the third floor”."},
 {u:"u7",l:2,q:"The little boy hid ___ the door, so nobody could see him.",o:["behind","in front of","between","among"],a:0,e:"“Behind” means at the back of something."},
-{u:"u7",l:3,q:"The train went ___ the station without stopping.",o:["past","into","onto","among"],a:0,e:"“Past” means to go by something without stopping."},
-{u:"u7",l:3,q:"Miss Chan stood ___ the students and took a photo with them.",o:["among","between","above","into"],a:0,e:"Use “among” for a person or thing inside a group of three or more."},
+{u:"u7",l:3,q:"The train went ___ the station without stopping.",o:["past","into","onto","among"],a:0,e:"“Past” means going by something and continuing beyond it."},
+{u:"u7",l:3,q:"Miss Chan stood ___ the crowd of students and took a photo with them.",o:["among","between","above","into"],a:0,e:"Use “among” for a person inside a group: among the crowd of students."},
 {u:"u7",l:3,q:"We walked ___ the river for half an hour. The water was beside us all the time.",o:["along","across","through","over"],a:0,e:"“Along” means following the length of something."},
 {u:"u7",l:3,q:"There is a bridge ___ the river. It joins the two sides.",o:["over","among","into","off"],a:0,e:"A bridge goes “over” a river."},
 {u:"u7",l:3,q:"The mouse ran ___ the bed and came out on the other side.",o:["under","on","between","above"],a:0,e:"“Under” means below something."},
@@ -297,14 +299,14 @@ const Q = [
 {u:"u7",l:1,q:"My school is ___ the MTR station, so I can walk there in two minutes.",o:["near","between","under","across"],a:0,e:"“Near” means a short distance from something."},
 {u:"u7",l:2,q:"The cat jumped ___ the box and hid inside it.",o:["into","out of","off","across"],a:0,e:"Use “into” for movement to the inside of something."},
 {u:"u7",l:2,q:"The children climbed ___ the hill to see the view from the top.",o:["up","down","over","through"],a:0,e:"Use “up” for movement to a higher place."},
-{u:"u7",l:2,q:"The school bus stopped ___ the school gate to pick up the students.",o:["in front of","behind","between","among"],a:0,e:"“In front of” means on the near side of something."},
+{u:"u7",l:2,q:"The school bus stopped ___ the school gate to pick up the students.",o:["in front of","behind","between","among"],a:0,e:"“In front of” means at the front of something."},
 {u:"u7",l:2,q:"The ball rolled ___ the sofa, so we could not reach it.",o:["under","on","above","along"],a:0,e:"Use “under” for movement to a position below something."},
 {u:"u7",l:2,q:"We walked ___ the path until we reached the village.",o:["along","across","through","into"],a:0,e:"Use “along” for movement following the length of something."},
 {u:"u7",l:2,q:"The teacher walked ___ the classroom after the lesson and went to the staff room.",o:["out of","into","through","across"],a:0,e:"Use “out of” for movement from inside to outside."},
 {u:"u7",l:3,q:"Tim walked ___ the bakery and continued to the library next door.",o:["past","into","under","among"],a:0,e:"Use “past” for going by something and continuing."},
-{u:"u7",l:3,q:"The little stream flows ___ the village and under a small bridge.",o:["through","across","over","above"],a:0,e:"Use “through” for movement inside something from one end to the other."},
-{u:"u7",l:3,q:"She found her keys ___ the toys in the big box.",o:["among","between","across","onto"],a:0,e:"Use “among” for something inside a group of three or more."},
-{u:"u7",l:3,q:"The ferry sailed ___ the harbour to the pier on the other side.",o:["across","through","along","past"],a:0,e:"Use “across” to go from one side to the other."},
+{u:"u7",l:3,q:"The little stream flows ___ the village and under a small bridge.",o:["through","onto","over","above"],a:0,e:"Use “through” for movement inside something from one end to the other."},
+{u:"u7",l:3,q:"She found her keys ___ the jumble of toys in the big box.",o:["among","between","across","onto"],a:0,e:"Use “among” for something inside a mixed group: among the jumble of toys."},
+{u:"u7",l:3,q:"The ferry sailed ___ the harbour to the pier on the other side.",o:["across","under","onto","into"],a:0,e:"Use “across” to go from one side to the other."},
 {u:"u7",l:3,q:"The cat jumped ___ the kitchen table and started eating the fish.",o:["onto","off","into","under"],a:0,e:"Use “onto” for movement to a position on top of a surface."},
 
 /* ---------- Unit 8: prepositions of time ---------- */
@@ -312,14 +314,14 @@ const Q = [
 {u:"u8",l:1,q:"We wear our school uniform ___ Monday.",o:["at","in","on","during"],a:2,e:"Use “on” with days of the week."},
 {u:"u8",l:1,q:"My birthday is ___ August.",o:["at","in","on","during"],a:1,e:"Use “in” with months."},
 {u:"u8",l:1,q:"I do my homework ___ the evening.",o:["at","in","on","during"],a:1,e:"Use “in” with parts of the day: in the morning, in the afternoon, in the evening."},
-{u:"u8",l:1,q:"We eat lunch ___ lunchtime.",o:["at","in","on","during"],a:0,e:"Use “at” with mealtimes: at lunchtime, at breakfast."},
+{u:"u8",l:1,q:"We eat lunch ___ lunchtime.",o:["at","in","on","since"],a:0,e:"Use “at” with mealtimes: at lunchtime, at breakfast."},
 {u:"u8",l:2,q:"Our English lesson is ___ Tuesday morning.",o:["at","in","on","during"],a:2,e:"When a part of the day belongs to a named day, use “on”: on Tuesday morning."},
 {u:"u8",l:2,q:"The school trip is ___ the 3rd of July.",o:["at","in","on","during"],a:2,e:"Use “on” with dates."},
-{u:"u8",l:2,q:"I love reading ___ the weekend.",o:["at","in","on","during"],a:0,e:"Your book teaches “at the weekend”."},
-{u:"u8",l:2,q:"The library is closed ___ public holidays.",o:["at","in","on","during"],a:2,e:"Use “on” with special days: on public holidays, on Sports Day."},
+{u:"u8",l:2,q:"I love reading ___ the weekend. Use British English.",o:["at","in","on","since"],a:0,e:"In British English, use “at the weekend”; American English often uses “on the weekend”."},
+{u:"u8",l:2,q:"The library is closed ___ public holidays.",o:["at","in","on","since"],a:2,e:"Use “on” with special days: on public holidays, on Sports Day."},
 {u:"u8",l:2,q:"My dad wakes me up ___ dawn.",o:["at","in","on","during"],a:0,e:"“At dawn” is a fixed phrase, like at noon and at night."},
-{u:"u8",l:3,q:"I drank a lot of water ___ the football match.",o:["at","in","on","during"],a:3,e:"Use “during” with an event that lasts for a while."},
-{u:"u8",l:3,q:"We visited the museum ___ the summer holidays.",o:["at","in","on","during"],a:3,e:"Use “during” with a period of time."},
+{u:"u8",l:3,q:"I drank a lot of water ___ the football match.",o:["since","from","on","during"],a:3,e:"Use “during” with an event that lasts for a while."},
+{u:"u8",l:3,q:"We visited the museum ___ the summer holidays.",o:["at","since","on","during"],a:3,e:"Use “during” with a period of time."},
 {u:"u8",l:3,q:"This book was published ___ 2021.",o:["at","in","on","during"],a:1,e:"Use “in” with years."},
 {u:"u8",l:3,q:"The museum shows what Hong Kong was like ___ the 1960s.",o:["at","in","on","during"],a:1,e:"Use “in” with decades: in the 1960s."},
 {u:"u8",l:3,q:"It is 6:45 p.m. The shop closes ___ 15 minutes.",o:["at","in","on","during"],a:1,e:"Use “in” for a period of time from now: closing in 15 minutes."},
@@ -332,14 +334,14 @@ const Q = [
 {u:"u8",l:2,q:"The drama club meets ___ the afternoon every Friday.",o:["at","in","on","during"],a:1,e:"Use “in” with parts of the day: in the afternoon."},
 {u:"u8",l:2,q:"My brother started secondary school ___ 2024.",o:["at","in","on","during"],a:1,e:"Use “in” with years: in 2024."},
 {u:"u8",l:2,q:"The concert will be held ___ the 12th of May.",o:["at","in","on","during"],a:2,e:"Use “on” with dates: on the 12th of May."},
-{u:"u8",l:2,q:"The shop is very busy ___ Christmas Eve.",o:["at","in","on","during"],a:2,e:"Use “on” with a special day: on Christmas Eve."},
-{u:"u8",l:2,q:"Please turn off your mobile phone ___ the film.",o:["at","in","on","during"],a:3,e:"Use “during” with an event that lasts for a while."},
+{u:"u8",l:2,q:"The shop is very busy ___ Christmas Eve.",o:["at","in","on","since"],a:2,e:"Use “on” with a special day: on Christmas Eve."},
+{u:"u8",l:2,q:"Please turn off your mobile phone ___ the film.",o:["since","from","on","during"],a:3,e:"Use “during” with an event that lasts for a while."},
 {u:"u8",l:3,q:"The last train departs ___ midnight.",o:["at","in","on","during"],a:0,e:"Use “at” with midnight: at midnight."},
 {u:"u8",l:3,q:"My parents got married ___ 2005.",o:["at","in","on","during"],a:1,e:"Use “in” with years: in 2005."},
 {u:"u8",l:3,q:"Hurry up! The train leaves ___ ten minutes.",o:["at","in","on","during"],a:1,e:"Use “in” for a period of time from now: in ten minutes."},
 {u:"u8",l:3,q:"Our lessons finish ___ 3:30 p.m. every day.",o:["at","in","on","during"],a:0,e:"Use “at” with clock times: at 3:30 p.m."},
 {u:"u8",l:3,q:"My birthday this year falls ___ a Saturday.",o:["at","in","on","during"],a:2,e:"Use “on” with days of the week, even when there is an adjective: on a Saturday."},
-{u:"u8",l:3,q:"The students were very quiet ___ the examination.",o:["at","in","on","during"],a:3,e:"Use “during” with an event that lasts for a while."},
+{u:"u8",l:3,q:"The students were very quiet ___ the examination.",o:["since","from","on","during"],a:3,e:"Use “during” with an event that lasts for a while."},
 
 /* ---------- Unit 11: adverbs of time and frequency ---------- */
 {u:"u11",l:1,q:"I ___ go hiking with my family. We go every Sunday.",o:["always","never","seldom","hardly ever"],a:0,e:"“Always” means every time."},
@@ -388,7 +390,7 @@ const Q = [
 {u:"u12",l:2,q:"The students ___ wear a uniform on Saturdays.",o:["don't","doesn't","aren't","not"],a:0,e:"With a plural subject, the negative is don't + base verb."},
 {u:"u12",l:3,q:"Which sentence is correct?",o:["She don't like cheese.","She doesn't like cheese.","She doesn't likes cheese.","She not like cheese."],a:1,e:"With she, the negative is doesn't + base verb."},
 {u:"u12",l:3,q:"Which sentence is correct?",o:["Does he lives in Kowloon?","Does he live in Kowloon?","Do he live in Kowloon?","Is he live in Kowloon?"],a:1,e:"After does, use the base verb: Does he live in Kowloon?"},
-{u:"u12",l:3,q:"My brother ___ to bed at ten o'clock every night.",o:["goes","go","going","gone"],a:0,e:"Verbs ending in -o take -es: goes."},
+{u:"u12",l:3,q:"My brother ___ to bed at ten o'clock every night.",o:["goes","go","going","gone"],a:0,e:"With he / she / it, go becomes goes: My brother goes to bed at ten o'clock."},
 {u:"u12",l:3,q:"___ your friends walk to school?",o:["Do","Does","Is","Are"],a:0,e:"Questions with a plural subject use do + base verb."},
 {u:"u12",l:3,q:"Tom always ___ his teeth before breakfast.",o:["brushes","brush","brushing","brushed"],a:0,e:"Verbs ending in -sh take -es: brushes."},
 {u:"u12",l:3,q:"The school bus ___ at 7:40 every morning.",o:["leaves","leave","leaving","left"],a:0,e:"We use the simple present for timetables: leaves."},
@@ -435,10 +437,10 @@ const Q = [
 {u:"u13",l:2,q:"It ___ heavily last night, so the road was wet this morning.",o:["rained","rain","rains","raining"],a:0,e:"Regular verbs take -ed: rained."},
 {u:"u13",l:2,q:"The students ___ their projects to the teacher yesterday.",o:["gave","give","gives","giving"],a:0,e:"“Give” is irregular: the past form is gave."},
 {u:"u13",l:2,q:"She ___ a beautiful dress for the party last week.",o:["wore","wear","wears","wearing"],a:0,e:"“Wear” is irregular: the past form is wore."},
-{u:"u13",l:2,q:"We ___ go to the beach because of the rain.",o:["didn't","don't","doesn't","wasn't"],a:0,e:"Past simple negatives use didn't + base verb."},
+{u:"u13",l:2,q:"We ___ go to the beach yesterday because of the rain.",o:["didn't","don't","doesn't","wasn't"],a:0,e:"Past simple negatives use didn't + base verb."},
 {u:"u13",l:3,q:"The children ___ a sandcastle on the beach last Sunday.",o:["built","build","builds","building"],a:0,e:"“Build” is irregular: the past form is built."},
 {u:"u13",l:3,q:"My aunt ___ some snacks for the picnic yesterday.",o:["brought","bring","brings","bringing"],a:0,e:"“Bring” is irregular: the past form is brought."},
-{u:"u13",l:3,q:"They ___ a lot of photos at the peak last week.",o:["took","take","takes","taking"],a:0,e:"“Take” is irregular: the past form is took."},
+{u:"u13",l:3,q:"They ___ a lot of photos at the Peak last week.",o:["took","take","takes","taking"],a:0,e:"“Take” is irregular: the past form is took."},
 {u:"u13",l:3,q:"The boy ___ his glasses, so he could not see the board.",o:["broke","break","breaks","breaking"],a:0,e:"“Break” is irregular: the past form is broke."},
 {u:"u13",l:3,q:"Which sentence uses the simple past correctly?",o:["She didn't went to school yesterday.","She didn't go to school yesterday.","She doesn't went to school yesterday.","She not go to school yesterday."],a:1,e:"After didn't, use the base verb: didn't go."},
 {u:"u13",l:3,q:"Which past simple question is correct?",o:["Were she at home last night?","Was she at home last night?","Did she at home last night?","Was she be at home last night?"],a:1,e:"With a singular subject, the past question of be uses was: Was she...?"},
@@ -455,8 +457,8 @@ const Q = [
 {u:"u14",l:2,q:"We ___ to the library at the moment.",o:["are walking","are walk","walk","walks"],a:0,e:"The verb needs -ing: are walking."},
 {u:"u14",l:2,q:"Listen! Someone ___ the piano.",o:["is playing","plays","play","playing"],a:0,e:"“Listen!” tells you it is happening now: is playing."},
 {u:"u14",l:3,q:"Which sentence is correct?",o:["I am watch TV now.","I am watching TV now.","I watching TV now.","I is watching TV now."],a:1,e:"Present continuous = am / is / are + verb-ing."},
-{u:"u14",l:3,q:"Which sentence is correct?",o:["She is makeing a cake.","She is making a cake.","She making a cake.","She are making a cake."],a:1,e:"When a verb ends in -e, we drop the e: make → making."},
-{u:"u14",l:3,q:"The boys ___ in the pool at the moment.",o:["are swimming","are swiming","swim","swims"],a:0,e:"For a short vowel and one consonant, we double the consonant: swim → swimming."},
+{u:"u14",l:3,q:"Which sentence is correct?",o:["She is makeing a cake.","She is making a cake.","She making a cake.","She are making a cake."],a:1,e:"For most verbs ending in a silent -e, drop the e before adding -ing: make → making."},
+{u:"u14",l:3,q:"The boys ___ in the pool at the moment.",o:["are swimming","are swiming","swim","swims"],a:0,e:"For a one-syllable verb ending in a short vowel and one consonant, double the final consonant: swim → swimming."},
 {u:"u14",l:3,q:"___ the students doing their homework now?",o:["Are","Is","Do","Did"],a:0,e:"Questions start with am / is / are: Are the students doing...?"},
 {u:"u14",l:3,q:"Be quiet! The baby ___.",o:["is sleeping","sleeps","sleep","slept"],a:0,e:"It is happening right now: is sleeping."},
 {u:"u14",l:3,q:"My sister ___ a book. Don't talk to her now.",o:["is reading","reads","read","reading"],a:0,e:"It is happening now, so we need is + verb-ing."},
@@ -470,12 +472,12 @@ const Q = [
 {u:"u14",l:2,q:"What ___ you doing now?",o:["are","is","do","does"],a:0,e:"Present continuous questions start with am / is / are, and “you” takes are."},
 {u:"u14",l:2,q:"Listen! The baby ___ in the next room.",o:["is crying","are crying","cries","cry"],a:0,e:"“Listen!” tells us it is happening now: is crying."},
 {u:"u14",l:2,q:"My brother ___ a shower at the moment, so please wait.",o:["is having","are having","has","have"],a:0,e:"Use the present continuous with “at the moment”: is having."},
-{u:"u14",l:3,q:"Look! The dog ___ after the ball.",o:["is running","are running","is runing","runs"],a:0,e:"For a short vowel and one consonant, we double the consonant: run → running."},
-{u:"u14",l:3,q:"My grandparents ___ in the garden at the moment.",o:["are digging","is digging","are diging","dig"],a:0,e:"For a short vowel and one consonant, we double the consonant: dig → digging."},
-{u:"u14",l:3,q:"John ___ a letter to his pen friend now.",o:["is writing","are writing","is writeing","writes"],a:0,e:"For a verb ending in -e, drop the e before -ing: write → writing."},
+{u:"u14",l:3,q:"Look! The dog ___ after the ball.",o:["is running","are running","is runing","runs"],a:0,e:"For a one-syllable verb ending in a short vowel and one consonant, double the final consonant: run → running."},
+{u:"u14",l:3,q:"My grandparents ___ in the garden at the moment.",o:["are digging","is digging","are diging","dig"],a:0,e:"For a one-syllable verb ending in a short vowel and one consonant, double the final consonant: dig → digging."},
+{u:"u14",l:3,q:"John ___ a letter to his pen friend now.",o:["is writing","are writing","is writeing","writes"],a:0,e:"For most verbs ending in a silent -e, drop the e before adding -ing: write → writing."},
 {u:"u14",l:3,q:"The art club members ___ the noticeboard at the moment.",o:["are painting","is painting","are paint","paints"],a:0,e:"With a plural subject, we use are + verb-ing: are painting."},
 {u:"u14",l:3,q:"Which sentence uses the present continuous correctly?",o:["They is watching a film now.","They are watching a film now.","They are watch a film now.","They watching a film now."],a:1,e:"With “they”, use are + verb-ing: are watching."},
-{u:"u14",l:3,q:"Which sentence has the correct spelling of the -ing form?",o:["He is writeing a letter.","He is writing a letter.","He is writting a letter.","He is writed a letter."],a:1,e:"When a verb ends in -e, drop the e before adding -ing: writing."},
+{u:"u14",l:3,q:"Which sentence has the correct spelling of the -ing form?",o:["He is writeing a letter.","He is writing a letter.","He is writting a letter.","He is writed a letter."],a:1,e:"For most verbs ending in a silent -e, drop the e before adding -ing: write → writing."},
 
 /* ---------- Unit 16: the future forms ---------- */
 {u:"u16",l:1,q:"We are going to be late. Miss Li ___ be angry.",o:["will","was","did","has"],a:0,e:"Use will + base verb for a prediction: I think Miss Li will be angry."},
@@ -484,15 +486,15 @@ const Q = [
 {u:"u16",l:1,q:"I ___ be twelve years old next month.",o:["will","was","did","have"],a:0,e:"Use will for a fact about the future."},
 {u:"u16",l:1,q:"'I am hungry.' 'I ___ make you a sandwich.'",o:["will","was","did","have"],a:0,e:"Use will for a decision made at the moment of speaking."},
 {u:"u16",l:2,q:"The next ferry ___ at 9:30 a.m. It is on the timetable.",o:["leaves","will leave","is going to leave","left"],a:0,e:"We use the simple present for timetables."},
-{u:"u16",l:2,q:"We ___ visiting the fishing village at 10:30 a.m. tomorrow. It is in the plan.",o:["are","will","do","did"],a:0,e:"Use the present continuous for a fixed plan with a time."},
+{u:"u16",l:2,q:"We ___ visiting the fishing village at 10:30 a.m. tomorrow. It is part of the plan.",o:["are","will","do","did"],a:0,e:"Use the present continuous for a fixed plan with a time."},
 {u:"u16",l:2,q:"___ the ferry be late?",o:["Will","Is","Does","Did"],a:0,e:"Questions with will put will first: Will + subject + base verb."},
 {u:"u16",l:2,q:"I ___ not going to eat spicy food. I don't like it.",o:["am","will","do","did"],a:0,e:"Be going to needs the verb be: I am not going to eat."},
 {u:"u16",l:2,q:"I promise I ___ not be late tomorrow.",o:["will","am","do","did"],a:0,e:"Use will for a promise."},
 {u:"u16",l:3,q:"Which sentence is correct?",o:["We will going to visit the museum.","We are going to visit the museum.","We going to visit the museum.","We are going visit the museum."],a:1,e:"Be going to = am / is / are + going to + base verb."},
 {u:"u16",l:3,q:"Which sentence is correct?",o:["I will not be late tomorrow.","I will not am late tomorrow.","I am not will be late tomorrow.","I not will be late tomorrow."],a:0,e:"Negative with will: will not (won't) + base verb."},
 {u:"u16",l:3,q:"Are you going to buy some snacks? Yes, ___.",o:["I am","I will","I do","I did"],a:0,e:"Short answers repeat the verb of the question: Yes, I am."},
-{u:"u16",l:3,q:"Does the show start at 6 p.m.? No, it doesn't. It ___ at 6:30 p.m.",o:["starts","will start","is starting","started"],a:0,e:"Show times come from a timetable, so we use the simple present."},
-{u:"u16",l:3,q:"We ___ the 9 a.m. ferry tomorrow. The tickets are booked.",o:["are taking","take","took","taking"],a:0,e:"Use the present continuous for a fixed arrangement with a time."},
+{u:"u16",l:3,q:"Does the show start at 6 p.m.? No, it doesn't. It ___ at 6:30 p.m. according to the timetable.",o:["starts","start","starting","started"],a:0,e:"We use the simple present for a show time on a timetable: starts."},
+{u:"u16",l:3,q:"We ___ the 9 a.m. ferry tomorrow. The tickets are booked.",o:["are taking","takes","took","taking"],a:0,e:"Use the present continuous for a fixed arrangement with a time."},
 {u:"u16",l:3,q:"Miss Chan thinks the trip ___ be fun.",o:["will","is","does","did"],a:0,e:"Use will for a guess about the future."},
 {u:"u16",l:1,q:"That driver is going too fast. There ___ be an accident.",o:["is going to","are going to","was","were"],a:0,e:"Use be going to for something you can see is going to happen."},
 {u:"u16",l:1,q:"I have saved enough money. I ___ buy a new bicycle next week.",o:["am going to","was","did","is"],a:0,e:"Use be going to for a plan you have already decided."},
@@ -507,7 +509,7 @@ const Q = [
 {u:"u16",l:3,q:"Which sentence uses the future form correctly?",o:["We will to visit the museum tomorrow.","We will visit the museum tomorrow.","We will visiting the museum tomorrow.","We will visited the museum tomorrow."],a:1,e:"Will is followed by the base verb: will visit."},
 {u:"u16",l:3,q:"Is your sister going to take part in the singing contest? Yes, she ___.",o:["is","will","does","did"],a:0,e:"Short answers repeat the verb of the question: Yes, she is."},
 {u:"u16",l:3,q:"Our flight ___ at 10:20 a.m., so we must be at the airport early.",o:["takes off","take off","is take off","took off"],a:0,e:"We use the simple present for timetables: takes off."},
-{u:"u16",l:3,q:"The drama club ___ performing at the school hall this Friday evening.",o:["is","are","will","do"],a:0,e:"Use the present continuous for a fixed arrangement with a time: is performing."},
+{u:"u16",l:3,q:"The drama club members ___ performing at the school hall this Friday evening.",o:["is","are","will","do"],a:1,e:"With the plural subject “members”, use are + verb-ing for a fixed arrangement: are performing."},
 {u:"u16",l:3,q:"Miss Ho thinks our class ___ win the singing contest.",o:["will","is","does","did"],a:0,e:"Use will for a guess about the future."},
 {u:"u16",l:3,q:"We ___ not going to stay at a hotel. We will camp.",o:["are","is","am","do"],a:0,e:"Be going to needs the correct form of be: We are not going to stay."},
 
@@ -537,7 +539,7 @@ const Q = [
 {u:"u17",l:2,q:"___ is this storybook? It is 80 dollars.",o:["How much","How many","How long","How often"],a:0,e:"We ask “How much” about a price."},
 {u:"u17",l:2,q:"___ do you visit your grandparents? Every Sunday.",o:["How often","How long","How many","How much"],a:0,e:"We ask “How often” about how many times something happens."},
 {u:"u17",l:2,q:"___ is the summer holiday? It is about eight weeks.",o:["How long","How many","How much","How often"],a:0,e:"We ask “How long” about a length of time."},
-{u:"u17",l:2,q:"___ turn is it to clean the board? It is Tom's turn.",o:["Whose","Who","What","Where"],a:0,e:"We ask “Whose” about the owner of something."},
+{u:"u17",l:2,q:"___ turn is it to clean the board? It is Tom's turn.",o:["Whose","Who","What","Where"],a:0,e:"We ask “Whose turn” to find out which person should do something next."},
 {u:"u17",l:2,q:"___ do you spell your surname? M-A-K.",o:["How","What","Who","When"],a:0,e:"We ask “How” about the way something is done."},
 {u:"u17",l:3,q:"___ of the two dresses do you prefer, the blue one or the pink one?",o:["Which","Who","Whose","How"],a:0,e:"We ask “Which” when we choose from a small number of things."},
 {u:"u17",l:3,q:"___ did you buy those trainers? I bought them at the sports shop.",o:["Where","What","Who","When"],a:0,e:"Past simple questions use did + base verb: Where did you buy...?"},
@@ -550,7 +552,7 @@ const Q = [
 {u:"u19",l:1,q:"I ___ swim. I learned when I was six.",o:["can","must","would","may"],a:0,e:"Use “can” for ability."},
 {u:"u19",l:1,q:"You ___ wear a seat belt. It is the law.",o:["must","can","would","may"],a:0,e:"Use “must” for a strong rule or a law."},
 {u:"u19",l:1,q:"___ you help me carry this box, please?",o:["Could","Must","Should to","May to"],a:0,e:"Use “could” for a polite request."},
-{u:"u19",l:1,q:"Students ___ run in the corridor. It is dangerous.",o:["mustn't","can","may","would"],a:0,e:"“Mustn't” means it is forbidden."},
+{u:"u19",l:1,q:"Students ___ run in the corridor. The school rule says no running.",o:["mustn't","can","may","would"],a:0,e:"“Mustn't” means it is forbidden."},
 {u:"u19",l:1,q:"It is Sunday tomorrow, so we ___ get up early.",o:["don't have to","mustn't","can't","wouldn't"],a:0,e:"“Don't have to” means it is not necessary."},
 {u:"u19",l:2,q:"___ I use your pen, please?",o:["May","Must","Would","Should"],a:0,e:"Use “may” to ask for permission politely."},
 {u:"u19",l:2,q:"You ___ bring your own pen. The school provides one.",o:["don't have to","mustn't","can't","may not"],a:0,e:"It is not necessary, but it is not forbidden: don't have to."},
@@ -679,6 +681,11 @@ const Q = [
 
 <div id="lock" class="overlay">
   <div class="card">
+    <div class="qtools">
+      <button class="ib" id="bLockHelp" title="Grammar help" aria-label="Grammar help">?</button>
+      <button class="ib" id="bLockSound" title="Sound on or off" aria-label="Sound on or off">&#128266;</button>
+      <button class="ib" id="bLockFinish" title="Finish now" aria-label="Finish now">&#9209;</button>
+    </div>
     <div class="scene">
       <div class="emo" id="lEmo"></div>
       <div class="ttl" id="lTitle"></div>
@@ -692,6 +699,11 @@ const Q = [
 
 <div id="quiz" class="overlay">
   <div class="card">
+    <div class="qtools">
+      <button class="ib" id="bQuizHelp" title="Grammar help" aria-label="Grammar help">?</button>
+      <button class="ib" id="bQuizSound" title="Sound on or off" aria-label="Sound on or off">&#128266;</button>
+      <button class="ib" id="bQuizFinish" title="Finish now" aria-label="Finish now">&#9209;</button>
+    </div>
     <div id="qhead"><div id="qstation"></div><div id="qcount"></div></div>
     <div class="progress"><i id="qbar"></i></div>
     <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:2px">
@@ -1102,11 +1114,17 @@ var KEYMAP = {
 };
 var mode = "title";
 var S = null, timerId = null;
+function isTextField(el) {
+  if (!el || el.nodeType !== 1) return false;
+  var tag = el.tagName;
+  return tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT" || el.isContentEditable === true;
+}
 window.addEventListener("keydown", function (e) {
   if (document.activeElement === $("nameIn") || document.activeElement === $("clsIn")) {
     if (e.key === "Enter") startGame();
     return;
   }
+  if (isTextField(e.target) || isTextField(document.activeElement)) return;
   var k = KEYMAP[e.code];
   if (k) { input[k] = true; e.preventDefault(); return; }
   if (mode === "quiz") {
@@ -1639,7 +1657,8 @@ function toggleHelp(on) {
 }
 function toggleSound() {
   muted = !muted;
-  $("bSound").innerHTML = muted ? "&#128263;" : "&#128266;";
+  var icon = muted ? "&#128263;" : "&#128266;";
+  ["bSound", "bLockSound", "bQuizSound"].forEach(function (id) { $(id).innerHTML = icon; });
 }
 
 /* ---------- buttons ---------- */
@@ -1662,6 +1681,9 @@ $("bFinish").onclick = function () {
   if (!S || S.finished) return;
   if (window.confirm("Finish the game now and see your stats?")) finish(false);
 };
+$("bLockHelp").onclick = $("bQuizHelp").onclick = function () { toggleHelp(); };
+$("bLockSound").onclick = $("bQuizSound").onclick = toggleSound;
+$("bLockFinish").onclick = $("bQuizFinish").onclick = $("bFinish").onclick;
 
 /* ---------- particles ---------- */
 var bits = [];
