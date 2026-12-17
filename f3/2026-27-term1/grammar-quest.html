@@ -92,6 +92,22 @@ button{font:inherit;cursor:pointer;border:0;border-radius:14px;padding:14px 16px
 #toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#111;color:#fff;padding:10px 16px;border-radius:999px;font-size:14px;opacity:0;pointer-events:none;transition:opacity .25s}
 #toast.on{opacity:.95}
 svg.radar{width:100%;height:auto;max-width:340px;display:block;margin:0 auto}
+.overlay{position:fixed;inset:0;display:none;align-items:flex-start;justify-content:center;background:rgba(15,20,51,.62);z-index:30;padding:14px;overflow:auto;-webkit-overflow-scrolling:touch}
+.overlay.show{display:flex}
+.overlay .card{width:100%;max-width:520px;margin:auto}
+.rev-topics{display:flex;flex-direction:column;gap:8px;margin:12px 0}
+.rev-topic{display:flex;align-items:center;gap:10px;width:100%;min-height:52px;text-align:left;background:#fff;border:2px solid var(--line);border-radius:14px;padding:10px 12px;font-size:16px;font-weight:700;color:var(--ink);line-height:1.3}
+.rev-topic:hover{border-color:var(--brand)}
+.rev-topic:focus-visible{outline:3px solid var(--brand);outline-offset:2px}
+.rev-topic .box{flex:0 0 24px;width:24px;height:24px;border-radius:7px;border:2px solid var(--brand);display:flex;align-items:center;justify-content:center;font-size:15px;line-height:1;color:#fff;background:#fff}
+.rev-topic[aria-pressed="true"]{border-color:var(--brand);box-shadow:inset 0 0 0 1px var(--brand)}
+.rev-topic[aria-pressed="true"] .box{background:var(--brand)}
+.rev-topic .topic-note{font-size:13px;font-weight:600;color:#4b5563}
+.rev-this{width:auto;min-height:44px;padding:10px 14px;margin-top:6px}
+.rev-count{font-size:14px;font-weight:700;color:var(--muted);margin:0 0 6px}
+.rev-progress{text-align:center;margin:10px 0 4px;font-weight:700;color:var(--ink)}
+.rev-progress p{margin:3px 0;font-size:15px;line-height:1.45}
+#rev-rules>summary{min-height:44px;padding:14px 0;line-height:16px;box-sizing:border-box}
 </style>
 </head>
 <body>
@@ -161,6 +177,7 @@ svg.radar{width:100%;height:auto;max-width:340px;display:block;margin:0 auto}
     <input type="text" id="cls" placeholder="e.g. 3A" autocomplete="off">
     <p class="muted small" id="start-err" style="color:var(--bad);display:none">Please type your name and class first.</p>
     <button class="btn" id="btn-start" style="margin-top:6px">Start the quest</button>
+    <button class="btn alt" id="btn-revise-start" style="margin-top:10px">Revise by topic</button>
 
   </section>
 
@@ -176,47 +193,70 @@ svg.radar{width:100%;height:auto;max-width:340px;display:block;margin:0 auto}
   </section>
 
   <section class="card hide" id="s-question">
-    <div class="progress"><i id="qbar"></i></div>
+    <div class="rev-count hide" id="qcount"></div>
+    <div class="progress" id="qbarWrap"><i id="qbar"></i></div>
     <div style="display:flex;align-items:center;gap:8px;margin-bottom:4px">
       <span class="badge" id="q-unit"></span>
       <span class="badge" id="q-level"></span>
       <span class="muted small" id="q-adapt" style="margin-left:auto"></span>
     </div>
-    <div class="qtext" id="q-text"></div>
+    <details class="help hide" id="rev-rules"><summary>Unit rules</summary><ul id="rev-rules-list"></ul></details>
+    <div class="qtext" id="q-text" tabindex="-1" aria-describedby="qcount"></div>
     <div id="q-opts"></div>
     <div id="q-fb"></div>
     <button class="btn hide" id="btn-next">Next</button>
+    <button class="btn ghost hide" id="btn-rev-finish" style="margin-top:10px">Finish and see my summary</button>
   </section>
 
   <section class="card hide" id="s-end">
     <div class="center">
       <div class="scene s5" style="margin-bottom:10px">
         <div class="emo">&#127873;</div>
-        <div class="ttl">The capsule is open!</div>
+        <div class="ttl" id="end-title" tabindex="-1">The capsule is open!</div>
         <div class="sub" id="end-sub"></div>
       </div>
       <div class="rank" id="end-rank"></div>
       <p class="muted" id="end-line"></p>
     </div>
+    <div id="revProgress" class="rev-progress hide"></div>
     <div id="radar-wrap"></div>
     <div class="stats" id="end-stats"></div>
     <div id="end-todo"></div>
     <div id="end-miss"></div>
-    <hr style="border:0;border-top:2px solid var(--line);margin:14px 0">
-    <h2>Send your result to your teacher</h2>
-    <p class="muted small">Tap the button below. If it does not work, copy the code and show it to your teacher.</p>
-    <button class="btn" id="btn-send">Send my result</button>
-    <p class="muted small" id="send-msg" style="margin-top:8px"></p>
-    <label for="code">Your result code</label>
-    <div class="code" id="code"></div>
-    <p class="muted small">The code reads: class | name | five scores | accuracy | correct out of total | seconds used.</p>
-    <div class="row">
-      <button class="btn alt" id="btn-copy">Copy code</button>
-      <button class="btn alt" id="btn-save">Save as file</button>
+    <div id="end-handin">
+      <hr style="border:0;border-top:2px solid var(--line);margin:14px 0">
+      <h2>Send your result to your teacher</h2>
+      <p class="muted small">Tap the button below. If it does not work, copy the code and show it to your teacher.</p>
+      <button class="btn" id="btn-send">Send my result</button>
+      <p class="muted small" id="send-msg" style="margin-top:8px"></p>
+      <label for="code">Your result code</label>
+      <div class="code" id="code"></div>
+      <p class="muted small">The code reads: class | name | five scores | accuracy | correct out of total | seconds used.</p>
+      <div class="row">
+        <button class="btn alt" id="btn-copy">Copy code</button>
+        <button class="btn alt" id="btn-save">Save as file</button>
+      </div>
     </div>
     <button class="btn ghost" id="btn-again" style="margin-top:12px">Play again</button>
-    <a class="btn ghost" href="index.html" style="display:block;text-align:center;margin-top:10px;text-decoration:none">Back to First Term Exam materials</a>
+    <button class="btn alt" id="btn-revise-end" style="margin-top:10px">Revise by topic</button>
+    <a class="btn ghost" id="end-home" href="index.html" style="display:block;text-align:center;margin-top:10px;text-decoration:none">Back to First Term Exam materials</a>
+    <div id="rev-actions" class="hide">
+      <button class="btn" id="rev-again" style="margin-top:12px">Revise again</button>
+      <button class="btn alt" id="rev-pick-topics" style="margin-top:10px">Pick other topics</button>
+      <button class="btn ghost" id="rev-back-result" style="margin-top:10px">Back to my test result</button>
+      <button class="btn ghost" id="rev-back-start" style="margin-top:10px">Back to the start</button>
+    </div>
   </section>
+</div>
+<div id="rev-picker" class="overlay" role="dialog" aria-modal="true" aria-labelledby="rev-picker-title">
+  <div class="card">
+    <h2 id="rev-picker-title">Choose topics to revise</h2>
+    <p class="muted">Pick one or more topics. There is no clock in revision.</p>
+    <div class="rev-topics" id="rev-topics"></div>
+    <p class="small" id="rev-pick-err" role="alert" style="color:var(--bad);display:none;margin:0 0 8px">Tick at least one topic</p>
+    <button class="btn" id="rev-start">Start revision</button>
+    <button class="btn ghost" id="rev-pick-back" style="margin-top:10px">Back</button>
+  </div>
 </div>
 <div id="toast"></div>
 
@@ -237,6 +277,7 @@ svg.radar{width:100%;height:auto;max-width:340px;display:block;margin:0 auto}
 const CONFIG = {
   GAME_SECONDS: 600,
   PER_CHAPTER: 4,
+  REVISE_COUNT: 10,
   SUBMIT_URL: "",
   FORM_URL: ""
 };
@@ -581,6 +622,7 @@ const Q = [
 /* ================= ENGINE ================= */
 const $ = id => document.getElementById(id);
 let S = null, timerId = null;
+let testS = null, pickerSource = "title", pickerOpener = null;
 
 const SHUF = a => {
   const b = a.slice();
@@ -647,7 +689,7 @@ function startGame(){
 }
 
 function tick(){
-  if(!S || S.finished) return;
+  if(!S || S.finished || S.rev) return;
   S.timeLeft--;
   $("hud-time").textContent = fmt(Math.max(0, S.timeLeft));
   $("hud-time").classList.toggle("low", S.timeLeft <= 60);
@@ -710,9 +752,26 @@ function nextQuestion(){
 }
 
 function renderQuestion(q){
-  $("qnum").textContent = S.asked;
+  $("qnum").textContent = S.rev ? S.revNewAnswered : S.asked;
   $("streak").textContent = S.streak;
   const u = UNITS[q.u];
+  if(S.rev){
+    const kind = S.currentRev ? S.currentRev.kind : "new";
+    $("qcount").classList.remove("hide");
+    $("qcount").setAttribute("aria-live", "polite");
+    $("qcount").textContent = kind === "retry" ? "Try again" : (kind === "new" ? "Question " + S.revNewCount + " of " + CONFIG.REVISE_COUNT : "Review question");
+    const rl = $("rev-rules-list"); rl.innerHTML = "";
+    u.rules.forEach(r => { const li = document.createElement("li"); li.textContent = r; rl.appendChild(li); });
+    $("rev-rules").open = false;
+    $("rev-rules").classList.remove("hide");
+    $("btn-rev-finish").classList.remove("hide");
+  } else {
+    $("qcount").removeAttribute("aria-live");
+    $("qcount").textContent = "";
+    $("qcount").classList.add("hide");
+    $("rev-rules").classList.add("hide");
+    $("btn-rev-finish").classList.add("hide");
+  }
   $("q-unit").textContent = u.name + " · " + u.title;
   const lv = $("q-level"); lv.className = "badge l" + q.l;
   lv.textContent = q.l === 1 ? "Level 1 · easy" : (q.l === 2 ? "Level 2 · medium" : "Level 3 · hard");
@@ -736,9 +795,22 @@ function renderQuestion(q){
   });
   $("q-fb").innerHTML = "";
   $("btn-next").classList.add("hide");
-  const total = CHAPTERS.length * CONFIG.PER_CHAPTER;
-  $("qbar").style.width = Math.min(100, Math.round(S.asked / total * 100)) + "%";
+  const pw = $("qbarWrap");
+  if(S.rev){
+    $("qbar").style.width = Math.min(100, Math.round(S.revNewAnswered / CONFIG.REVISE_COUNT * 100)) + "%";
+    pw.setAttribute("role", "progressbar");
+    pw.setAttribute("aria-label", "Revision progress");
+    pw.setAttribute("aria-valuemin", "0");
+    pw.setAttribute("aria-valuemax", String(CONFIG.REVISE_COUNT));
+    pw.setAttribute("aria-valuenow", String(S.revNewAnswered));
+    pw.setAttribute("aria-valuetext", S.revNewAnswered + " of " + CONFIG.REVISE_COUNT + " new questions answered");
+  } else {
+    const total = CHAPTERS.length * CONFIG.PER_CHAPTER;
+    $("qbar").style.width = Math.min(100, Math.round(S.asked / total * 100)) + "%";
+    ["role","aria-label","aria-valuemin","aria-valuemax","aria-valuenow","aria-valuetext"].forEach(a => pw.removeAttribute(a));
+  }
   show("s-question");
+  if(S.rev){ try{ $("q-text").focus(); }catch(e){} }
 }
 
 function answer(i, btn){
@@ -768,14 +840,42 @@ function answer(i, btn){
   }
   document.querySelectorAll(".opt").forEach(b => b.onclick = null);
   S.log.push({q: q.q, a: q.o[q.a], ok, unit: q.u, level: q.l});
+  if(S.rev){
+    S.asked++;
+    S.revAttempts++;
+    const kind = S.currentRev ? S.currentRev.kind : "new";
+    const wasNew = S.currentRev ? !!S.currentRev.isNew : false;
+    if(S.currentRev) S.currentRev.answered = true;
+    if(kind === "new"){
+      S.revNewAnswered++;
+      if(ok) S.revFirstRight++;
+    }
+    if(ok){
+      S.revMastered.push({q: q, statId: S.currentStat});
+      if(kind === "retry" && wasNew){
+        S.revRightOnRetry++;
+        if(S.revNewPending > 0) S.revNewPending--;
+      }
+    } else {
+      const isNew = kind === "new" ? true : (kind === "retry" ? wasNew : false);
+      S.revPending.push({q: q, statId: S.currentStat, dueAt: S.revAttempts + 3, isNew: isNew});
+      if(kind === "new") S.revNewPending++;
+      if(S.revMissed.indexOf(q) === -1) S.revMissed.push(q);
+    }
+    $("qbar").style.width = Math.min(100, Math.round(S.revNewAnswered / CONFIG.REVISE_COUNT * 100)) + "%";
+    const pwA = $("qbarWrap");
+    pwA.setAttribute("aria-valuenow", String(S.revNewAnswered));
+    pwA.setAttribute("aria-valuetext", S.revNewAnswered + " of " + CONFIG.REVISE_COUNT + " new questions answered");
+  }
   $("streak").textContent = S.streak;
-  if(!S.final) S.chapterAsked++;
+  if(!S.final && !S.rev) S.chapterAsked++;
   const nb = $("btn-next"); nb.classList.remove("hide");
-  nb.textContent = (!S.final && S.chapterAsked >= CONFIG.PER_CHAPTER) ? "Next lock" : "Next";
+  nb.textContent = S.rev ? "Next" : ((!S.final && S.chapterAsked >= CONFIG.PER_CHAPTER) ? "Next lock" : "Next");
   if(window.Mascot) Mascot.answer(ok, S.streak);
 }
 
 function nextAfterAnswer(){
+  if(S.rev){ nextRevisionQuestion(); return; }
   if(!S.final && S.chapterAsked >= CONFIG.PER_CHAPTER){
     if(S.chapter < CHAPTERS.length - 1){
       S.chapter++; S.chapterAsked = 0;
@@ -798,6 +898,7 @@ function mastery(id){
 
 function finish(timeUp){
   if(!S || S.finished) return;
+  if(S.rev){ finishRevision(); return; }
   S.finished = true;
   if(timerId) clearInterval(timerId);
   const scores = STATS.map(st => mastery(st.id));
@@ -808,6 +909,7 @@ function finish(timeUp){
   S.result = {name: S.name, cls: S.cls, scores, avg, acc, asked: S.asked, correct: S.correct,
               timeUsed: CONFIG.GAME_SECONDS - Math.max(0, S.timeLeft), timeUp: !!timeUp, tested};
   S.code = makeCode();
+  testS = S;
   if(window.Mascot) Mascot.end(S.result.acc);
   try{ localStorage.setItem("gbq_last", JSON.stringify({result: S.result, code: S.code, log: S.log})); }catch(e){}
   renderEnd();
@@ -822,6 +924,16 @@ function makeCode(){
 
 function renderEnd(){
   const r = S.result;
+  $("end-title").textContent = "The capsule is open!";
+  $("revProgress").classList.add("hide");
+  $("end-rank").classList.remove("hide");
+  $("radar-wrap").classList.remove("hide");
+  $("end-handin").classList.remove("hide");
+  $("rev-actions").classList.add("hide");
+  $("btn-again").classList.remove("hide");
+  $("btn-revise-end").classList.remove("hide");
+  $("end-home").classList.remove("hide");
+  $("rev-back-result").classList.add("hide");
   $("end-sub").textContent = r.timeUp
     ? "The bell rang with " + r.correct + " of " + r.asked + " correct."
     : "You finished with " + r.timeUsed + " seconds used.";
@@ -847,10 +959,13 @@ function renderEnd(){
     let html = '<div class="todo"><h3>' + (anyLow ? "What to revise first" : "Still worth a look") + '</h3><ul>';
     weak.forEach(x => {
       const rules = x.st.units.flatMap(u => UNITS[u].rules.slice(0,2));
-      html += "<li><b>" + x.st.name + " (" + x.st.note + ")</b>: " + rules.join(" ") + "</li>";
+      html += "<li><b>" + x.st.name + " (" + x.st.note + ")</b>: " + rules.join(" ") +
+              ' <button type="button" class="btn alt rev-this" data-stat="' + x.st.id + '">Revise this topic</button></li>';
     });
     if(untested.length){
-      html += "<li><b>Not tested this time</b>: " + untested.map(x => x.st.name + " (" + x.st.note + ")").join(", ") + ". Play again to unlock these.</li>";
+      html += "<li><b>Not tested this time</b>: " + untested.map(x =>
+        x.st.name + " (" + x.st.note + ') <button type="button" class="btn alt rev-this" data-stat="' + x.st.id + '">Revise this topic</button>'
+      ).join(", ") + ". Play again to unlock these.</li>";
     }
     todo.innerHTML = html + "</ul></div>";
   }
@@ -982,6 +1097,266 @@ function copyCode(){
     navigator.clipboard.writeText(t).then(() => toast("Code copied"), () => fallbackCopy(t));
   } else fallbackCopy(t);
 }
+
+/* ================= REVISION MODE ================= */
+function selectedStats(ids){
+  return STATS.filter(st => ids.indexOf(st.id) !== -1);
+}
+function weakIdsFor(session){
+  if(!session || !session.result) return [];
+  const order = STATS.map((st,i) => ({st, v: session.result.scores[i], tested: session.stats[st.id].asked > 0})).sort((a,b) => a.v - b.v);
+  return order.filter(x => x.tested).slice(0,2).map(x => x.st.id);
+}
+function openTopicPicker(source, preset, opener){
+  pickerSource = source;
+  pickerOpener = opener || document.activeElement;
+  const box = $("rev-topics"); box.innerHTML = "";
+  STATS.forEach(st => {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "rev-topic";
+    b.setAttribute("data-id", st.id);
+    const on = (preset || []).indexOf(st.id) !== -1;
+    b.setAttribute("aria-pressed", on ? "true" : "false");
+    b.innerHTML = '<span class="box" aria-hidden="true">' + (on ? "✓" : "") + '</span><span>' + st.name + ' <span class="topic-note">· ' + st.note + '</span></span>';
+    b.onclick = function(){
+      const now = b.getAttribute("aria-pressed") !== "true";
+      b.setAttribute("aria-pressed", now ? "true" : "false");
+      b.querySelector(".box").textContent = now ? "✓" : "";
+      if(now) $("rev-pick-err").style.display = "none";
+    };
+    box.appendChild(b);
+  });
+  $("rev-pick-err").style.display = "none";
+  $("rev-picker").classList.add("show");
+  $("rev-picker").scrollTop = 0;
+  const first = box.querySelector(".rev-topic"); if(first){ try{ first.focus(); }catch(e){} }
+}
+function closeTopicPicker(restoreFocus){
+  $("rev-picker").classList.remove("show");
+  if(restoreFocus && pickerOpener && document.contains(pickerOpener)){ try{ pickerOpener.focus(); }catch(e){} }
+}
+function pickerFocusables(){
+  return Array.from($("rev-picker").querySelectorAll("button, [href], input, select, textarea, [tabindex]"))
+    .filter(el => !el.disabled && el.getAttribute("tabindex") !== "-1" && el.getClientRects().length > 0);
+}
+document.addEventListener("keydown", function(e){
+  const picker = $("rev-picker");
+  if(!picker.classList.contains("show")) return;
+  if(e.key === "Escape" || e.code === "Escape"){
+    e.preventDefault(); e.stopPropagation();
+    closeTopicPicker(true);
+    return;
+  }
+  if(e.key !== "Tab" && e.code !== "Tab") return;
+  const items = pickerFocusables();
+  if(!items.length) return;
+  const first = items[0], last = items[items.length - 1], active = document.activeElement;
+  if(e.shiftKey){
+    if(active === first || !picker.contains(active)){ e.preventDefault(); last.focus(); }
+  } else if(active === last || !picker.contains(active)){
+    e.preventDefault(); first.focus();
+  }
+});
+function pickerChoice(){
+  return Array.from(document.querySelectorAll("#rev-topics .rev-topic[aria-pressed='true']")).map(b => b.getAttribute("data-id"));
+}
+function latestLevels(session){
+  const out = {};
+  if(session && session.rev && session.stats) Object.keys(session.stats).forEach(id => { out[id] = session.stats[id].level; });
+  return out;
+}
+function startRevision(ids, carrySession, carryLevels){
+  const chosen = STATS.filter(st => ids.indexOf(st.id) !== -1).map(st => st.id);
+  if(!chosen.length) return false;
+  if(timerId){ clearInterval(timerId); timerId = null; }
+  const stats = {};
+  chosen.forEach(id => {
+    let src = 2;
+    if(carrySession && carrySession.stats && carrySession.stats[id]) src = carrySession.stats[id].level;
+    else if(carryLevels && typeof carryLevels[id] === "number") src = carryLevels[id];
+    stats[id] = {asked:0, correct:0, wSum:0, wCorrect:0, level: Math.max(1, Math.min(3, src || 2)), maxLevel:0, missed:[]};
+  });
+  S = {
+    rev: true, selected: chosen, stats, asked: 0, correct: 0, streak: 0, best: 0,
+    revNewCount: 0, revNewAnswered: 0, revFirstRight: 0, revRightOnRetry: 0, revNewPending: 0,
+    revAttempts: 0, revUsed: [], revPending: [], revMastered: [], revMissed: [],
+    revStatCursor: 0, unitCursor: {}, current: null, currentStat: null, currentRev: null, order: null,
+    log: [], finished: false
+  };
+  $("hud-time").textContent = "Revision";
+  $("hud-time").classList.remove("low");
+  $("qnum").textContent = "0";
+  $("streak").textContent = "0";
+  nextRevisionQuestion();
+  return true;
+}
+function pickRevisionNew(){
+  if(S.revNewCount >= CONFIG.REVISE_COUNT) return null;
+  const total = S.selected.length;
+  for(let step = 0; step < total; step++){
+    const statId = S.selected[(S.revStatCursor + step) % total];
+    const st = STATS.find(x => x.id === statId);
+    const s = S.stats[statId];
+    const unit = st.units[(S.unitCursor[statId] || 0) % st.units.length];
+    S.unitCursor[statId] = (S.unitCursor[statId] || 0) + 1;
+    const pool = (u,l) => Q.filter(q => q.u === u && q.l === l && S.revUsed.indexOf(q) === -1);
+    let list = pool(unit, s.level);
+    if(!list.length) list = pool(unit, s.level === 3 ? 2 : (s.level === 1 ? 2 : 1));
+    if(!list.length) list = st.units.flatMap(u => [1,2,3].flatMap(l => pool(u,l)));
+    if(list.length){
+      S.revStatCursor = (S.revStatCursor + step + 1) % total;
+      return {q: list[Math.floor(Math.random() * list.length)], statId};
+    }
+  }
+  return null;
+}
+function serveRevisionQuestion(q, statId, kind, isNew){
+  S.current = q; S.currentStat = statId;
+  S.currentRev = {q, statId, kind, isNew: !!isNew, answered: false};
+  renderQuestion(q);
+}
+function revisionSpacer(){
+  const pendingSet = S.revPending.map(p => p.q);
+  const lastQ = S.current;
+  const cand = [];
+  S.revMastered.forEach(m => {
+    if(pendingSet.indexOf(m.q) === -1 && m.q !== lastQ && !cand.some(c => c.q === m.q)) cand.push(m);
+  });
+  if(!cand.length){
+    S.revUsed.forEach(q => {
+      if(pendingSet.indexOf(q) === -1 && q !== lastQ && !cand.some(c => c.q === q)){
+        const st = STATS.find(x => x.units.indexOf(q.u) !== -1);
+        if(st) cand.push({q, statId: st.id});
+      }
+    });
+  }
+  return cand.length ? cand[Math.floor(Math.random() * cand.length)] : null;
+}
+function nextRevisionQuestion(){
+  if(!S || !S.rev || S.finished) return;
+  let dueIdx = -1;
+  for(let i = 0; i < S.revPending.length; i++){
+    if(S.revPending[i].dueAt <= S.revAttempts){ dueIdx = i; break; }
+  }
+  if(dueIdx >= 0){
+    const p = S.revPending.splice(dueIdx, 1)[0];
+    serveRevisionQuestion(p.q, p.statId, "retry", p.isNew);
+    return;
+  }
+  const nextNew = pickRevisionNew();
+  if(nextNew){
+    S.revNewCount++;
+    S.revUsed.push(nextNew.q);
+    serveRevisionQuestion(nextNew.q, nextNew.statId, "new");
+    return;
+  }
+  if(S.revPending.length){
+    const sp = revisionSpacer();
+    if(sp){ serveRevisionQuestion(sp.q, sp.statId, "review"); return; }
+    const p = S.revPending.shift();
+    serveRevisionQuestion(p.q, p.statId, "retry", p.isNew);
+    return;
+  }
+  finishRevision();
+}
+function finishRevision(){
+  if(!S || !S.rev || S.finished) return;
+  S.finished = true;
+  if(timerId){ clearInterval(timerId); timerId = null; }
+  const acc = S.revAttempts ? Math.round(S.correct / S.revAttempts * 100) : 0;
+  S.result = {asked: S.revAttempts, correct: S.correct, acc};
+  renderRevisionEnd();
+}
+function renderRevisionEnd(){
+  const r = S.result;
+  const attempts = S.revAttempts;
+  $("end-title").textContent = "Revision finished";
+  $("end-sub").textContent = "Here is how your revision went.";
+  $("end-rank").textContent = "";
+  $("end-rank").classList.add("hide");
+  $("end-line").textContent = attempts ? ("Correct answers: " + S.correct + " of " + attempts + (attempts === 1 ? " attempt" : " attempts")) : "No questions answered";
+  $("radar-wrap").innerHTML = "";
+  $("radar-wrap").classList.add("hide");
+  const prog = $("revProgress");
+  const newRight = S.revFirstRight + S.revRightOnRetry;
+  let reviewPending = S.revPending.filter(p => !p.isNew).length;
+  if(S.currentRev && S.currentRev.kind === "retry" && !S.currentRev.isNew && !S.currentRev.answered) reviewPending++;
+  const still = (CONFIG.REVISE_COUNT - newRight) + reviewPending;
+  let ph = "<p>New questions: " + S.revNewAnswered + " of " + CONFIG.REVISE_COUNT + "</p>" +
+           "<p>Right first time: " + S.revFirstRight + "</p>" +
+           "<p>Right after a retry: " + S.revRightOnRetry + "</p>";
+  if(still === 0 && newRight === CONFIG.REVISE_COUNT) ph += "<p>All " + CONFIG.REVISE_COUNT + " new questions answered correctly in the end.</p>";
+  else ph += "<p>Still to revisit: " + still + (still === 1 ? " question" : " questions") + "</p>";
+  prog.innerHTML = ph;
+  prog.classList.remove("hide");
+  const box = $("end-stats"); box.innerHTML = "";
+  selectedStats(S.selected).forEach(st => {
+    const stS = S.stats[st.id];
+    const row = document.createElement("div"); row.className = "stat";
+    if(stS.asked > 0){
+      row.innerHTML = '<div class="nm">' + st.name + '<div class="muted small">' + st.note + '</div></div>' +
+        '<div class="bar"><i style="width:' + mastery(st.id) + '%"></i></div><div class="val">' + mastery(st.id) + '</div>';
+    } else {
+      row.innerHTML = '<div class="nm">' + st.name + '<div class="muted small">' + st.note + '</div></div>' +
+        '<div class="bar"><i style="width:0%"></i></div><div class="val" style="width:auto;white-space:nowrap">not tested</div>';
+    }
+    box.appendChild(row);
+  });
+  const testedTicked = selectedStats(S.selected).filter(st => S.stats[st.id].asked > 0);
+  const weak = testedTicked.slice().sort((a,b) => mastery(a.id) - mastery(b.id))[0];
+  const todo = $("end-todo"); todo.innerHTML = "";
+  if(weak){
+    let html = '<div class="todo"><h3>What to revise next</h3><p style="margin:0 0 4px"><b>' + weak.name + ' (' + weak.note + ')</b></p><ul>';
+    weak.units.forEach(u => UNITS[u].rules.forEach(rule => { html += '<li>' + rule + '</li>'; }));
+    todo.innerHTML = html + '</ul></div>';
+  }
+  const miss = $("end-miss"); miss.innerHTML = "";
+  if(S.revMissed.length){
+    let h = "<h2>Questions you missed</h2>";
+    S.revMissed.forEach(q => {
+      h += '<div class="miss"><div>' + q.q.replace("___","______") + '</div><div class="a">Answer: ' + q.o[q.a] +
+           '</div><div class="muted">' + q.e + '</div></div>';
+    });
+    miss.innerHTML = h;
+  }
+  $("end-handin").classList.add("hide");
+  $("btn-again").classList.add("hide");
+  $("btn-revise-end").classList.add("hide");
+  $("end-home").classList.add("hide");
+  $("rev-actions").classList.remove("hide");
+  $("rev-back-result").classList.toggle("hide", !testS);
+  show("s-end");
+  try{ $("end-title").focus(); }catch(e){}
+}
+
+$("btn-revise-start").onclick = function(){ openTopicPicker("title", [], this); };
+$("btn-revise-end").onclick = function(){ openTopicPicker("testend", weakIdsFor(testS), this); };
+$("rev-start").onclick = function(){
+  const ids = pickerChoice();
+  if(!ids.length){ $("rev-pick-err").style.display = "block"; return; }
+  const carryLevels = pickerSource === "revsummary" ? latestLevels(S) : null;
+  closeTopicPicker(false);
+  startRevision(ids, pickerSource === "testend" ? testS : null, carryLevels);
+};
+$("rev-pick-back").onclick = function(){ closeTopicPicker(true); };
+$("btn-rev-finish").onclick = finishRevision;
+$("rev-again").onclick = function(){ const sel = S && S.selected ? S.selected.slice() : []; startRevision(sel, null, latestLevels(S)); };
+$("rev-pick-topics").onclick = function(){ const sel = S && S.selected ? S.selected.slice() : []; openTopicPicker("revsummary", sel, this); };
+$("rev-back-result").onclick = function(){ if(!testS) return; S = testS; renderEnd(); };
+$("rev-back-start").onclick = function(){
+  S = null;
+  if(timerId){ clearInterval(timerId); timerId = null; }
+  $("hud-time").textContent = fmt(CONFIG.GAME_SECONDS);
+  $("hud-time").classList.remove("low");
+  buildLocks();
+  show("s-start");
+};
+$("end-todo").addEventListener("click", e => {
+  const b = e.target.closest ? e.target.closest(".rev-this") : null;
+  if(!b) return;
+  openTopicPicker("testend", [b.getAttribute("data-stat")], b);
+});
 
 $("btn-start").onclick = startGame;
 $("btn-chapter").onclick = nextQuestion;
